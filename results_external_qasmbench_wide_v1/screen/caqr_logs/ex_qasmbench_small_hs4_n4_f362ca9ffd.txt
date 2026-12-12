@@ -1,4 +1,0 @@
-STDOUT:
-We reuse 2 qubits, and now a total of 2 logical qubits are used.
-
-STDERR:
