@@ -84,7 +84,7 @@ def test_unevaluated_rows_dont_fabricate_zero_gain(tmp_path):
 
 
 def test_notebook_syntax_and_record_sheet():
-    nb=json.loads((ROOT/'CaQR_162_benchmark_campaign.ipynb').read_text(encoding='utf-8'))
+    nb=json.loads((ROOT/'notebooks'/'CaQR_162_benchmark_campaign.ipynb').read_text(encoding='utf-8'))
     assert nb['nbformat']==4
     assert len(nb['cells'])>=10
     for i,cell in enumerate(nb['cells']):

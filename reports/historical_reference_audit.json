@@ -1,0 +1,62 @@
+{
+  "schema": "research_ridge_compatibility_audit_v1",
+  "read_only": true,
+  "physical_gain_measured": false,
+  "model_reuse_approved": false,
+  "warnings": [
+    "A matching checkpoint schema does NOT establish feature or compiler parity.",
+    "Old checkpoints are 15 leave-one-circuit-out models, not a general model for CaQR/DQCC.",
+    "Compiled-depth parity is NOT checked by this audit: compare old and new materializers separately."
+  ],
+  "historical_reference": {
+    "n_circuits": 15,
+    "n_plans": 1267,
+    "structural_feature_columns": 23,
+    "compiled_features_supplied": false,
+    "normalizer_drift": {
+      "cnt3-5_179.qasm": {
+        "max_abs_z_difference": 1.2482594067923198,
+        "n_z_differences_over_tol": 260
+      },
+      "cnt3-5_180.qasm": {
+        "max_abs_z_difference": 2.0964417297148628,
+        "n_z_differences_over_tol": 519
+      }
+    },
+    "tiny_std_features": [
+      {
+        "circuit": "cnt3-5_179.qasm",
+        "feature": "mean_chain_jaccard_incompat",
+        "historical_sd": 9.608648113276856e-17
+      },
+      {
+        "circuit": "cnt3-5_179.qasm",
+        "feature": "mean_chain_weighted_incompat",
+        "historical_sd": 6.885310909710477e-17
+      },
+      {
+        "circuit": "cnt3-5_180.qasm",
+        "feature": "mean_raw_jaccard_incompat",
+        "historical_sd": 1.3076538569449938e-16
+      },
+      {
+        "circuit": "cnt3-5_180.qasm",
+        "feature": "mean_chain_jaccard_incompat",
+        "historical_sd": 1.8004989671388303e-16
+      },
+      {
+        "circuit": "cnt3-5_180.qasm",
+        "feature": "mean_first_2q_local_delay",
+        "historical_sd": 6.661338147750939e-16
+      },
+      {
+        "circuit": "cnt3-5_180.qasm",
+        "feature": "mean_first_2q_layer_delay",
+        "historical_sd": 4.263256414560601e-14
+      }
+    ],
+    "normalizer_max_abs_z_difference": 2.0964417297148628,
+    "normalizer_n_z_differences_over_tol": 779,
+    "reference_input_fingerprint_sha256": "d13a71cb0db02cfa370fd49e406c3caa8b73e0091759c7c2ad2212de5b14d97f"
+  }
+}

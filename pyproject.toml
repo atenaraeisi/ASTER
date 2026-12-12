@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qubit-reuse-repair"
+version = "0.7.0"
+description = "Generator-agnostic, fixed-width qubit-reuse repair research toolkit"
+requires-python = ">=3.10"
+dependencies = ["networkx>=2.8,<4"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+legacy_parity = ["numpy>=1.23", "pandas>=1.5"]
+# Run Qiskit compatibility tests in a separate Python 3.10/3.11 environment.
+qiskit045 = ["qiskit==0.45.3"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

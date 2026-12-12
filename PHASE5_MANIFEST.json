@@ -1,0 +1,20 @@
+{
+  "phase": 5,
+  "package_version": "0.5.0",
+  "new_modules": [
+    "src/qubit_reuse_repair/compiler/__init__.py",
+    "src/qubit_reuse_repair/compiler/static.py"
+  ],
+  "new_examples": [
+    "examples/materialize_qasm.py",
+    "examples/phase5_alternative_plan.json"
+  ],
+  "new_tests": ["tests/test_materializer_qiskit_optional.py"],
+  "scope": "generator-neutral static Qiskit plan materialization without routing",
+  "not_implemented": [
+    "native plan extraction from CaQR/DQCC/GidNET",
+    "general semantic equivalence proof",
+    "routing and final guard",
+    "CaQR/DQCC Ridge training"
+  ]
+}

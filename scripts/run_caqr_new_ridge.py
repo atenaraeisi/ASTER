@@ -19,7 +19,7 @@ import shutil
 import subprocess
 import sys
 
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parent.parent
 DEFAULT_OLD=ROOT/'caqr_162_results'
 DEFAULT_NEW=ROOT/'caqr_162_results_materializer_ridge_v2'
 SCRIPT=ROOT/'scripts'/'caqr_campaign.py'

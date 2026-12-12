@@ -1,0 +1,20 @@
+{
+  "phase": "4",
+  "version": "0.4.0",
+  "feature_columns": 25,
+  "ridge_checkpoint_columns": 25,
+  "unit_test_run": {
+    "passed": 49,
+    "skipped_qiskit_without_qiskit": 4
+  },
+  "not_implemented": [
+    "automatic native CaQR/DQCC parsing",
+    "generic dynamic circuit materialization",
+    "semantics verification",
+    "new generator-specific Ridge training",
+    "physical routing",
+    "route guard"
+  ],
+  "reference_repo": "atenaraeisi/GidNET-Qubit-Reuse-Algorithm, experiments branch",
+  "pre_routing_only": true
+}

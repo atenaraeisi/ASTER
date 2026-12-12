@@ -1,0 +1,25 @@
+{
+  "project": "qubit-reuse-repair",
+  "version": "0.3.0",
+  "phase": 3,
+  "source_provenance": {
+    "branch": "experiments",
+    "repository": "atenaraeisi/GidNET-Qubit-Reuse-Algorithm",
+    "historical_search": "adaptive_repair_cached.py",
+    "structural_control": "reuse_audit_fixed/pilot_code/structural_beam_equal_budget_v1.py",
+    "validity_sources": [
+      "reuse_audit_fixed/pilot_code/reuse_validity.py",
+      "reuse_audit_fixed/pilot_code/plan_space.py",
+      "reuse_audit_fixed/pilot_code/validity_aware_neighbors.py"
+    ]
+  },
+  "contains": ["core", "static_validity", "pre_routing_beam_search", "score_interfaces", "structural_proxy", "model_free_random_control", "legacy_ridge_checkpoint_loader", "tests", "examples"],
+  "not_yet_implemented": ["generator_adapters", "new_generator_feature_extractor", "new_ridge_training", "dynamic_circuit_semantic_equivalence", "routing", "route_guarded"],
+  "last_local_test": {
+    "environment": "Python 3.13, Qiskit not installed",
+    "passed": 39,
+    "skipped": 2,
+    "failed": 0
+  },
+  "caution": "Search scores are not physical SWAP/depth improvements. No historic percentages are claimed for this refactored implementation."
+}

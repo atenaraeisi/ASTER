@@ -1,22 +1,40 @@
-/.pytest_cache
-/legacy_exp4d_features.py
-/PHASE2_NOTES_FA.md
-/PHASE3_MANIFEST.json
-/PHASE3_NOTES_FA.md
+# Python & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Testing & tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Experiment outputs & logs (keep lightweight summaries in reports/)
+results/
+*.log
 /phase3_random.json
 /phase3_structural.json
 /phase4_features.json
-/PHASE4_MANIFEST.json
-/PHASE4_NOTES_FA.md
-/phase5_compiled
-/PHASE5_MANIFEST.json
-/PHASE5_NOTES_FA.md
-/phase6_end_to_end
-/PHASE6_MANIFEST.json
-/PHASE6_NOTES_FA.md
-/phase6_pair_swap
-/pyproject.toml
-/README.md
-/reports
-/RIDGE_COMPATIBILITY_FA.md
-/__pycache__
+/phase5_compiled/
+/phase6_end_to_end/
+/phase6_pair_swap/
+/legacy_exp4d_features.py
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

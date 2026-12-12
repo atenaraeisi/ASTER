@@ -1,0 +1,19 @@
+{
+  "phase": 6,
+  "version": "0.6.0",
+  "new_modules": [
+    "src/qubit_reuse_repair/routing/backend.py",
+    "src/qubit_reuse_repair/routing/selection.py",
+    "src/qubit_reuse_repair/routing/pipeline.py",
+    "src/qubit_reuse_repair/routing/__init__.py"
+  ],
+  "new_examples": [
+    "examples/route_qasm_pair.py",
+    "examples/repair_and_route_qasm.py"
+  ],
+  "new_tests": [
+    "tests/test_routing_selection.py",
+    "tests/test_routing_qiskit_optional.py"
+  ],
+  "notes": "The direct Qiskit routing tests must be executed in the user's Qiskit 0.45.3 environment; no new hardware benchmark claims. Search is frozen before routing."
+}
