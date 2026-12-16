@@ -124,6 +124,18 @@ def _exact_classical_probs(qc):
                         next_bits[cargs[0]] = outcome
                     updated.append((weight * p, collapsed, tuple(next_bits)))
             else:
+                condition = getattr(item.operation, 'condition', None)
+                if condition is not None:
+                    resource, expected = condition
+                    if resource in qc.clbits:
+                        actual = bits[qc.find_bit(resource).index]
+                    else:
+                        # ClassicalRegister integer encoding follows register bit order.
+                        actual = sum(bits[qc.find_bit(bit).index] << i
+                                     for i, bit in enumerate(resource))
+                    if actual != expected:
+                        updated.append((weight, state, bits))
+                        continue
                 updated.append((weight, state.evolve(item.operation, qargs=qargs), bits))
         branches = updated
     out = {}
@@ -140,6 +152,37 @@ def test_exact_classical_readout_distribution_on_entangled_pairs():
     b = _exact_classical_probs(compiled.circuit)
     for bits in set(a) | set(b):
         assert a.get(bits, 0.0) == pytest.approx(b.get(bits, 0.0), abs=1e-10)
+
+
+def test_nontrivial_classical_bit_mapping_is_preserved():
+    qc = QuantumCircuit(4, 4)
+    qc.h(0)
+    qc.cx(0, 1)
+    qc.h(2)
+    qc.cx(2, 3)
+    qc.measure(0, 2)
+    qc.measure(1, 0)
+    qc.measure(2, 3)
+    qc.measure(3, 1)
+    plan = ReusePlan.from_chains([[0, 2], [1, 3]])
+    compiled = StaticPlanMaterializer(qc).materialize(plan).circuit
+    before = _exact_classical_probs(qc)
+    after = _exact_classical_probs(compiled)
+    for bits in set(before) | set(after):
+        assert before.get(bits, 0.0) == pytest.approx(after.get(bits, 0.0), abs=1e-10)
+
+
+def test_reset_lowering_preserves_small_circuit_output_distribution():
+    from qubit_reuse_repair.compiler.reset_lowering import lower_resets_to_measure_x
+    qc, plan = prepare_pair()
+    dynamic = StaticPlanMaterializer(qc).materialize(plan).circuit
+    lowered = lower_resets_to_measure_x(dynamic)
+    from qubit_reuse_repair.features.legacy_reset import normalize_reset_for_depth
+    assert normalize_reset_for_depth(dynamic) == lowered
+    before = _exact_classical_probs(dynamic)
+    after = _exact_classical_probs(lowered)
+    for bits in set(before) | set(after):
+        assert before.get(bits, 0.0) == pytest.approx(after.get(bits, 0.0), abs=1e-10)
 
 
 def test_barrier_dropped_and_original_gate_order_respected_on_chain():
@@ -161,18 +204,37 @@ def test_barrier_dropped_and_original_gate_order_respected_on_chain():
     assert names.count('measure') == 3
 
 
-def test_no_clbits_and_materialization_pair_width_guard():
+def test_unmeasured_quantum_output_cannot_be_discarded_by_reuse():
     qc = QuantumCircuit(3)
     qc.h(0)
     qc.x(1)
     qc.z(2)
     compiler = StaticPlanMaterializer(qc)
-    orig = ReusePlan.from_chains([[0, 1], [2]])
-    alt = ReusePlan.from_chains([[0, 2], [1]])
-    pair = compiler.materialize_pair(orig, alt)
-    assert pair.full_width == 2
-    assert pair.same_plan is False
-    assert pair.original.circuit.num_clbits == 0
-    assert pair.repaired.circuit.num_clbits == 0
+    plan = ReusePlan.from_chains([[0, 1], [2]])
+    with pytest.raises(ValueError, match='output is not terminally measured'):
+        compiler.materialize(plan)
+
+
+def test_no_clbits_without_reuse_and_materialization_pair_width_guard():
+    qc = QuantumCircuit(3)
+    qc.h(0)
+    qc.x(1)
+    qc.z(2)
+    compiler = StaticPlanMaterializer(qc)
+    identity = ReusePlan.from_chains([[0], [1], [2]])
+    result = compiler.materialize(identity)
+    assert result.circuit.num_clbits == 0
     with pytest.raises(ValueError, match='repair changed active width'):
-        compiler.materialize_pair(orig, ReusePlan.from_chains([[0], [1], [2]]))
+        compiler.materialize_pair(identity, ReusePlan.from_chains([[0, 1], [2]]))
+
+
+def test_shared_depth_metrics_use_the_canonical_reset_lowering():
+    qc, plan = prepare_pair()
+    compiler = StaticPlanMaterializer(qc)
+    logical_depth, reset_lowered_depth = compiler.depth_metrics(plan)
+    materialized = compiler.materialize(plan).circuit
+    from qubit_reuse_repair.compiler.reset_lowering import lower_resets_to_measure_x
+    lowered = lower_resets_to_measure_x(materialized)
+    assert logical_depth == float(materialized.depth() or 0)
+    assert reset_lowered_depth == float(lowered.depth() or 0)
+    assert lowered.metadata['aster_reset_lowering']['source_reset_count'] == 2
