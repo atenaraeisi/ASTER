@@ -1,0 +1,15 @@
+......s................ss............................................... [ 72%]
+...........................                                              [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_fast_pilot_qiskit_optional.py:5: could not import 'qiskit': No module named 'qiskit'
+SKIPPED [1] tests/test_materializer_delta_ridge_qiskit_optional.py:2: could not import 'qiskit': No module named 'qiskit'
+SKIPPED [1] tests/test_materializer_qiskit_optional.py:6: could not import 'qiskit': No module named 'qiskit'
+SKIPPED [1] tests/test_qiskit_optional.py:5: could not import 'qiskit': No module named 'qiskit'
+SKIPPED [1] tests/test_reset_semantic_regressions.py:4: could not import 'qiskit': No module named 'qiskit'
+SKIPPED [1] tests/test_routing_qiskit_optional.py:5: could not import 'qiskit': No module named 'qiskit'
+SKIPPED [1] tests/test_search_qiskit_optional.py:3: could not import 'qiskit': No module named 'qiskit'
+SKIPPED [1] tests/test_shared_first_instruction_reset.py:6: could not import 'qiskit': No module named 'qiskit'
+SKIPPED [1] tests/test_caqr_campaign.py:101: could not import 'qiskit': No module named 'qiskit'
+SKIPPED [1] tests/test_feature_qiskit_optional.py:6: could not import 'qiskit': No module named 'qiskit'
+SKIPPED [1] tests/test_feature_qiskit_optional.py:17: could not import 'qiskit': No module named 'qiskit'
+96 passed, 11 skipped in 2.40s

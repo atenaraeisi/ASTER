@@ -92,57 +92,9 @@ def test_measurement_only_inactive_qubit_kept():
     assert compiled.compiled_measurement_count == 3
 
 
-def _exact_classical_probs(qc):
-    """Exact statevector branching over measure/reset for tiny circuits only."""
-    import numpy as np
-    from qiskit.quantum_info import Statevector
-    from qiskit.circuit.library import XGate
-    branches = [(1.0, Statevector.from_label('0' * qc.num_qubits), (0,) * qc.num_clbits)]
-    for item in qc.data:
-        name = item.operation.name
-        if name == 'barrier':
-            continue
-        qargs = [qc.find_bit(q).index for q in item.qubits]
-        cargs = [qc.find_bit(c).index for c in item.clbits]
-        updated = []
-        for weight, state, bits in branches:
-            if name in ('measure', 'reset'):
-                q = qargs[0]
-                for outcome in (0, 1):
-                    projected = state.data.copy()
-                    for index in range(len(projected)):
-                        if (index >> q) & 1 != outcome:
-                            projected[index] = 0
-                    p = float(np.vdot(projected, projected).real)
-                    if p < 1e-14:
-                        continue
-                    collapsed = Statevector(projected / np.sqrt(p))
-                    if name == 'reset' and outcome:
-                        collapsed = collapsed.evolve(XGate(), qargs=[q])
-                    next_bits = list(bits)
-                    if name == 'measure':
-                        next_bits[cargs[0]] = outcome
-                    updated.append((weight * p, collapsed, tuple(next_bits)))
-            else:
-                condition = getattr(item.operation, 'condition', None)
-                if condition is not None:
-                    resource, expected = condition
-                    if resource in qc.clbits:
-                        actual = bits[qc.find_bit(resource).index]
-                    else:
-                        # ClassicalRegister integer encoding follows register bit order.
-                        actual = sum(bits[qc.find_bit(bit).index] << i
-                                     for i, bit in enumerate(resource))
-                    if actual != expected:
-                        updated.append((weight, state, bits))
-                        continue
-                updated.append((weight, state.evolve(item.operation, qargs=qargs), bits))
-        branches = updated
-    out = {}
-    for prob, _, bits in branches:
-        out[bits] = out.get(bits, 0.0) + prob
-    assert sum(out.values()) == pytest.approx(1)
-    return out
+from qubit_reuse_repair.compiler.semantic_audit import (
+    exact_classical_distribution as _exact_classical_probs,
+)
 
 
 def test_exact_classical_readout_distribution_on_entangled_pairs():
@@ -211,7 +163,7 @@ def test_unmeasured_quantum_output_cannot_be_discarded_by_reuse():
     qc.z(2)
     compiler = StaticPlanMaterializer(qc)
     plan = ReusePlan.from_chains([[0, 1], [2]])
-    with pytest.raises(ValueError, match='output is not terminally measured'):
+    with pytest.raises(ValueError, match='reuse_predecessor_not_terminally_measured'):
         compiler.materialize(plan)
 
 

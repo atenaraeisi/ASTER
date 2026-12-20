@@ -149,7 +149,6 @@ class StaticPlanMaterializer:
         first: dict[int, int] = {}
         last: dict[int, int] = {}
         last_q: dict[int, int] = {}
-        terminally_measured: set[int] = set()
         last_c: dict[int, int] = {}
         graph = nx.DiGraph()
         source_measurements = 0
@@ -163,7 +162,6 @@ class StaticPlanMaterializer:
             graph.add_node(position)
             if item.operation.name == "measure":
                 source_measurements += 1
-                terminally_measured.update(qids)
             for q in qids:
                 if q in last_q:
                     graph.add_edge(last_q[q], position)
@@ -184,13 +182,10 @@ class StaticPlanMaterializer:
         for a, b in plan.reuse_edges:
             if a not in last or b not in first:
                 raise AssertionError("active boundary missing a source instruction")
-            # A predecessor lifetime must have a terminal computational-basis
-            # measurement before its wire can be reset and reassigned. Without
-            # this condition, reuse can silently destroy a quantum output state.
-            if a not in terminally_measured:
-                raise ValueError(
-                    f"cannot reuse logical qubit {a}: its output is not terminally measured"
-                )
+            # Same policy as the search/compatibility index; a failure here
+            # would indicate an internal checker inconsistency, not a new rule.
+            if a not in self.checker.terminally_measured:
+                raise AssertionError("checker accepted an unmeasured predecessor")
             graph.add_edge(last[a], first[b])
             reset_at.setdefault(first[b], []).append(b)
         if not nx.is_directed_acyclic_graph(graph):

@@ -19,9 +19,12 @@ def lower_resets_to_measure_x(circuit: Any):
     order, and existing classical destinations.  Auxiliary register names are
     chosen to avoid collisions with registers already present in ``circuit``.
     """
-    from qiskit import ClassicalRegister, QuantumCircuit
+    from qiskit import ClassicalRegister
+    from qiskit.circuit import Gate
 
-    out = QuantumCircuit(*circuit.qregs, *circuit.cregs)
+    # Unlike reconstructing from registers, this preserves loose bits and
+    # original bit order, including register aliases.
+    out = circuit.copy_empty_like()
     out.global_phase = circuit.global_phase
     out.metadata = dict(circuit.metadata or {})
 
@@ -30,18 +33,24 @@ def lower_resets_to_measure_x(circuit: Any):
     reset_count = sum(1 for item in circuit.data if item.operation.name == "reset")
     aux = None
     next_aux = 0
-    existing_names = {reg.name for reg in circuit.cregs}
-    aux_name = "_aster_reset_aux"
+    existing_names = {reg.name for reg in (*circuit.qregs, *circuit.cregs)}
+    aux_name = "aster_reset_aux"
     suffix = 0
     while aux_name in existing_names:
         suffix += 1
-        aux_name = f"_aster_reset_aux_{suffix}"
+        aux_name = f"aster_reset_aux_{suffix}"
 
     for item in circuit.data:
         op = item.operation
         qargs = list(item.qubits)
         cargs = list(item.clbits)
         qids = [circuit.find_bit(q).index for q in qargs]
+
+        condition = getattr(op, "condition", None)
+        if op.name in {"measure", "reset"} and condition is not None:
+            raise ValueError("conditional measurement/reset is unsupported in reset lowering")
+        if op.name not in {"measure", "reset", "barrier"} and (not isinstance(op, Gate) or cargs):
+            raise ValueError(f"unsupported reset-lowering instruction: {op.name}")
 
         if op.name == "measure":
             qi = qids[0]
@@ -81,6 +90,8 @@ def lower_resets_to_measure_x(circuit: Any):
             continue
 
         out.append(op.copy(), qargs, cargs)
+        if op.name == "barrier":
+            continue  # no state change or classical write
         for qi in qids:
             old_bit = last_measure.pop(qi, None)
             if old_bit is not None:
@@ -91,7 +102,7 @@ def lower_resets_to_measure_x(circuit: Any):
     out.metadata = dict(out.metadata or {})
     out.metadata["aster_reset_lowering"] = {
         "method": "measure_then_conditional_x",
-        "version": 1,
+        "version": 2,
         "source_reset_count": reset_count,
         "auxiliary_measurement_count": next_aux,
     }
