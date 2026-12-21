@@ -1,0 +1,88 @@
+{
+  "v1_sources": {
+    "QASMBench": {
+      "archive_filename": "QASMBench-master.zip",
+      "archive_sha256": "d3fb6062c44419edaade5cb32fe22dbf2c23d9c940ddbfa16c8deb9cbbaa78fb",
+      "archive_bytes": 170681438,
+      "upstream_version": "UNKNOWN",
+      "source_url": "https://github.com/pnnl/QASMBench",
+      "archive_comment": "357b942396d5c2b7cbc1c229c585a6ef5ccaebac",
+      "possible_git_commit_from_archive_comment": "357b942396d5c2b7cbc1c229c585a6ef5ccaebac"
+    },
+    "MQT Bench": {
+      "archive_filename": "results.zip",
+      "archive_sha256": "04a7be4d9b8fce04bc8e69efdb18fc7022cb1bdd7737666d3f476c52e8347a28",
+      "archive_bytes": 17213,
+      "upstream_version": "UNKNOWN",
+      "archive_alias": {
+        "filename": "results(1).zip",
+        "sha256": "04a7be4d9b8fce04bc8e69efdb18fc7022cb1bdd7737666d3f476c52e8347a28",
+        "same_bytes": true
+      },
+      "note": "Original downloaded benchmark archive; upstream package version not verified.",
+      "archive_comment": ""
+    },
+    "SupermarQ": {
+      "source_version": [
+        "0.5.70"
+      ],
+      "generator_runs": [
+        "t03_supermarq_raw_v1",
+        "t03_supermarq_variational_v1"
+      ],
+      "note": "Generated with the package circuit APIs and QASM3 exporter; report and environment preserved.",
+      "environment_snapshot_sha256": "b87cec3e37a815aea44cf8fae09e1e14dab406b79504cfbea16458643d6d3987"
+    }
+  },
+  "extension_batches": {
+    "t03_mqt_extension_v1": {
+      "evidence_root": "reports/extension_evidence/t03_mqt_extension_v1"
+    },
+    "t03_mqt_ae_retry_v1": {
+      "evidence_root": "reports/extension_evidence/t03_mqt_ae_retry_v1"
+    },
+    "t03_reference_qaoa_v1": {
+      "evidence_root": "reports/extension_evidence/t03_reference_qaoa_v1"
+    },
+    "t03_reference_grcs_v1": {
+      "evidence_root": "reports/extension_evidence/t03_reference_grcs_v1"
+    }
+  },
+  "reference_qaoa": {
+    "source": "ASTER-generated reference-style QAOA",
+    "papers": [
+      "https://arxiv.org/abs/2410.08817",
+      "https://doi.org/10.1103/PhysRevX.13.041057"
+    ],
+    "sizes": [
+      16,
+      24,
+      32
+    ],
+    "graph_seeds": [
+      20261221,
+      20261222
+    ],
+    "p": [
+      1,
+      2
+    ],
+    "degree": 3,
+    "graph_algorithm": "networkx.random_regular_graph",
+    "edge_order": "lexicographic sorted endpoint pairs",
+    "angles": "independent Python Random derived from n and graph seed; gamma in [0,2pi), beta in [0,pi); no classical optimization; p=1 uses prefix of p=2",
+    "hamiltonians": "HC=sum((I-ZZ)/2), HB=sum(X); global scalar cost phase omitted",
+    "versions": {
+      "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+      "qiskit": "2.6.3",
+      "networkx": "3.7"
+    },
+    "no_routing_or_transpilation": true
+  },
+  "reference_grcs": {
+    "repository": "https://github.com/sboixo/GRCS",
+    "commits": [
+      "f4981a798219c20860ad0926a36b93bcfe3471ca"
+    ]
+  }
+}

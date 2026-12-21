@@ -1,0 +1,8 @@
+benchmark_id,source,source_relative_path,issue,detail
+qasmbench__sat_n11__919d214d5a3b,QASMBench,medium/sat_n11/sat_n11.qasm,MISSING_OPENQASM_HEADER,Missing OPENQASM header in original; likely QASM2 syntax. Preserve raw bytes; header handling deferred to T-03B.
+mqt_v2_ae_indep_opt0_n12,MQT Bench,mqt_v2_ae_indep_opt0_n12/candidate.qasm,INITIAL_EXPORT_FAILURE_RECOVERED,Original failure and recovery reports retained; semantic roundtrip pending T03B.
+mqt_v2_ae_indep_opt0_n16,MQT Bench,mqt_v2_ae_indep_opt0_n16/candidate.qasm,INITIAL_EXPORT_FAILURE_RECOVERED,Original failure and recovery reports retained; semantic roundtrip pending T03B.
+mqt_v2_ae_indep_opt0_n20,MQT Bench,mqt_v2_ae_indep_opt0_n20/candidate.qasm,INITIAL_EXPORT_FAILURE_RECOVERED,Original failure and recovery reports retained; semantic roundtrip pending T03B.
+mqt_v2_ae_indep_opt0_n24,MQT Bench,mqt_v2_ae_indep_opt0_n24/candidate.qasm,INITIAL_EXPORT_FAILURE_RECOVERED,Original failure and recovery reports retained; semantic roundtrip pending T03B.
+mqt_v2_ae_indep_opt0_n28,MQT Bench,mqt_v2_ae_indep_opt0_n28/candidate.qasm,INITIAL_EXPORT_FAILURE_RECOVERED,Original failure and recovery reports retained; semantic roundtrip pending T03B.
+mqt_v2_ae_indep_opt0_n32,MQT Bench,mqt_v2_ae_indep_opt0_n32/candidate.qasm,INITIAL_EXPORT_FAILURE_RECOVERED,Original failure and recovery reports retained; semantic roundtrip pending T03B.
