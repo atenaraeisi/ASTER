@@ -1,0 +1,6 @@
+source,source_relative_path,dataset_relative_path,sha256,archive_member,archive_status
+QASMBench,LICENSE,raw/qasmbench/LICENSE,3ba843379e9d16d4cc80e971f530c20053afbbb8da94de3c5e945d3212d91cd3,QASMBench-master/LICENSE,VERIFIED
+QASMBench,NOTICE,raw/qasmbench/NOTICE,ea24d219a4d59c01a8b3a27a4d92ed3ffcdcccbc8aae7096e54bd4721cd1be7b,QASMBench-master/NOTICE,VERIFIED
+QASMBench,qelib1.inc,raw/qasmbench/qelib1.inc,1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11,QASMBench-master/qelib1.inc,VERIFIED
+QASMBench,README.md,raw/qasmbench/README.md,49dbefacd638c51d11a9f92e802fa5742687a1ccaa154949eb0aec6b4451fc94,QASMBench-master/README.md,VERIFIED
+QASMBench,small/qelib1.inc,raw/qasmbench/small/qelib1.inc,d5daa23fa05f73acd0a140ea0e0db587d80ecc47038776f133aeb20a926ae0e0,QASMBench-master/small/qelib1.inc,VERIFIED

@@ -1,0 +1,51 @@
+{
+  "ghz_cat_state": [
+    "ghz",
+    "ghz_state",
+    "cat",
+    "cat_state"
+  ],
+  "adder": [
+    "adder",
+    "bigadder"
+  ],
+  "multiplier": [
+    "multiply",
+    "multiplier"
+  ],
+  "qft": [
+    "qft",
+    "inverseqft"
+  ],
+  "phase_estimation": [
+    "qpe",
+    "pea",
+    "ipea"
+  ],
+  "vqe": [
+    "vqe",
+    "vqe_uccsd"
+  ],
+  "ising_simulation": [
+    "ising",
+    "hamiltonian_simulation"
+  ],
+  "quantum_volume": [
+    "qv_n32",
+    "qv_n100"
+  ],
+  "factorization": [
+    "factor247",
+    "qf21",
+    "shor"
+  ],
+  "quantum_error_correction": [
+    "qec_en",
+    "qec_sm",
+    "qec9xz",
+    "error_correctiond3"
+  ],
+  "gcm": [
+    "gcm_h6"
+  ]
+}

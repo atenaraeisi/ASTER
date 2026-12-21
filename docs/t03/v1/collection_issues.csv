@@ -1,0 +1,2 @@
+benchmark_id,source,source_relative_path,issue,detail
+qasmbench__sat_n11__919d214d5a3b,QASMBench,medium/sat_n11/sat_n11.qasm,MISSING_OPENQASM_HEADER,Missing OPENQASM header in original; likely QASM2 syntax. Preserve raw bytes; header handling deferred to T-03B.
