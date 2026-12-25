@@ -24,7 +24,6 @@ def run(args):
         StaticPlanMaterializer, StructuralFeatureExtractor, repair_and_route,
         make_coupling_map, RoutingSettings, QiskitSabreRouter, ValidityAwareEngine)
     from qubit_reuse_repair.features.pilot_bridge import PilotFeatureBridge
-    from qubit_reuse_repair.features.legacy_reset import normalize_reset_for_depth
     from qubit_reuse_repair.search.train_only import TrainOnlyDeltaRidge
 
     qasm=Path(args.qasm)
@@ -67,9 +66,7 @@ def run(args):
     compile_cache={}
     def compile_depths(plan):
         if plan.signature not in compile_cache:
-            dyn=materializer.materialize(plan).circuit
-            normalized=normalize_reset_for_depth(dyn)
-            compile_cache[plan.signature]=(float(dyn.depth() or 0),float(normalized.depth() or 0))
+            compile_cache[plan.signature]=materializer.depth_metrics(plan)
         return compile_cache[plan.signature]
     if checkpoint.get('protocol') == 'materializer25_rawdelta_group_ridge_v1':
         # The newly trained model consumes RAW plan features, then subtracts
@@ -87,6 +84,7 @@ def run(args):
             'n_train_circuits':len(checkpoint.get('training_circuits',[])),
             'n_train_pairs':checkpoint.get('n_training_examples'),
             'feature_definition':'23 raw structural + common materializer logical_depth and reset-lowered norm_depth',
+            'materializer_revision':'terminal_measurement_reset_lowering_v2',
             'normalization':'raw plan imputation using TRAIN medians; Candidate - Original raw delta; TRAIN delta mean/sd',
             'reference_pool_size':len(reference_plans),
             'reference_raw_attempts':refstats.attempted,
@@ -100,7 +98,8 @@ def run(args):
             'protocol':checkpoint['protocol'],'arm':args.arm,
             'training_overlap_filename':training_overlap,
             'n_train_circuits':len(checkpoint.get('training_circuits',[])),
-            'feature_definition':'historical 23 structural + common materializer logical depth + historical reset-lowering normalized depth',
+            'feature_definition':'historical 23 structural + common materializer logical depth + canonical reset-lowering normalized depth',
+            'materializer_revision':'terminal_measurement_reset_lowering_v2',
             'normalization':'frozen, deterministic one-step valid neighbor pool; pandas mean and std(ddof=0)',
             'normalization_fingerprint':bridge.normalizer.fingerprint,
             'reference_pool_size':len(reference_plans),

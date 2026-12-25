@@ -4,7 +4,8 @@ Port of the user's experiments/reuse_audit_fixed/pilot_code/reuse_validity.py,
 using the common immutable ReusePlan from phase 1.  No GidNET/CaQR/DQCC imports.
 
 Support: static circuits with Gate instructions, barriers, terminal measurement.
-This checker deliberately does not certify dynamic-circuit semantic equivalence.
+Reuse predecessors must have terminal measurements; this is a necessary
+condition for supported materialization, not a general semantic proof.
 """
 from __future__ import annotations
 
@@ -116,6 +117,10 @@ class ReuseValidityChecker:
         self.spec = CircuitSpec(int(circuit.num_qubits), active)
         self.source_circuit = circuit
         self.unsupported = _supported_circuit(circuit)
+        # Supported sources cannot apply gates after a measurement on that wire.
+        self.terminally_measured = frozenset(
+            circuit.find_bit(q).index for inst in circuit.data
+            if inst.operation.name == "measure" for q in inst.qubits)
         self.original_graph, self.input_nodes, self.output_nodes = _circuit_to_graph(
             circuit, omit_final_measurements=False)
         self.candidate_graph, self.candidate_inputs, self.candidate_outputs = _circuit_to_graph(
@@ -130,12 +135,20 @@ class ReuseValidityChecker:
         candidate_inputs: Mapping[int, Any] | None = None,
         candidate_outputs: Mapping[int, Any] | None = None,
         unsupported: ValidationResult | None = None,
+        terminally_measured: Iterable[int] | None = None,
     ) -> "ReuseValidityChecker":
-        """Qiskit-free constructor; also useful for a future native DAG adapter."""
+        """Qiskit-free constructor. None means abstract graph-only legality;
+        pass explicit measured IDs to apply the executable-circuit policy.
+        Graph-only verdicts do not certify measurement safety.
+        """
         obj = cls.__new__(cls)
         obj.spec = CircuitSpec(num_qubits, frozenset(active_qubits))
         obj.source_circuit = None
         obj.unsupported = unsupported
+        obj.terminally_measured = (None if terminally_measured is None
+                                   else frozenset(terminally_measured))
+        if obj.terminally_measured is not None and not obj.terminally_measured <= set(range(num_qubits)):
+            raise ValueError("Terminal measurement IDs must be declared logical qubits")
         obj.original_graph = full_graph.copy()
         obj.input_nodes = dict(full_inputs)
         obj.output_nodes = dict(full_outputs)
@@ -181,7 +194,9 @@ class ReuseValidityChecker:
         return frozenset(blocked)
 
     def is_boundary_legal(self, a: int, b: int) -> bool:
-        return a in self.active_qubits and b in self.active_qubits and (a, b) not in self._forbidden_pairs
+        return (a in self.active_qubits and b in self.active_qubits
+                and (self.terminally_measured is None or a in self.terminally_measured)
+                and (a, b) not in self._forbidden_pairs)
 
     def validate(self, plan: ReusePlan | Sequence[Sequence[int]], *,
                  target_width: int | None = None) -> ValidationResult:
@@ -204,6 +219,12 @@ class ReuseValidityChecker:
             return ValidationResult(False, self.unsupported.reason, width, full_width,
                                     details=self.unsupported.details)
         edges = p.reuse_edges
+        if self.terminally_measured is not None:
+            unmeasured = tuple((a, b) for a, b in edges if a not in self.terminally_measured)
+            if unmeasured:
+                return ValidationResult(False, "reuse_predecessor_not_terminally_measured",
+                                        width, full_width, len(edges), edges,
+                                        {"unmeasured_predecessor_boundaries": unmeasured})
         bad = tuple((a, b) for a, b in edges if not self.is_boundary_legal(a, b))
         if bad:
             return ValidationResult(False, "illegal_reuse_boundary", width, full_width,
