@@ -1,0 +1,3659 @@
+{
+  "report_version": 2,
+  "run_id": "68c8637ed7be458b8cf3a7843d830e86",
+  "status": "complete",
+  "selection": "selected",
+  "policy": "aster-static-v1",
+  "manifest": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\docs\\t03\\v2\\benchmark_manifest.csv",
+  "manifest_sha256": "10e7570ad835c9d05a866b67d96d668e0ec53cea34e8dad2cc4d838b5064a565",
+  "expected_benchmark_ids": [
+    "qasmbench__adder_n10__485a03faa769",
+    "qasmbench__adder_n4__da4e2591a87e",
+    "qasmbench__basis_change_n3__3a5d56fa2123",
+    "qasmbench__basis_test_n4__ef9acda3b336",
+    "qasmbench__basis_trotter_n4__7cba79cc659a",
+    "qasmbench__bb84_n8__cd53ff66e2ac",
+    "qasmbench__bell_n4__9cd82db3c7f1",
+    "qasmbench__cat_state_n4__06c7182712b2",
+    "qasmbench__deutsch_n2__6e8b9b278d17",
+    "qasmbench__dnn_n2__ee75fefd73f4",
+    "qasmbench__dnn_n8__9b3d282c900c",
+    "qasmbench__error_correctiond3_n5__7c588a2da817",
+    "qasmbench__fredkin_n3__2b8c96df511f",
+    "qasmbench__grover_n2__ac7c96f85bec",
+    "qasmbench__hhl_n10__4bf2e60bc23b",
+    "qasmbench__hhl_n7__3e94d376f4ab",
+    "qasmbench__hs4_n4__0b13fb096a30",
+    "qasmbench__inverseqft_n4__dbe1132e1618",
+    "qasmbench__ipea_n2__66e01824109c",
+    "qasmbench__ising_n10__6e5469fa96e3",
+    "qasmbench__iswap_n2__a24949596a1e",
+    "qasmbench__linearsolver_n3__5c9599f1db9a",
+    "qasmbench__lpn_n5__97b4e03d2ac4",
+    "qasmbench__pea_n5__361866f800cc",
+    "qasmbench__qaoa_n3__fc9c7db91084",
+    "qasmbench__qaoa_n6__90dc3c78dd0e",
+    "qasmbench__qec_en_n5__48224f8a01e7",
+    "qasmbench__qec_sm_n5__88836291f745",
+    "qasmbench__qft_n4__2299a23030dd",
+    "qasmbench__qpe_n9__95c652051bae",
+    "qasmbench__qrng_n4__0ae187d22bcf",
+    "qasmbench__quantumwalks_n2__913ee1a638ca",
+    "qasmbench__sat_n7__d21b1f0c568b",
+    "qasmbench__shor_n5__658d276df0e2",
+    "qasmbench__simon_n6__4e42cbfd8652",
+    "qasmbench__teleportation_n3__9c3ae9103dae",
+    "qasmbench__toffoli_n3__9755b19cd5be",
+    "qasmbench__variational_n4__631ea71bb720",
+    "qasmbench__vqe_n4__97dc0c7efbcb",
+    "qasmbench__vqe_uccsd_n4__b86b9b15649b",
+    "qasmbench__vqe_uccsd_n6__d90e3c2fb72f",
+    "qasmbench__vqe_uccsd_n8__c24406cb269f",
+    "qasmbench__wstate_n3__301fb3f3ce83"
+  ],
+  "wall_timeout_seconds": 120.0,
+  "qasmbench_small_qelib": "root",
+  "normalization_limits": {
+    "max_instructions": 50000,
+    "max_depth": 32,
+    "max_expansion_steps": 200000,
+    "max_seconds": 15.0
+  },
+  "semantic_limits": {
+    "operator_qubits": 6,
+    "probe_qubits": 10,
+    "max_work": 50000,
+    "local_qubits": 4,
+    "local_checks": 512,
+    "random_probes": 3,
+    "seed": 3703,
+    "atol": 1e-09,
+    "rtol": 1e-09
+  },
+  "rows": [
+    {
+      "benchmark_id": "qasmbench__adder_n10__485a03faa769",
+      "dataset_relative_path": "raw/qasmbench/small/adder_n10/adder_n10.qasm",
+      "expected_sha256": "89af975627593648e7aca6ac6cb936d2c872093c1eedcaa1b2ab4fa14b602624",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/adder_n10/adder_n10.qasm",
+      "family_id": "adder",
+      "family_original": "adder",
+      "analysis_scope": "PRIMARY_CANDIDATE",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_compositional"
+      },
+      "error": null,
+      "raw_sha256": "89af975627593648e7aca6ac6cb936d2c872093c1eedcaa1b2ab4fa14b602624",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 10,
+      "parsed_num_clbits": 5,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 10,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 19,
+        "gates": 14,
+        "two_qubit_operations": 1,
+        "logical_depth": 11
+      },
+      "normalized_sha256": "75e7dd5b4d2521d15ce2674bafc5339d268339f0ce2f0d25967a20f470afffe0",
+      "artifact": "normalized/75e7dd5b4d2521d15ce2674bafc5339d268339f0ce2f0d25967a20f470afffe0.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 147,
+        "gates": 142,
+        "two_qubit_operations": 65,
+        "logical_depth": 100
+      },
+      "semantic_validation": {
+        "status": "passed_compositional",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 14,
+            "expected_comparisons": 14
+          },
+          {
+            "method": "whole_circuit",
+            "status": "skipped",
+            "reason": "Complete compositional verification available",
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 2.0469999999913853,
+      "wall_seconds": 3.3440000000118744,
+      "semantic_validation_eligible": true,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__adder_n4__da4e2591a87e",
+      "dataset_relative_path": "raw/qasmbench/small/adder_n4/adder_n4.qasm",
+      "expected_sha256": "30f0be9eb50d37ab2de7c87676e32ff7c66bc67eff32dfeafa0cf69951d92438",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/adder_n4/adder_n4.qasm",
+      "family_id": "adder",
+      "family_original": "adder",
+      "analysis_scope": "SMALL_VALIDATION",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_operator"
+      },
+      "error": null,
+      "raw_sha256": "30f0be9eb50d37ab2de7c87676e32ff7c66bc67eff32dfeafa0cf69951d92438",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 4,
+      "parsed_num_clbits": 4,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 4,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 27,
+        "gates": 23,
+        "two_qubit_operations": 10,
+        "logical_depth": 12
+      },
+      "normalized_sha256": "3045a03ccf9704eb0425837cf9324817d9cca23818fa7bfd02c2df56d3360219",
+      "artifact": "normalized/3045a03ccf9704eb0425837cf9324817d9cca23818fa7bfd02c2df56d3360219.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 27,
+        "gates": 23,
+        "two_qubit_operations": 10,
+        "logical_depth": 12
+      },
+      "semantic_validation": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 23,
+            "expected_comparisons": 23
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 1.3589999999967404,
+      "wall_seconds": 2.514999999999418,
+      "semantic_validation_eligible": true,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__basis_change_n3__3a5d56fa2123",
+      "dataset_relative_path": "raw/qasmbench/small/basis_change_n3/basis_change_n3.qasm",
+      "expected_sha256": "2d998840327e516c71142442f6d9c2924962a8fad2e12e70a2c90d53a78be851",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/basis_change_n3/basis_change_n3.qasm",
+      "family_id": "basis_change",
+      "family_original": "basis_change",
+      "analysis_scope": "SMALL_VALIDATION",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_operator"
+      },
+      "error": null,
+      "raw_sha256": "2d998840327e516c71142442f6d9c2924962a8fad2e12e70a2c90d53a78be851",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 3,
+      "parsed_num_clbits": 3,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 3,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 36,
+        "gates": 33,
+        "two_qubit_operations": 10,
+        "logical_depth": 22
+      },
+      "normalized_sha256": "fdbc706be6043b315aaf5f05631381e9aba71919982a9b2c96b7cebdb7683772",
+      "artifact": "normalized/fdbc706be6043b315aaf5f05631381e9aba71919982a9b2c96b7cebdb7683772.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 56,
+        "gates": 53,
+        "two_qubit_operations": 10,
+        "logical_depth": 38
+      },
+      "semantic_validation": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 33,
+            "expected_comparisons": 33
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 1.1443916996305594e-15,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 1.7339999999967404,
+      "wall_seconds": 2.7820000000065193,
+      "semantic_validation_eligible": true,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__basis_test_n4__ef9acda3b336",
+      "dataset_relative_path": "raw/qasmbench/small/basis_trotter_n4/basis_test_n4.qasm",
+      "expected_sha256": "a6056d13a17783d499e4a8a87c62508534633ca0668225b49a8bf7c3c7e18a4a",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/basis_trotter_n4/basis_test_n4.qasm",
+      "family_id": "basis_test",
+      "family_original": "basis_test",
+      "analysis_scope": "SMALL_VALIDATION",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_operator"
+      },
+      "error": null,
+      "raw_sha256": "a6056d13a17783d499e4a8a87c62508534633ca0668225b49a8bf7c3c7e18a4a",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 4,
+      "parsed_num_clbits": 4,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 4,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 102,
+        "gates": 98,
+        "two_qubit_operations": 34,
+        "logical_depth": 57
+      },
+      "normalized_sha256": "bad2f9cceadad6e2dedafd3df1f38256373d2bec7d449eee46e33ec9aae2fc44",
+      "artifact": "normalized/bad2f9cceadad6e2dedafd3df1f38256373d2bec7d449eee46e33ec9aae2fc44.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 114,
+        "gates": 110,
+        "two_qubit_operations": 46,
+        "logical_depth": 65
+      },
+      "semantic_validation": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 98,
+            "expected_comparisons": 98
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 2.452999999994063,
+      "wall_seconds": 4.062000000005355,
+      "semantic_validation_eligible": true,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__basis_trotter_n4__7cba79cc659a",
+      "dataset_relative_path": "raw/qasmbench/small/basis_trotter_n4/basis_trotter_n4.qasm",
+      "expected_sha256": "9ead0e7d5f41cb6675c19457d4e414b77cf90c78cea3e0412bcccdc3f9f73dd5",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/basis_trotter_n4/basis_trotter_n4.qasm",
+      "family_id": "basis_trotter",
+      "family_original": "basis_trotter",
+      "analysis_scope": "SMALL_VALIDATION",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_operator"
+      },
+      "error": null,
+      "raw_sha256": "9ead0e7d5f41cb6675c19457d4e414b77cf90c78cea3e0412bcccdc3f9f73dd5",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 4,
+      "parsed_num_clbits": 4,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 4,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 1510,
+        "gates": 1506,
+        "two_qubit_operations": 462,
+        "logical_depth": 815
+      },
+      "normalized_sha256": "80a0600eb51bd817c57e49ee9de3467893d517a7380c8187f4a3344213ec297a",
+      "artifact": "normalized/80a0600eb51bd817c57e49ee9de3467893d517a7380c8187f4a3344213ec297a.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 1630,
+        "gates": 1626,
+        "two_qubit_operations": 582,
+        "logical_depth": 895
+      },
+      "semantic_validation": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "sampled",
+            "reason": "Checked a bounded subset of expansions",
+            "max_absolute_error": 0.0,
+            "comparisons": 512,
+            "expected_comparisons": 1506
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 4.077999999994063,
+      "wall_seconds": 5.468000000008033,
+      "semantic_validation_eligible": true,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__bb84_n8__cd53ff66e2ac",
+      "dataset_relative_path": "raw/qasmbench/small/bb84_n8/bb84_n8.qasm",
+      "expected_sha256": "32cb8b0b9a82ab794e99a69e24cce92fd313f37a4725cc61be2f1d761df4fd82",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/bb84_n8/bb84_n8.qasm",
+      "family_id": "bb84",
+      "family_original": "bb84",
+      "analysis_scope": "SMALL_BENCHMARK",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "failed",
+        "semantic_validation": "not_run"
+      },
+      "error": {
+        "stage": "normalization",
+        "code": "mid_circuit_measurement",
+        "message": "{'operation_index': 20, 'qubits': (0,)}"
+      },
+      "raw_sha256": "32cb8b0b9a82ab794e99a69e24cce92fd313f37a4725cc61be2f1d761df4fd82",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 8,
+      "parsed_num_clbits": 8,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 8,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 43,
+        "gates": 27,
+        "two_qubit_operations": 0,
+        "logical_depth": 7
+      },
+      "worker_seconds": 1.25,
+      "wall_seconds": 2.312999999994645,
+      "semantic_validation_eligible": false,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__bell_n4__9cd82db3c7f1",
+      "dataset_relative_path": "raw/qasmbench/small/bell_n4/bell_n4.qasm",
+      "expected_sha256": "1f3a1115385d87f6a444189776e521d6bba1d300f96454e85cb58bb3e297bf81",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/bell_n4/bell_n4.qasm",
+      "family_id": "bell",
+      "family_original": "bell",
+      "analysis_scope": "SMALL_VALIDATION",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_operator"
+      },
+      "error": null,
+      "raw_sha256": "1f3a1115385d87f6a444189776e521d6bba1d300f96454e85cb58bb3e297bf81",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 4,
+      "parsed_num_clbits": 4,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 4,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 37,
+        "gates": 33,
+        "two_qubit_operations": 7,
+        "logical_depth": 14
+      },
+      "normalized_sha256": "7a279887bdbe24e3f79adf526323fe759a043a62e8ecd094055b280177757ba2",
+      "artifact": "normalized/7a279887bdbe24e3f79adf526323fe759a043a62e8ecd094055b280177757ba2.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 37,
+        "gates": 33,
+        "two_qubit_operations": 7,
+        "logical_depth": 14
+      },
+      "semantic_validation": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 33,
+            "expected_comparisons": 33
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 1.6569999999919673,
+      "wall_seconds": 3.0310000000026776,
+      "semantic_validation_eligible": true,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__cat_state_n4__06c7182712b2",
+      "dataset_relative_path": "raw/qasmbench/small/cat_state_n4/cat_state_n4.qasm",
+      "expected_sha256": "caa882935bb73087db2edbee2aa77133965bdda3aec9687166f9e96b9a2ef8ff",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/cat_state_n4/cat_state_n4.qasm",
+      "family_id": "ghz_cat_state",
+      "family_original": "cat_state",
+      "analysis_scope": "SMALL_VALIDATION",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_operator"
+      },
+      "error": null,
+      "raw_sha256": "caa882935bb73087db2edbee2aa77133965bdda3aec9687166f9e96b9a2ef8ff",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 4,
+      "parsed_num_clbits": 4,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 4,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 8,
+        "gates": 4,
+        "two_qubit_operations": 3,
+        "logical_depth": 5
+      },
+      "normalized_sha256": "0245c303b45d0ce6476b3b5082a0d3bc737366a4f277c2e4fa77dd36f01a976f",
+      "artifact": "normalized/0245c303b45d0ce6476b3b5082a0d3bc737366a4f277c2e4fa77dd36f01a976f.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 8,
+        "gates": 4,
+        "two_qubit_operations": 3,
+        "logical_depth": 5
+      },
+      "semantic_validation": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 4,
+            "expected_comparisons": 4
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 1.2970000000059372,
+      "wall_seconds": 2.437999999994645,
+      "semantic_validation_eligible": true,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__deutsch_n2__6e8b9b278d17",
+      "dataset_relative_path": "raw/qasmbench/small/deutsch_n2/deutsch_n2.qasm",
+      "expected_sha256": "56a7b3389495fb497df1a331abb7d4f64ac57d397aaa1c1169d0ac33a10889cd",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/deutsch_n2/deutsch_n2.qasm",
+      "family_id": "deutsch",
+      "family_original": "deutsch",
+      "analysis_scope": "SMALL_VALIDATION",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_operator"
+      },
+      "error": null,
+      "raw_sha256": "56a7b3389495fb497df1a331abb7d4f64ac57d397aaa1c1169d0ac33a10889cd",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 2,
+      "parsed_num_clbits": 2,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 2,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 7,
+        "gates": 5,
+        "two_qubit_operations": 1,
+        "logical_depth": 5
+      },
+      "normalized_sha256": "50cd0fabdfa40f628aba7d3420a1159439b91ec57a95554e795659337fe13c48",
+      "artifact": "normalized/50cd0fabdfa40f628aba7d3420a1159439b91ec57a95554e795659337fe13c48.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 7,
+        "gates": 5,
+        "two_qubit_operations": 1,
+        "logical_depth": 5
+      },
+      "semantic_validation": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 5,
+            "expected_comparisons": 5
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 1.2810000000026776,
+      "wall_seconds": 2.3439999999973224,
+      "semantic_validation_eligible": true,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__dnn_n2__ee75fefd73f4",
+      "dataset_relative_path": "raw/qasmbench/small/dnn_n2/dnn_n2.qasm",
+      "expected_sha256": "ce0359edb654e5dd1f54035e07cec177d2f50ae1ecd45b651ba71637854b7921",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/dnn_n2/dnn_n2.qasm",
+      "family_id": "dnn",
+      "family_original": "dnn",
+      "analysis_scope": "SMALL_VALIDATION",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_operator"
+      },
+      "error": null,
+      "raw_sha256": "ce0359edb654e5dd1f54035e07cec177d2f50ae1ecd45b651ba71637854b7921",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 2,
+      "parsed_num_clbits": 2,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 2,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 228,
+        "gates": 226,
+        "two_qubit_operations": 42,
+        "logical_depth": 155
+      },
+      "normalized_sha256": "be3ece3f9096b86427ea3e937352cf71adc5632ada2b376fb3db70d6e7f8d668",
+      "artifact": "normalized/be3ece3f9096b86427ea3e937352cf71adc5632ada2b376fb3db70d6e7f8d668.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 228,
+        "gates": 226,
+        "two_qubit_operations": 42,
+        "logical_depth": 155
+      },
+      "semantic_validation": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 226,
+            "expected_comparisons": 226
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 1.6560000000026776,
+      "wall_seconds": 2.7190000000118744,
+      "semantic_validation_eligible": true,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__dnn_n8__9b3d282c900c",
+      "dataset_relative_path": "raw/qasmbench/small/dnn_n8/dnn_n8.qasm",
+      "expected_sha256": "7f1f342a59a7a9159a2f0fa619b8a64170a159158ae838eaa75b13212cf2a161",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/dnn_n8/dnn_n8.qasm",
+      "family_id": "dnn",
+      "family_original": "dnn",
+      "analysis_scope": "SMALL_BENCHMARK",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_probes"
+      },
+      "error": null,
+      "raw_sha256": "7f1f342a59a7a9159a2f0fa619b8a64170a159158ae838eaa75b13212cf2a161",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 8,
+      "parsed_num_clbits": 8,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 8,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 1016,
+        "gates": 1008,
+        "two_qubit_operations": 192,
+        "logical_depth": 173
+      },
+      "normalized_sha256": "a898e52016ee327a772c2971a48e0ab1424866296a2f3df72cfea16b844cbc87",
+      "artifact": "normalized/a898e52016ee327a772c2971a48e0ab1424866296a2f3df72cfea16b844cbc87.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 1016,
+        "gates": 1008,
+        "two_qubit_operations": 192,
+        "logical_depth": 173
+      },
+      "semantic_validation": {
+        "status": "passed_probes",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "sampled",
+            "reason": "Checked a bounded subset of expansions",
+            "max_absolute_error": 0.0,
+            "comparisons": 512,
+            "expected_comparisons": 1008
+          },
+          {
+            "method": "statevector_probes",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 4,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 8.780999999988126,
+      "wall_seconds": 10.703000000008615,
+      "semantic_validation_eligible": false,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__error_correctiond3_n5__7c588a2da817",
+      "dataset_relative_path": "raw/qasmbench/small/error_correctiond3_n5/error_correctiond3_n5.qasm",
+      "expected_sha256": "c33b5a03491bceb26ca6d494632936614df035a352d437369eca28087ae72ff5",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/error_correctiond3_n5/error_correctiond3_n5.qasm",
+      "family_id": "quantum_error_correction",
+      "family_original": "error_correctiond3",
+      "analysis_scope": "SMALL_VALIDATION",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_operator"
+      },
+      "error": null,
+      "raw_sha256": "c33b5a03491bceb26ca6d494632936614df035a352d437369eca28087ae72ff5",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 5,
+      "parsed_num_clbits": 5,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 5,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 119,
+        "gates": 114,
+        "two_qubit_operations": 49,
+        "logical_depth": 78
+      },
+      "normalized_sha256": "f550e80d5188d6eac119dd0a3fe753a270772b619f24d55e6faa8e57a90bb2d6",
+      "artifact": "normalized/f550e80d5188d6eac119dd0a3fe753a270772b619f24d55e6faa8e57a90bb2d6.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 119,
+        "gates": 114,
+        "two_qubit_operations": 49,
+        "logical_depth": 78
+      },
+      "semantic_validation": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 114,
+            "expected_comparisons": 114
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 2.4530000000086147,
+      "wall_seconds": 4.156999999991967,
+      "semantic_validation_eligible": true,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__fredkin_n3__2b8c96df511f",
+      "dataset_relative_path": "raw/qasmbench/small/fredkin_n3/fredkin_n3.qasm",
+      "expected_sha256": "5ede0e9d4cdc723afcdb515f16f984bf47cf53423e12fcafc10ee03bd9577996",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/fredkin_n3/fredkin_n3.qasm",
+      "family_id": "fredkin",
+      "family_original": "fredkin",
+      "analysis_scope": "SMALL_VALIDATION",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_operator"
+      },
+      "error": null,
+      "raw_sha256": "5ede0e9d4cdc723afcdb515f16f984bf47cf53423e12fcafc10ee03bd9577996",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 3,
+      "parsed_num_clbits": 3,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 3,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 22,
+        "gates": 19,
+        "two_qubit_operations": 8,
+        "logical_depth": 12
+      },
+      "normalized_sha256": "1266413ece030536e432e91a8ddec487980b8f2975876d11bd0d34817cf355dc",
+      "artifact": "normalized/1266413ece030536e432e91a8ddec487980b8f2975876d11bd0d34817cf355dc.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 22,
+        "gates": 19,
+        "two_qubit_operations": 8,
+        "logical_depth": 12
+      },
+      "semantic_validation": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 19,
+            "expected_comparisons": 19
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 1.985000000000582,
+      "wall_seconds": 3.438000000009197,
+      "semantic_validation_eligible": true,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__grover_n2__ac7c96f85bec",
+      "dataset_relative_path": "raw/qasmbench/small/grover_n2/grover_n2.qasm",
+      "expected_sha256": "afd134759fa0eefb9f84a88d3e9f156cd54e83b10177d02c33bb6f519c08b813",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/grover_n2/grover_n2.qasm",
+      "family_id": "grover",
+      "family_original": "grover",
+      "analysis_scope": "SMALL_VALIDATION",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_operator"
+      },
+      "error": null,
+      "raw_sha256": "afd134759fa0eefb9f84a88d3e9f156cd54e83b10177d02c33bb6f519c08b813",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 2,
+      "parsed_num_clbits": 2,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 2,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 18,
+        "gates": 16,
+        "two_qubit_operations": 2,
+        "logical_depth": 12
+      },
+      "normalized_sha256": "ab0c79aa552c1b11c30d2b1f71803d9f5a189731e47c1f16e9ed3c9c8514128e",
+      "artifact": "normalized/ab0c79aa552c1b11c30d2b1f71803d9f5a189731e47c1f16e9ed3c9c8514128e.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 18,
+        "gates": 16,
+        "two_qubit_operations": 2,
+        "logical_depth": 12
+      },
+      "semantic_validation": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 16,
+            "expected_comparisons": 16
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 1.735000000000582,
+      "wall_seconds": 3.0469999999913853,
+      "semantic_validation_eligible": true,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__hhl_n10__4bf2e60bc23b",
+      "dataset_relative_path": "raw/qasmbench/small/hhl_n10/hhl_n10.qasm",
+      "expected_sha256": "07f6ec77d01a41db21212b70fb024e06e26c6c563914e8cd8abc434a190aaddc",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/hhl_n10/hhl_n10.qasm",
+      "family_id": "hhl",
+      "family_original": "hhl",
+      "analysis_scope": "PRIMARY_CANDIDATE",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "failed",
+        "normalization": "not_run",
+        "semantic_validation": "not_run"
+      },
+      "error": {
+        "stage": "parse",
+        "code": "parser_error",
+        "message": "QASM2ParseError: \"<input>:187023,8: 'q' is not defined in this scope\""
+      },
+      "raw_sha256": "07f6ec77d01a41db21212b70fb024e06e26c6c563914e8cd8abc434a190aaddc",
+      "worker_seconds": 5.76600000000326,
+      "wall_seconds": 7.375,
+      "semantic_validation_eligible": false,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__hhl_n7__3e94d376f4ab",
+      "dataset_relative_path": "raw/qasmbench/small/hhl_n7/hhl_n7.qasm",
+      "expected_sha256": "8d7754418a92a0f8e28010f1430d7bc4e9db4b08f4f364473bd5290ee6fc8b94",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/hhl_n7/hhl_n7.qasm",
+      "family_id": "hhl",
+      "family_original": "hhl",
+      "analysis_scope": "SMALL_BENCHMARK",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_probes"
+      },
+      "error": null,
+      "raw_sha256": "8d7754418a92a0f8e28010f1430d7bc4e9db4b08f4f364473bd5290ee6fc8b94",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 7,
+      "parsed_num_clbits": 7,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 7,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 697,
+        "gates": 689,
+        "two_qubit_operations": 196,
+        "logical_depth": 551
+      },
+      "normalized_sha256": "2ee1fd5210f39b5d37508cdcba239d05be303b1c66c8bf477b4b041ae82d236e",
+      "artifact": "normalized/2ee1fd5210f39b5d37508cdcba239d05be303b1c66c8bf477b4b041ae82d236e.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 697,
+        "gates": 689,
+        "two_qubit_operations": 196,
+        "logical_depth": 551
+      },
+      "semantic_validation": {
+        "status": "passed_probes",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "sampled",
+            "reason": "Checked a bounded subset of expansions",
+            "max_absolute_error": 0.0,
+            "comparisons": 512,
+            "expected_comparisons": 689
+          },
+          {
+            "method": "statevector_probes",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 4,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 5.735000000000582,
+      "wall_seconds": 7.217999999993481,
+      "semantic_validation_eligible": false,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__hs4_n4__0b13fb096a30",
+      "dataset_relative_path": "raw/qasmbench/small/hs4_n4/hs4_n4.qasm",
+      "expected_sha256": "f362ca9ffd7f045f517dfe4d67350794ac998f4eb427586a804eed9379340f63",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/hs4_n4/hs4_n4.qasm",
+      "family_id": "hs4",
+      "family_original": "hs4",
+      "analysis_scope": "SMALL_VALIDATION",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_operator"
+      },
+      "error": null,
+      "raw_sha256": "f362ca9ffd7f045f517dfe4d67350794ac998f4eb427586a804eed9379340f63",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 4,
+      "parsed_num_clbits": 4,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 4,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 32,
+        "gates": 28,
+        "two_qubit_operations": 4,
+        "logical_depth": 10
+      },
+      "normalized_sha256": "8b6615872e46e940687a0d442e63e5f20c481fdb59d37045ea84784b6d117e31",
+      "artifact": "normalized/8b6615872e46e940687a0d442e63e5f20c481fdb59d37045ea84784b6d117e31.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 32,
+        "gates": 28,
+        "two_qubit_operations": 4,
+        "logical_depth": 10
+      },
+      "semantic_validation": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 28,
+            "expected_comparisons": 28
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 1.2809999999881256,
+      "wall_seconds": 2.312000000005355,
+      "semantic_validation_eligible": true,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__inverseqft_n4__dbe1132e1618",
+      "dataset_relative_path": "raw/qasmbench/small/inverseqft_n4/inverseqft_n4.qasm",
+      "expected_sha256": "2b950bb566ea547918adcea27b13defb3ad31fb10bf3b4ccb25d51e91b5527b1",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/inverseqft_n4/inverseqft_n4.qasm",
+      "family_id": "qft",
+      "family_original": "inverseqft",
+      "analysis_scope": "SMALL_VALIDATION",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "failed",
+        "semantic_validation": "not_run"
+      },
+      "error": {
+        "stage": "normalization",
+        "code": "unsupported_classical_condition",
+        "message": "{'operation_index': 7, 'name': 'if_else'}"
+      },
+      "raw_sha256": "2b950bb566ea547918adcea27b13defb3ad31fb10bf3b4ccb25d51e91b5527b1",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 4,
+      "parsed_num_clbits": 4,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 4,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 19,
+        "gates": 8,
+        "two_qubit_operations": 0,
+        "logical_depth": 12
+      },
+      "worker_seconds": 1.2339999999967404,
+      "wall_seconds": 2.25,
+      "semantic_validation_eligible": false,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__ipea_n2__66e01824109c",
+      "dataset_relative_path": "raw/qasmbench/small/ipea_n2/ipea_n2.qasm",
+      "expected_sha256": "78a11d6fadec00a0a119d9e40641124a40fd8b4eebacfb36e81ed525775e4ee8",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/ipea_n2/ipea_n2.qasm",
+      "family_id": "phase_estimation",
+      "family_original": "ipea",
+      "analysis_scope": "SMALL_VALIDATION",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "failed",
+        "semantic_validation": "not_run"
+      },
+      "error": {
+        "stage": "normalization",
+        "code": "mid_circuit_measurement",
+        "message": "{'operation_index': 11, 'qubits': (0,)}"
+      },
+      "raw_sha256": "78a11d6fadec00a0a119d9e40641124a40fd8b4eebacfb36e81ed525775e4ee8",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 2,
+      "parsed_num_clbits": 4,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 2,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 41,
+        "gates": 23,
+        "two_qubit_operations": 15,
+        "logical_depth": 41
+      },
+      "worker_seconds": 1.2810000000026776,
+      "wall_seconds": 2.4059999999881256,
+      "semantic_validation_eligible": false,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__ising_n10__6e5469fa96e3",
+      "dataset_relative_path": "raw/qasmbench/small/ising_n10/ising_n10.qasm",
+      "expected_sha256": "c10edc4a40eadf4d610aa012524e9eed4bdd1a02fc9d939cccae8ad4ed942f67",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/ising_n10/ising_n10.qasm",
+      "family_id": "ising_simulation",
+      "family_original": "ising",
+      "analysis_scope": "PRIMARY_CANDIDATE",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_compositional"
+      },
+      "error": null,
+      "raw_sha256": "c10edc4a40eadf4d610aa012524e9eed4bdd1a02fc9d939cccae8ad4ed942f67",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 10,
+      "parsed_num_clbits": 10,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 10,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 490,
+        "gates": 480,
+        "two_qubit_operations": 90,
+        "logical_depth": 71
+      },
+      "normalized_sha256": "7999e9ab506a91dec4e6c09baa1d555e4d9ed25a4decbc6891282d4c35515d9f",
+      "artifact": "normalized/7999e9ab506a91dec4e6c09baa1d555e4d9ed25a4decbc6891282d4c35515d9f.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 490,
+        "gates": 480,
+        "two_qubit_operations": 90,
+        "logical_depth": 71
+      },
+      "semantic_validation": {
+        "status": "passed_compositional",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 480,
+            "expected_comparisons": 480
+          },
+          {
+            "method": "whole_circuit",
+            "status": "skipped",
+            "reason": "Complete compositional verification available",
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 2.3589999999967404,
+      "wall_seconds": 3.8589999999967404,
+      "semantic_validation_eligible": true,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__iswap_n2__a24949596a1e",
+      "dataset_relative_path": "raw/qasmbench/small/iswap_n2/iswap_n2.qasm",
+      "expected_sha256": "0c6d4dffaeb32c5758511cb51d5f89bcb6c97f3f60c1f5e3cbbeabb53c53ed50",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/iswap_n2/iswap_n2.qasm",
+      "family_id": "iswap",
+      "family_original": "iswap",
+      "analysis_scope": "SMALL_VALIDATION",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_operator"
+      },
+      "error": null,
+      "raw_sha256": "0c6d4dffaeb32c5758511cb51d5f89bcb6c97f3f60c1f5e3cbbeabb53c53ed50",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 2,
+      "parsed_num_clbits": 2,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 2,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 11,
+        "gates": 9,
+        "two_qubit_operations": 2,
+        "logical_depth": 8
+      },
+      "normalized_sha256": "4eb5ff04773edab037c31e7e20b5c8e08d76243e8a3abe83f67284bfa374c33d",
+      "artifact": "normalized/4eb5ff04773edab037c31e7e20b5c8e08d76243e8a3abe83f67284bfa374c33d.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 11,
+        "gates": 9,
+        "two_qubit_operations": 2,
+        "logical_depth": 8
+      },
+      "semantic_validation": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 9,
+            "expected_comparisons": 9
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 1.3280000000086147,
+      "wall_seconds": 2.437000000005355,
+      "semantic_validation_eligible": true,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__linearsolver_n3__5c9599f1db9a",
+      "dataset_relative_path": "raw/qasmbench/small/linearsolver_n3/linearsolver_n3.qasm",
+      "expected_sha256": "ad98aaab04fdd11eed43b6839122909c568ff848dd0b97ed09c11346dd592c42",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/linearsolver_n3/linearsolver_n3.qasm",
+      "family_id": "linearsolver",
+      "family_original": "linearsolver",
+      "analysis_scope": "SMALL_VALIDATION",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_operator"
+      },
+      "error": null,
+      "raw_sha256": "ad98aaab04fdd11eed43b6839122909c568ff848dd0b97ed09c11346dd592c42",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 3,
+      "parsed_num_clbits": 3,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 3,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 22,
+        "gates": 19,
+        "two_qubit_operations": 4,
+        "logical_depth": 12
+      },
+      "normalized_sha256": "e7be1035e0a9b6f493a282368c6922e84d98f7f3a36ae1457ff1fe6d4ab330e7",
+      "artifact": "normalized/e7be1035e0a9b6f493a282368c6922e84d98f7f3a36ae1457ff1fe6d4ab330e7.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 22,
+        "gates": 19,
+        "two_qubit_operations": 4,
+        "logical_depth": 12
+      },
+      "semantic_validation": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 19,
+            "expected_comparisons": 19
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 1.4219999999913853,
+      "wall_seconds": 2.4689999999973224,
+      "semantic_validation_eligible": true,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__lpn_n5__97b4e03d2ac4",
+      "dataset_relative_path": "raw/qasmbench/small/lpn_n5/lpn_n5.qasm",
+      "expected_sha256": "4216e9b4fdf9f22e6ae4f92a67aac8c634209093db4e3f0290f5413165b4de87",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/lpn_n5/lpn_n5.qasm",
+      "family_id": "lpn",
+      "family_original": "lpn",
+      "analysis_scope": "SMALL_VALIDATION",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_operator"
+      },
+      "error": null,
+      "raw_sha256": "4216e9b4fdf9f22e6ae4f92a67aac8c634209093db4e3f0290f5413165b4de87",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 5,
+      "parsed_num_clbits": 5,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 5,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 16,
+        "gates": 11,
+        "two_qubit_operations": 2,
+        "logical_depth": 5
+      },
+      "normalized_sha256": "4ab024b4dc879fd63378b188bba23a76e3c2bdf65a8b0d32885b7ff282f619d1",
+      "artifact": "normalized/4ab024b4dc879fd63378b188bba23a76e3c2bdf65a8b0d32885b7ff282f619d1.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 16,
+        "gates": 11,
+        "two_qubit_operations": 2,
+        "logical_depth": 5
+      },
+      "semantic_validation": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 11,
+            "expected_comparisons": 11
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 1.625,
+      "wall_seconds": 2.952999999994063,
+      "semantic_validation_eligible": true,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__pea_n5__361866f800cc",
+      "dataset_relative_path": "raw/qasmbench/small/pea_n5/pea_n5.qasm",
+      "expected_sha256": "0ab8129a30be0350c68704b5fcd91f2dfb4c868303c5ad761af411f277f91660",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/pea_n5/pea_n5.qasm",
+      "family_id": "phase_estimation",
+      "family_original": "pea",
+      "analysis_scope": "SMALL_VALIDATION",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_operator"
+      },
+      "error": null,
+      "raw_sha256": "0ab8129a30be0350c68704b5fcd91f2dfb4c868303c5ad761af411f277f91660",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 5,
+      "parsed_num_clbits": 4,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 5,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 33,
+        "gates": 29,
+        "two_qubit_operations": 21,
+        "logical_depth": 24
+      },
+      "normalized_sha256": "34927f3fa854a10cd36a7bbe80cf728017c22745a280390f53b29aef0d140c04",
+      "artifact": "normalized/34927f3fa854a10cd36a7bbe80cf728017c22745a280390f53b29aef0d140c04.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 102,
+        "gates": 98,
+        "two_qubit_operations": 42,
+        "logical_depth": 84
+      },
+      "semantic_validation": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 29,
+            "expected_comparisons": 29
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 3.6491374981718007e-16,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 1.485000000000582,
+      "wall_seconds": 2.639999999999418,
+      "semantic_validation_eligible": true,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__qaoa_n3__fc9c7db91084",
+      "dataset_relative_path": "raw/qasmbench/small/qaoa_n3/qaoa_n3.qasm",
+      "expected_sha256": "4dc17a12b187cc3cf02962cf023a36de4cc48ed3923343ab9ef84e3daf89f5c7",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/qaoa_n3/qaoa_n3.qasm",
+      "family_id": "qaoa",
+      "family_original": "qaoa",
+      "analysis_scope": "SMALL_VALIDATION",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_operator"
+      },
+      "error": null,
+      "raw_sha256": "4dc17a12b187cc3cf02962cf023a36de4cc48ed3923343ab9ef84e3daf89f5c7",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 3,
+      "parsed_num_clbits": 3,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 3,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 18,
+        "gates": 15,
+        "two_qubit_operations": 6,
+        "logical_depth": 12
+      },
+      "normalized_sha256": "f924747214537079a2d66f16a575c0b775ee32d20878d4727c8617e5c15366ab",
+      "artifact": "normalized/f924747214537079a2d66f16a575c0b775ee32d20878d4727c8617e5c15366ab.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 18,
+        "gates": 15,
+        "two_qubit_operations": 6,
+        "logical_depth": 12
+      },
+      "semantic_validation": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 15,
+            "expected_comparisons": 15
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 1.312999999994645,
+      "wall_seconds": 2.4689999999973224,
+      "semantic_validation_eligible": true,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__qaoa_n6__90dc3c78dd0e",
+      "dataset_relative_path": "raw/qasmbench/small/qaoa_n6/qaoa_n6.qasm",
+      "expected_sha256": "fde5eff21c334ef02430bbfa8ea38f9287625cab3ffbd45d92d79590ee27dcc9",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/qaoa_n6/qaoa_n6.qasm",
+      "family_id": "qaoa",
+      "family_original": "qaoa",
+      "analysis_scope": "SMALL_BENCHMARK",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_operator"
+      },
+      "error": null,
+      "raw_sha256": "fde5eff21c334ef02430bbfa8ea38f9287625cab3ffbd45d92d79590ee27dcc9",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 6,
+      "parsed_num_clbits": 6,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 6,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 276,
+        "gates": 270,
+        "two_qubit_operations": 54,
+        "logical_depth": 110
+      },
+      "normalized_sha256": "4f571aa0443789dff5547d5e7fde3fd5d17f79f3d189f2bcafbf39c949cbad35",
+      "artifact": "normalized/4f571aa0443789dff5547d5e7fde3fd5d17f79f3d189f2bcafbf39c949cbad35.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 276,
+        "gates": 270,
+        "two_qubit_operations": 54,
+        "logical_depth": 110
+      },
+      "semantic_validation": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 270,
+            "expected_comparisons": 270
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 2.3910000000032596,
+      "wall_seconds": 3.7660000000032596,
+      "semantic_validation_eligible": true,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__qec_en_n5__48224f8a01e7",
+      "dataset_relative_path": "raw/qasmbench/small/qec_en_n5/qec_en_n5.qasm",
+      "expected_sha256": "d7b95967326b65050c5e645c180f2361f8cb3513dae7936de0e0cf53a63fec58",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/qec_en_n5/qec_en_n5.qasm",
+      "family_id": "quantum_error_correction",
+      "family_original": "qec_en",
+      "analysis_scope": "SMALL_VALIDATION",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_operator"
+      },
+      "error": null,
+      "raw_sha256": "d7b95967326b65050c5e645c180f2361f8cb3513dae7936de0e0cf53a63fec58",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 5,
+      "parsed_num_clbits": 5,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 5,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 30,
+        "gates": 25,
+        "two_qubit_operations": 10,
+        "logical_depth": 18
+      },
+      "normalized_sha256": "e58f5c0679a3eb346a755b664e76ee6217d2579b64462cb613f004a1a6e7a145",
+      "artifact": "normalized/e58f5c0679a3eb346a755b664e76ee6217d2579b64462cb613f004a1a6e7a145.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 30,
+        "gates": 25,
+        "two_qubit_operations": 10,
+        "logical_depth": 18
+      },
+      "semantic_validation": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 25,
+            "expected_comparisons": 25
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 1.375,
+      "wall_seconds": 2.7819999999919673,
+      "semantic_validation_eligible": true,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__qec_sm_n5__88836291f745",
+      "dataset_relative_path": "raw/qasmbench/small/qec_sm_n5/qec_sm_n5.qasm",
+      "expected_sha256": "dcf8d069188a5cf96a04aaaed23ff6f78e3663523c429609676e066a90332598",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/qec_sm_n5/qec_sm_n5.qasm",
+      "family_id": "quantum_error_correction",
+      "family_original": "qec_sm",
+      "analysis_scope": "SMALL_VALIDATION",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "failed",
+        "semantic_validation": "not_run"
+      },
+      "error": {
+        "stage": "normalization",
+        "code": "unsupported_classical_condition",
+        "message": "{'operation_index': 5, 'name': 'if_else'}"
+      },
+      "raw_sha256": "dcf8d069188a5cf96a04aaaed23ff6f78e3663523c429609676e066a90332598",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 5,
+      "parsed_num_clbits": 5,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 5,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 11,
+        "gates": 2,
+        "two_qubit_operations": 0,
+        "logical_depth": 7
+      },
+      "worker_seconds": 1.735000000000582,
+      "wall_seconds": 2.875,
+      "semantic_validation_eligible": false,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__qft_n4__2299a23030dd",
+      "dataset_relative_path": "raw/qasmbench/small/qft_n4/qft_n4.qasm",
+      "expected_sha256": "62c6c8c7ddd95ac2b5367420b9925dbf82d6fb45725f089f01619a639621ad60",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/qft_n4/qft_n4.qasm",
+      "family_id": "qft",
+      "family_original": "qft",
+      "analysis_scope": "SMALL_VALIDATION",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_operator"
+      },
+      "error": null,
+      "raw_sha256": "62c6c8c7ddd95ac2b5367420b9925dbf82d6fb45725f089f01619a639621ad60",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 4,
+      "parsed_num_clbits": 4,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 4,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 17,
+        "gates": 12,
+        "two_qubit_operations": 6,
+        "logical_depth": 9
+      },
+      "normalized_sha256": "dcbc474d14908502dacfd00b67193dfb4026968dd2324174bb606a0ddfff29ab",
+      "artifact": "normalized/dcbc474d14908502dacfd00b67193dfb4026968dd2324174bb606a0ddfff29ab.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 41,
+        "gates": 36,
+        "two_qubit_operations": 12,
+        "logical_depth": 23
+      },
+      "semantic_validation": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 12,
+            "expected_comparisons": 12
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 2.237726045655905e-16,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 2.0780000000086147,
+      "wall_seconds": 3.7660000000032596,
+      "semantic_validation_eligible": true,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__qpe_n9__95c652051bae",
+      "dataset_relative_path": "raw/qasmbench/small/qpe_n9/qpe_n9.qasm",
+      "expected_sha256": "b341d904913f8a41f22fee387a7939ec9b43873e5f2efeb739d57317ef2b4523",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/qpe_n9/qpe_n9.qasm",
+      "family_id": "phase_estimation",
+      "family_original": "qpe",
+      "analysis_scope": "SMALL_BENCHMARK",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_compositional"
+      },
+      "error": null,
+      "raw_sha256": "b341d904913f8a41f22fee387a7939ec9b43873e5f2efeb739d57317ef2b4523",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 9,
+      "parsed_num_clbits": 6,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 9,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 42,
+        "gates": 33,
+        "two_qubit_operations": 16,
+        "logical_depth": 21
+      },
+      "normalized_sha256": "1a1613bbd6fcdf4ccb0f730222dc354c90ae3ef04e4d4d05bfeae1f177a00392",
+      "artifact": "normalized/1a1613bbd6fcdf4ccb0f730222dc354c90ae3ef04e4d4d05bfeae1f177a00392.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 132,
+        "gates": 123,
+        "two_qubit_operations": 43,
+        "logical_depth": 90
+      },
+      "semantic_validation": {
+        "status": "passed_compositional",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 33,
+            "expected_comparisons": 33
+          },
+          {
+            "method": "whole_circuit",
+            "status": "skipped",
+            "reason": "Complete compositional verification available",
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 1.889999999999418,
+      "wall_seconds": 3.2189999999973224,
+      "semantic_validation_eligible": true,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__qrng_n4__0ae187d22bcf",
+      "dataset_relative_path": "raw/qasmbench/small/qrng_n4/qrng_n4.qasm",
+      "expected_sha256": "627d604f685cebe71f4d079cea6a9266a8d6a136279b6199b32cbc010079a184",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/qrng_n4/qrng_n4.qasm",
+      "family_id": "qrng",
+      "family_original": "qrng",
+      "analysis_scope": "SMALL_VALIDATION",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_operator"
+      },
+      "error": null,
+      "raw_sha256": "627d604f685cebe71f4d079cea6a9266a8d6a136279b6199b32cbc010079a184",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 4,
+      "parsed_num_clbits": 4,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 4,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 8,
+        "gates": 4,
+        "two_qubit_operations": 0,
+        "logical_depth": 2
+      },
+      "normalized_sha256": "2dbba3bdfb63526a87353b65354d16fa6d71458aa955aa6e6c915f794b272e5e",
+      "artifact": "normalized/2dbba3bdfb63526a87353b65354d16fa6d71458aa955aa6e6c915f794b272e5e.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 8,
+        "gates": 4,
+        "two_qubit_operations": 0,
+        "logical_depth": 2
+      },
+      "semantic_validation": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 4,
+            "expected_comparisons": 4
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 1.3130000000091968,
+      "wall_seconds": 2.375,
+      "semantic_validation_eligible": true,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__quantumwalks_n2__913ee1a638ca",
+      "dataset_relative_path": "raw/qasmbench/small/quantumwalks_n2/quantumwalks_n2.qasm",
+      "expected_sha256": "dea93828107b2b17f6381ed75cb8d985bc8790be74a7378179b441932a84e80b",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/quantumwalks_n2/quantumwalks_n2.qasm",
+      "family_id": "quantumwalks",
+      "family_original": "quantumwalks",
+      "analysis_scope": "SMALL_VALIDATION",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_operator"
+      },
+      "error": null,
+      "raw_sha256": "dea93828107b2b17f6381ed75cb8d985bc8790be74a7378179b441932a84e80b",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 2,
+      "parsed_num_clbits": 2,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 2,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 13,
+        "gates": 11,
+        "two_qubit_operations": 3,
+        "logical_depth": 8
+      },
+      "normalized_sha256": "1281b906f1a3886947347ef45e1528da6b6a0386f1093fffa28d6b9a8b8788c7",
+      "artifact": "normalized/1281b906f1a3886947347ef45e1528da6b6a0386f1093fffa28d6b9a8b8788c7.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 13,
+        "gates": 11,
+        "two_qubit_operations": 3,
+        "logical_depth": 8
+      },
+      "semantic_validation": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 11,
+            "expected_comparisons": 11
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 1.2660000000032596,
+      "wall_seconds": 2.375,
+      "semantic_validation_eligible": true,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__sat_n7__d21b1f0c568b",
+      "dataset_relative_path": "raw/qasmbench/small/sat_n7/sat_n7.qasm",
+      "expected_sha256": "8b1f5b293141114e9f550d05fa04958f88f819e7d7aa7b1ef691c6158b0bd926",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/sat_n7/sat_n7.qasm",
+      "family_id": "sat",
+      "family_original": "sat",
+      "analysis_scope": "SMALL_BENCHMARK",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_compositional"
+      },
+      "error": null,
+      "raw_sha256": "8b1f5b293141114e9f550d05fa04958f88f819e7d7aa7b1ef691c6158b0bd926",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 7,
+      "parsed_num_clbits": 2,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 7,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 42,
+        "gates": 40,
+        "two_qubit_operations": 0,
+        "logical_depth": 21
+      },
+      "normalized_sha256": "b94c8dc9508899346730f6f9dd1d33e6de7139de9945836e87df5b1c9a7b0d70",
+      "artifact": "normalized/b94c8dc9508899346730f6f9dd1d33e6de7139de9945836e87df5b1c9a7b0d70.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 182,
+        "gates": 180,
+        "two_qubit_operations": 60,
+        "logical_depth": 90
+      },
+      "semantic_validation": {
+        "status": "passed_compositional",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 40,
+            "expected_comparisons": 40
+          },
+          {
+            "method": "whole_circuit",
+            "status": "skipped",
+            "reason": "Complete compositional verification available",
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 1.764999999999418,
+      "wall_seconds": 2.889999999999418,
+      "semantic_validation_eligible": true,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__shor_n5__658d276df0e2",
+      "dataset_relative_path": "raw/qasmbench/small/shor_n5/shor_n5.qasm",
+      "expected_sha256": "e4dace5c3769f934e9c94786e9e12e5b2106960792a0812816cce36bc3b1a615",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/shor_n5/shor_n5.qasm",
+      "family_id": "factorization",
+      "family_original": "shor",
+      "analysis_scope": "SMALL_VALIDATION",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "failed",
+        "semantic_validation": "not_run"
+      },
+      "error": {
+        "stage": "normalization",
+        "code": "mid_circuit_measurement",
+        "message": "{'operation_index': 4, 'qubits': (4,)}"
+      },
+      "raw_sha256": "e4dace5c3769f934e9c94786e9e12e5b2106960792a0812816cce36bc3b1a615",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 5,
+      "parsed_num_clbits": 5,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 5,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 25,
+        "gates": 16,
+        "two_qubit_operations": 6,
+        "logical_depth": 24
+      },
+      "worker_seconds": 1.187000000005355,
+      "wall_seconds": 2.25,
+      "semantic_validation_eligible": false,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__simon_n6__4e42cbfd8652",
+      "dataset_relative_path": "raw/qasmbench/small/simon_n6/simon_n6.qasm",
+      "expected_sha256": "756eee6bf939d1b5879da3ff1bae66cfd2599b9b96515f336ecde6f9ca512fc9",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/simon_n6/simon_n6.qasm",
+      "family_id": "simon",
+      "family_original": "simon",
+      "analysis_scope": "SMALL_BENCHMARK",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_operator"
+      },
+      "error": null,
+      "raw_sha256": "756eee6bf939d1b5879da3ff1bae66cfd2599b9b96515f336ecde6f9ca512fc9",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 6,
+      "parsed_num_clbits": 6,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 6,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 24,
+        "gates": 16,
+        "two_qubit_operations": 2,
+        "logical_depth": 9
+      },
+      "normalized_sha256": "e976afb9a9702a47e892b3c99e43ced520b3df4e8e8172af52155ad650316414",
+      "artifact": "normalized/e976afb9a9702a47e892b3c99e43ced520b3df4e8e8172af52155ad650316414.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 52,
+        "gates": 44,
+        "two_qubit_operations": 14,
+        "logical_depth": 28
+      },
+      "semantic_validation": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 16,
+            "expected_comparisons": 16
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 2.8765643885612647e-16,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 1.3130000000091968,
+      "wall_seconds": 2.422000000005937,
+      "semantic_validation_eligible": true,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__teleportation_n3__9c3ae9103dae",
+      "dataset_relative_path": "raw/qasmbench/small/teleportation_n3/teleportation_n3.qasm",
+      "expected_sha256": "71891c017af93f74cf72b1f222b26d02650ec23242ba9c96b0e8c34da93a5bd6",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/teleportation_n3/teleportation_n3.qasm",
+      "family_id": "teleportation",
+      "family_original": "teleportation",
+      "analysis_scope": "SMALL_VALIDATION",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_operator"
+      },
+      "error": null,
+      "raw_sha256": "71891c017af93f74cf72b1f222b26d02650ec23242ba9c96b0e8c34da93a5bd6",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 3,
+      "parsed_num_clbits": 3,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 3,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 11,
+        "gates": 8,
+        "two_qubit_operations": 2,
+        "logical_depth": 7
+      },
+      "normalized_sha256": "540661b8a50736aaca694652cc4f08cf74fcbc64f63cc70082436d09ad721576",
+      "artifact": "normalized/540661b8a50736aaca694652cc4f08cf74fcbc64f63cc70082436d09ad721576.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 11,
+        "gates": 8,
+        "two_qubit_operations": 2,
+        "logical_depth": 7
+      },
+      "semantic_validation": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 8,
+            "expected_comparisons": 8
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 1.6719999999913853,
+      "wall_seconds": 2.8439999999973224,
+      "semantic_validation_eligible": true,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__toffoli_n3__9755b19cd5be",
+      "dataset_relative_path": "raw/qasmbench/small/toffoli_n3/toffoli_n3.qasm",
+      "expected_sha256": "3cd72f83491b25a3c7c94fa826f85fe13f1af28079268b2c34e144299380968f",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/toffoli_n3/toffoli_n3.qasm",
+      "family_id": "toffoli",
+      "family_original": "toffoli",
+      "analysis_scope": "SMALL_VALIDATION",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_operator"
+      },
+      "error": null,
+      "raw_sha256": "3cd72f83491b25a3c7c94fa826f85fe13f1af28079268b2c34e144299380968f",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 3,
+      "parsed_num_clbits": 3,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 3,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 21,
+        "gates": 18,
+        "two_qubit_operations": 6,
+        "logical_depth": 13
+      },
+      "normalized_sha256": "93f7ec259423b74ef34d96de0ca28d75fc9a48c6cb35bdb9f0b9467d450a9e50",
+      "artifact": "normalized/93f7ec259423b74ef34d96de0ca28d75fc9a48c6cb35bdb9f0b9467d450a9e50.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 21,
+        "gates": 18,
+        "two_qubit_operations": 6,
+        "logical_depth": 13
+      },
+      "semantic_validation": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 18,
+            "expected_comparisons": 18
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 1.514999999999418,
+      "wall_seconds": 2.639999999999418,
+      "semantic_validation_eligible": true,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__variational_n4__631ea71bb720",
+      "dataset_relative_path": "raw/qasmbench/small/variational_n4/variational_n4.qasm",
+      "expected_sha256": "df4ced794da7fd4ca56eb2b02bce53ee77207bec77286cb4626115c6a9b6357d",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/variational_n4/variational_n4.qasm",
+      "family_id": "variational",
+      "family_original": "variational",
+      "analysis_scope": "SMALL_VALIDATION",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_operator"
+      },
+      "error": null,
+      "raw_sha256": "df4ced794da7fd4ca56eb2b02bce53ee77207bec77286cb4626115c6a9b6357d",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 4,
+      "parsed_num_clbits": 4,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 4,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 58,
+        "gates": 54,
+        "two_qubit_operations": 16,
+        "logical_depth": 34
+      },
+      "normalized_sha256": "7ea55422e531f0cc4689bbd54f0802fdc6591cdc93e867e3d9b3f548f9ecb2e4",
+      "artifact": "normalized/7ea55422e531f0cc4689bbd54f0802fdc6591cdc93e867e3d9b3f548f9ecb2e4.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 58,
+        "gates": 54,
+        "two_qubit_operations": 16,
+        "logical_depth": 34
+      },
+      "semantic_validation": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 54,
+            "expected_comparisons": 54
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 1.562000000005355,
+      "wall_seconds": 2.6089999999967404,
+      "semantic_validation_eligible": true,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__vqe_n4__97dc0c7efbcb",
+      "dataset_relative_path": "raw/qasmbench/small/vqe_n4/vqe_n4.qasm",
+      "expected_sha256": "f6777e4fdd8eadcbc8a85a5135e797a96d3b91b3f494593a5b8c9fdcd37530c6",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/vqe_n4/vqe_n4.qasm",
+      "family_id": "vqe",
+      "family_original": "vqe",
+      "analysis_scope": "SMALL_VALIDATION",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "failed",
+        "normalization": "not_run",
+        "semantic_validation": "not_run"
+      },
+      "error": {
+        "stage": "parse",
+        "code": "parser_error",
+        "message": "QASM2ParseError: \"<input>:227,0: 'sx' is not defined in this scope\""
+      },
+      "raw_sha256": "f6777e4fdd8eadcbc8a85a5135e797a96d3b91b3f494593a5b8c9fdcd37530c6",
+      "worker_seconds": 1.625,
+      "wall_seconds": 2.889999999999418,
+      "semantic_validation_eligible": false,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__vqe_uccsd_n4__b86b9b15649b",
+      "dataset_relative_path": "raw/qasmbench/small/vqe_uccsd_n4/vqe_uccsd_n4.qasm",
+      "expected_sha256": "be59c8aa33b7cc3b997187e09c24e5f59223cfe79a0c38016d3615d828fed1dd",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/vqe_uccsd_n4/vqe_uccsd_n4.qasm",
+      "family_id": "vqe",
+      "family_original": "vqe_uccsd",
+      "analysis_scope": "SMALL_VALIDATION",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "failed",
+        "normalization": "not_run",
+        "semantic_validation": "not_run"
+      },
+      "error": {
+        "stage": "parse",
+        "code": "parser_error",
+        "message": "QASM2ParseError: \"<input>:447,8: 'q' is not defined in this scope\""
+      },
+      "raw_sha256": "be59c8aa33b7cc3b997187e09c24e5f59223cfe79a0c38016d3615d828fed1dd",
+      "worker_seconds": 1.2660000000032596,
+      "wall_seconds": 2.375,
+      "semantic_validation_eligible": false,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__vqe_uccsd_n6__d90e3c2fb72f",
+      "dataset_relative_path": "raw/qasmbench/small/vqe_uccsd_n6/vqe_uccsd_n6.qasm",
+      "expected_sha256": "f80361ccbdb3c333ba29a5efce4d1f0b1c018b4a63d40e9c2976df2144747fea",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/vqe_uccsd_n6/vqe_uccsd_n6.qasm",
+      "family_id": "vqe",
+      "family_original": "vqe_uccsd",
+      "analysis_scope": "SMALL_BENCHMARK",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "failed",
+        "normalization": "not_run",
+        "semantic_validation": "not_run"
+      },
+      "error": {
+        "stage": "parse",
+        "code": "parser_error",
+        "message": "QASM2ParseError: \"<input>:2508,8: 'q' is not defined in this scope\""
+      },
+      "raw_sha256": "f80361ccbdb3c333ba29a5efce4d1f0b1c018b4a63d40e9c2976df2144747fea",
+      "worker_seconds": 1.187000000005355,
+      "wall_seconds": 2.312000000005355,
+      "semantic_validation_eligible": false,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__vqe_uccsd_n8__c24406cb269f",
+      "dataset_relative_path": "raw/qasmbench/small/vqe_uccsd_n8/vqe_uccsd_n8.qasm",
+      "expected_sha256": "5bf2dd10d4767825289ebe9e30933986fa2782063cf60066a44487d7f257b115",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/vqe_uccsd_n8/vqe_uccsd_n8.qasm",
+      "family_id": "vqe",
+      "family_original": "vqe_uccsd",
+      "analysis_scope": "SMALL_BENCHMARK",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "failed",
+        "normalization": "not_run",
+        "semantic_validation": "not_run"
+      },
+      "error": {
+        "stage": "parse",
+        "code": "parser_error",
+        "message": "QASM2ParseError: \"<input>:11035,8: 'q' is not defined in this scope\""
+      },
+      "raw_sha256": "5bf2dd10d4767825289ebe9e30933986fa2782063cf60066a44487d7f257b115",
+      "worker_seconds": 1.2810000000026776,
+      "wall_seconds": 2.3589999999967404,
+      "semantic_validation_eligible": false,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    },
+    {
+      "benchmark_id": "qasmbench__wstate_n3__301fb3f3ce83",
+      "dataset_relative_path": "raw/qasmbench/small/wstate_n3/wstate_n3.qasm",
+      "expected_sha256": "9077432a88fea0f3da2c3b24558333c1a329261b20836ba82b253418d8c7b0dd",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/wstate_n3/wstate_n3.qasm",
+      "family_id": "wstate",
+      "family_original": "wstate",
+      "analysis_scope": "SMALL_VALIDATION",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_operator"
+      },
+      "error": null,
+      "raw_sha256": "9077432a88fea0f3da2c3b24558333c1a329261b20836ba82b253418d8c7b0dd",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 3,
+      "parsed_num_clbits": 3,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 3,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 9,
+        "gates": 6,
+        "two_qubit_operations": 2,
+        "logical_depth": 6
+      },
+      "normalized_sha256": "0c71994c4f2e457fad16fb5582f171db97177460916bc0b225faf1acab13671d",
+      "artifact": "normalized/0c71994c4f2e457fad16fb5582f171db97177460916bc0b225faf1acab13671d.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 33,
+        "gates": 30,
+        "two_qubit_operations": 9,
+        "logical_depth": 23
+      },
+      "semantic_validation": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 6,
+            "expected_comparisons": 6
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 2.9893669801409083e-16,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 1.5470000000059372,
+      "wall_seconds": 2.577999999994063,
+      "semantic_validation_eligible": true,
+      "run_id": "68c8637ed7be458b8cf3a7843d830e86"
+    }
+  ],
+  "duplicate_groups": {},
+  "semantic_validation_eligible_ids": [
+    "qasmbench__adder_n10__485a03faa769",
+    "qasmbench__adder_n4__da4e2591a87e",
+    "qasmbench__basis_change_n3__3a5d56fa2123",
+    "qasmbench__basis_test_n4__ef9acda3b336",
+    "qasmbench__basis_trotter_n4__7cba79cc659a",
+    "qasmbench__bell_n4__9cd82db3c7f1",
+    "qasmbench__cat_state_n4__06c7182712b2",
+    "qasmbench__deutsch_n2__6e8b9b278d17",
+    "qasmbench__dnn_n2__ee75fefd73f4",
+    "qasmbench__error_correctiond3_n5__7c588a2da817",
+    "qasmbench__fredkin_n3__2b8c96df511f",
+    "qasmbench__grover_n2__ac7c96f85bec",
+    "qasmbench__hs4_n4__0b13fb096a30",
+    "qasmbench__ising_n10__6e5469fa96e3",
+    "qasmbench__iswap_n2__a24949596a1e",
+    "qasmbench__linearsolver_n3__5c9599f1db9a",
+    "qasmbench__lpn_n5__97b4e03d2ac4",
+    "qasmbench__pea_n5__361866f800cc",
+    "qasmbench__qaoa_n3__fc9c7db91084",
+    "qasmbench__qaoa_n6__90dc3c78dd0e",
+    "qasmbench__qec_en_n5__48224f8a01e7",
+    "qasmbench__qft_n4__2299a23030dd",
+    "qasmbench__qpe_n9__95c652051bae",
+    "qasmbench__qrng_n4__0ae187d22bcf",
+    "qasmbench__quantumwalks_n2__913ee1a638ca",
+    "qasmbench__sat_n7__d21b1f0c568b",
+    "qasmbench__simon_n6__4e42cbfd8652",
+    "qasmbench__teleportation_n3__9c3ae9103dae",
+    "qasmbench__toffoli_n3__9755b19cd5be",
+    "qasmbench__variational_n4__631ea71bb720",
+    "qasmbench__wstate_n3__301fb3f3ce83"
+  ]
+}

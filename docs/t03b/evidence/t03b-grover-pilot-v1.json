@@ -1,0 +1,624 @@
+{
+  "report_version": 2,
+  "run_id": "6ce4932036884dc19c77ca02506ec8c9",
+  "status": "complete",
+  "selection": "selected",
+  "policy": "aster-static-v1",
+  "manifest": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\docs\\t03\\v2\\benchmark_manifest.csv",
+  "manifest_sha256": "10e7570ad835c9d05a866b67d96d668e0ec53cea34e8dad2cc4d838b5064a565",
+  "expected_benchmark_ids": [
+    "mqtbench__grover_indep_opt0_10__29f73d018b25",
+    "mqtbench__grover_indep_opt0_11__bb3d2587dee3",
+    "mqtbench__grover_indep_opt0_12__264cfe4b77d5",
+    "mqtbench__grover_indep_opt0_6__422eaf6c6dfd",
+    "mqtbench__grover_indep_opt0_7__8bf3e4c2bafd",
+    "mqtbench__grover_indep_opt0_8__def13ff6ca13",
+    "mqtbench__grover_indep_opt0_9__f59ad1246764"
+  ],
+  "wall_timeout_seconds": 45,
+  "qasmbench_small_qelib": null,
+  "normalization_limits": {
+    "max_instructions": 50000,
+    "max_depth": 32,
+    "max_expansion_steps": 200000,
+    "max_seconds": 15.0
+  },
+  "semantic_limits": {
+    "operator_qubits": 6,
+    "probe_qubits": 10,
+    "max_work": 2000,
+    "local_qubits": 4,
+    "local_checks": 16,
+    "random_probes": 3,
+    "seed": 3703,
+    "atol": 1e-09,
+    "rtol": 1e-09
+  },
+  "rows": [
+    {
+      "benchmark_id": "mqtbench__grover_indep_opt0_10__29f73d018b25",
+      "dataset_relative_path": "raw/mqtbench/grover_indep_opt0_10.qasm",
+      "expected_sha256": "d52e81b334bae5f2d2951b32f46de65cffec7489f6f8c30b34bcfcbe9739c93c",
+      "historical_source_sha256": null,
+      "source": "MQT Bench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "grover_indep_opt0_10.qasm",
+      "family_id": "grover",
+      "family_original": "grover",
+      "analysis_scope": "PRIMARY_CANDIDATE",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "unverified"
+      },
+      "error": null,
+      "raw_sha256": "d52e81b334bae5f2d2951b32f46de65cffec7489f6f8c30b34bcfcbe9739c93c",
+      "qasm_version": "3.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm3.loads",
+      "parser_version": "0.6.0",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "stdgates.inc",
+          "provider": "qiskit_qasm3_import",
+          "sha256": null
+        }
+      ],
+      "parsed_num_qubits": 10,
+      "parsed_num_clbits": 10,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 10,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 38,
+        "gates": 27,
+        "two_qubit_operations": 0,
+        "logical_depth": 19
+      },
+      "normalized_sha256": "f242dea6042d811918ac326dba44b11f8d39faca6926ba8c2f0a11a0f45b891d",
+      "artifact": "normalized/f242dea6042d811918ac326dba44b11f8d39faca6926ba8c2f0a11a0f45b891d.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 33681,
+        "gates": 33670,
+        "two_qubit_operations": 13022,
+        "logical_depth": 23243
+      },
+      "semantic_validation": {
+        "status": "unverified",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "skipped",
+            "reason": "No expansions fit the configured local limits",
+            "max_absolute_error": 0.0,
+            "comparisons": 0,
+            "expected_comparisons": 17
+          },
+          {
+            "method": "whole_circuit",
+            "status": "skipped",
+            "reason": "numerical_work_limit: Circuit exceeds numerical instruction/work limits",
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 13.703000000008615,
+      "wall_seconds": 14.968999999997322,
+      "semantic_validation_eligible": false,
+      "run_id": "6ce4932036884dc19c77ca02506ec8c9"
+    },
+    {
+      "benchmark_id": "mqtbench__grover_indep_opt0_11__bb3d2587dee3",
+      "dataset_relative_path": "raw/mqtbench/grover_indep_opt0_11.qasm",
+      "expected_sha256": "59b20823e110872c7f6c6370ee92566dee548c82d50aa7e6d66738b51672f88a",
+      "historical_source_sha256": null,
+      "source": "MQT Bench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "grover_indep_opt0_11.qasm",
+      "family_id": "grover",
+      "family_original": "grover",
+      "analysis_scope": "PRIMARY_CANDIDATE",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "failed",
+        "semantic_validation": "not_run"
+      },
+      "error": {
+        "stage": "normalization",
+        "code": "instruction_limit",
+        "message": "Exceeded 50000 normalized instructions"
+      },
+      "raw_sha256": "59b20823e110872c7f6c6370ee92566dee548c82d50aa7e6d66738b51672f88a",
+      "qasm_version": "3.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm3.loads",
+      "parser_version": "0.6.0",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "stdgates.inc",
+          "provider": "qiskit_qasm3_import",
+          "sha256": null
+        }
+      ],
+      "parsed_num_qubits": 11,
+      "parsed_num_clbits": 11,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 11,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 48,
+        "gates": 36,
+        "two_qubit_operations": 0,
+        "logical_depth": 27
+      },
+      "worker_seconds": 12.0,
+      "wall_seconds": 13.296999999991385,
+      "semantic_validation_eligible": false,
+      "run_id": "6ce4932036884dc19c77ca02506ec8c9"
+    },
+    {
+      "benchmark_id": "mqtbench__grover_indep_opt0_12__264cfe4b77d5",
+      "dataset_relative_path": "raw/mqtbench/grover_indep_opt0_12.qasm",
+      "expected_sha256": "f704a9bb66471faf0d18c520e19cc496313a9a4daffa98ebd7bede4c77ae46db",
+      "historical_source_sha256": null,
+      "source": "MQT Bench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "grover_indep_opt0_12.qasm",
+      "family_id": "grover",
+      "family_original": "grover",
+      "analysis_scope": "PRIMARY_CANDIDATE",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "failed",
+        "semantic_validation": "not_run"
+      },
+      "error": {
+        "stage": "normalization",
+        "code": "instruction_limit",
+        "message": "Exceeded 50000 normalized instructions"
+      },
+      "raw_sha256": "f704a9bb66471faf0d18c520e19cc496313a9a4daffa98ebd7bede4c77ae46db",
+      "qasm_version": "3.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm3.loads",
+      "parser_version": "0.6.0",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "stdgates.inc",
+          "provider": "qiskit_qasm3_import",
+          "sha256": null
+        }
+      ],
+      "parsed_num_qubits": 12,
+      "parsed_num_clbits": 12,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 12,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 60,
+        "gates": 47,
+        "two_qubit_operations": 0,
+        "logical_depth": 37
+      },
+      "worker_seconds": 19.515999999988708,
+      "wall_seconds": 20.875,
+      "semantic_validation_eligible": false,
+      "run_id": "6ce4932036884dc19c77ca02506ec8c9"
+    },
+    {
+      "benchmark_id": "mqtbench__grover_indep_opt0_6__422eaf6c6dfd",
+      "dataset_relative_path": "raw/mqtbench/grover_indep_opt0_6.qasm",
+      "expected_sha256": "711a1fc1ff564a82aa5a107749ddc1f3a3ce12a99ddd82132f47d6d954b37d59",
+      "historical_source_sha256": null,
+      "source": "MQT Bench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "grover_indep_opt0_6.qasm",
+      "family_id": "grover",
+      "family_original": "grover",
+      "analysis_scope": "SMALL_BENCHMARK",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_operator"
+      },
+      "error": null,
+      "raw_sha256": "711a1fc1ff564a82aa5a107749ddc1f3a3ce12a99ddd82132f47d6d954b37d59",
+      "qasm_version": "3.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm3.loads",
+      "parser_version": "0.6.0",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "stdgates.inc",
+          "provider": "qiskit_qasm3_import",
+          "sha256": null
+        }
+      ],
+      "parsed_num_qubits": 6,
+      "parsed_num_clbits": 6,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 6,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 17,
+        "gates": 10,
+        "two_qubit_operations": 0,
+        "logical_depth": 6
+      },
+      "normalized_sha256": "e77600ca3154a8513f1b531eed4aa43a85a092790c52d83a2569ef42021356fe",
+      "artifact": "normalized/e77600ca3154a8513f1b531eed4aa43a85a092790c52d83a2569ef42021356fe.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 1201,
+        "gates": 1194,
+        "two_qubit_operations": 440,
+        "logical_depth": 794
+      },
+      "semantic_validation": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "skipped",
+            "reason": "No expansions fit the configured local limits",
+            "max_absolute_error": 0.0,
+            "comparisons": 0,
+            "expected_comparisons": 4
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 5.014999999999418,
+      "wall_seconds": 6.437000000005355,
+      "semantic_validation_eligible": true,
+      "run_id": "6ce4932036884dc19c77ca02506ec8c9"
+    },
+    {
+      "benchmark_id": "mqtbench__grover_indep_opt0_7__8bf3e4c2bafd",
+      "dataset_relative_path": "raw/mqtbench/grover_indep_opt0_7.qasm",
+      "expected_sha256": "8a12d58e940345dfa73eac168ee8b40b2845119f9a43276971d6ac409139eafe",
+      "historical_source_sha256": null,
+      "source": "MQT Bench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "grover_indep_opt0_7.qasm",
+      "family_id": "grover",
+      "family_original": "grover",
+      "analysis_scope": "SMALL_BENCHMARK",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "unverified"
+      },
+      "error": null,
+      "raw_sha256": "8a12d58e940345dfa73eac168ee8b40b2845119f9a43276971d6ac409139eafe",
+      "qasm_version": "3.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm3.loads",
+      "parser_version": "0.6.0",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "stdgates.inc",
+          "provider": "qiskit_qasm3_import",
+          "sha256": null
+        }
+      ],
+      "parsed_num_qubits": 7,
+      "parsed_num_clbits": 7,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 7,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 21,
+        "gates": 13,
+        "two_qubit_operations": 0,
+        "logical_depth": 8
+      },
+      "normalized_sha256": "0358f2e0c81a2712b386e77318fbd22a4b110f5c1b204b2ff83d13c0e7a5e10b",
+      "artifact": "normalized/0358f2e0c81a2712b386e77318fbd22a4b110f5c1b204b2ff83d13c0e7a5e10b.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 3423,
+        "gates": 3415,
+        "two_qubit_operations": 1332,
+        "logical_depth": 2222
+      },
+      "semantic_validation": {
+        "status": "unverified",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "skipped",
+            "reason": "No expansions fit the configured local limits",
+            "max_absolute_error": 0.0,
+            "comparisons": 0,
+            "expected_comparisons": 6
+          },
+          {
+            "method": "whole_circuit",
+            "status": "skipped",
+            "reason": "numerical_work_limit: Circuit exceeds numerical instruction/work limits",
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 5.797000000005937,
+      "wall_seconds": 7.530999999988126,
+      "semantic_validation_eligible": false,
+      "run_id": "6ce4932036884dc19c77ca02506ec8c9"
+    },
+    {
+      "benchmark_id": "mqtbench__grover_indep_opt0_8__def13ff6ca13",
+      "dataset_relative_path": "raw/mqtbench/grover_indep_opt0_8.qasm",
+      "expected_sha256": "ff80588e0c6b0c766fe1cae883e92816dc971ef64aaa3bcebf370e5a7d397434",
+      "historical_source_sha256": null,
+      "source": "MQT Bench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "grover_indep_opt0_8.qasm",
+      "family_id": "grover",
+      "family_original": "grover",
+      "analysis_scope": "SMALL_BENCHMARK",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "unverified"
+      },
+      "error": null,
+      "raw_sha256": "ff80588e0c6b0c766fe1cae883e92816dc971ef64aaa3bcebf370e5a7d397434",
+      "qasm_version": "3.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm3.loads",
+      "parser_version": "0.6.0",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "stdgates.inc",
+          "provider": "qiskit_qasm3_import",
+          "sha256": null
+        }
+      ],
+      "parsed_num_qubits": 8,
+      "parsed_num_clbits": 8,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 8,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 25,
+        "gates": 16,
+        "two_qubit_operations": 0,
+        "logical_depth": 10
+      },
+      "normalized_sha256": "00f738d12eaad56b41bf64631b82db1673188d83eae0d5dcf4d24f47f6884888",
+      "artifact": "normalized/00f738d12eaad56b41bf64631b82db1673188d83eae0d5dcf4d24f47f6884888.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 7233,
+        "gates": 7224,
+        "two_qubit_operations": 2864,
+        "logical_depth": 4749
+      },
+      "semantic_validation": {
+        "status": "unverified",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "skipped",
+            "reason": "No expansions fit the configured local limits",
+            "max_absolute_error": 0.0,
+            "comparisons": 0,
+            "expected_comparisons": 8
+          },
+          {
+            "method": "whole_circuit",
+            "status": "skipped",
+            "reason": "numerical_work_limit: Circuit exceeds numerical instruction/work limits",
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 7.797000000005937,
+      "wall_seconds": 9.28200000000652,
+      "semantic_validation_eligible": false,
+      "run_id": "6ce4932036884dc19c77ca02506ec8c9"
+    },
+    {
+      "benchmark_id": "mqtbench__grover_indep_opt0_9__f59ad1246764",
+      "dataset_relative_path": "raw/mqtbench/grover_indep_opt0_9.qasm",
+      "expected_sha256": "826fab11109c55b8d7771042d97f20e52baff8c0cc9571af050bc13fddbd851c",
+      "historical_source_sha256": null,
+      "source": "MQT Bench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "grover_indep_opt0_9.qasm",
+      "family_id": "grover",
+      "family_original": "grover",
+      "analysis_scope": "SMALL_BENCHMARK",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "unverified"
+      },
+      "error": null,
+      "raw_sha256": "826fab11109c55b8d7771042d97f20e52baff8c0cc9571af050bc13fddbd851c",
+      "qasm_version": "3.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm3.loads",
+      "parser_version": "0.6.0",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "stdgates.inc",
+          "provider": "qiskit_qasm3_import",
+          "sha256": null
+        }
+      ],
+      "parsed_num_qubits": 9,
+      "parsed_num_clbits": 9,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 9,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 31,
+        "gates": 21,
+        "two_qubit_operations": 0,
+        "logical_depth": 14
+      },
+      "normalized_sha256": "da3a40e104b6671c34facb881adb4eb73f69e3718c214fbfbff6e811bacf3a4c",
+      "artifact": "normalized/da3a40e104b6671c34facb881adb4eb73f69e3718c214fbfbff6e811bacf3a4c.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 16627,
+        "gates": 16617,
+        "two_qubit_operations": 6504,
+        "logical_depth": 11269
+      },
+      "semantic_validation": {
+        "status": "unverified",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "skipped",
+            "reason": "No expansions fit the configured local limits",
+            "max_absolute_error": 0.0,
+            "comparisons": 0,
+            "expected_comparisons": 12
+          },
+          {
+            "method": "whole_circuit",
+            "status": "skipped",
+            "reason": "numerical_work_limit: Circuit exceeds numerical instruction/work limits",
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 11.593999999997322,
+      "wall_seconds": 12.84299999999348,
+      "semantic_validation_eligible": false,
+      "run_id": "6ce4932036884dc19c77ca02506ec8c9"
+    }
+  ],
+  "duplicate_groups": {},
+  "semantic_validation_eligible_ids": [
+    "mqtbench__grover_indep_opt0_6__422eaf6c6dfd"
+  ]
+}

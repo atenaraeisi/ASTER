@@ -14,6 +14,7 @@ test = ["pytest>=7"]
 legacy_parity = ["numpy>=1.23", "pandas>=1.5"]
 # Run Qiskit compatibility tests in a separate Python 3.10/3.11 environment.
 qiskit045 = ["qiskit==0.45.3"]
+qasm3 = ["qiskit>=2,<3", "qiskit-qasm3-import>=0.6,<0.7"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

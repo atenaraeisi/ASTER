@@ -1,0 +1,1509 @@
+{
+  "report_version": 2,
+  "run_id": "8f97b1186dba44ed8abf9bee4ebbf14a",
+  "status": "complete",
+  "selection": "selected",
+  "policy": "aster-static-v1",
+  "manifest": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\docs\\t03\\v2\\benchmark_manifest.csv",
+  "manifest_sha256": "10e7570ad835c9d05a866b67d96d668e0ec53cea34e8dad2cc4d838b5064a565",
+  "expected_benchmark_ids": [
+    "qasmbench__adder_n10__485a03faa769",
+    "qasmbench__sat_n11__919d214d5a3b",
+    "supermarq__supermarq_ghz_ladder_n30__f07ca9f5d707",
+    "supermarq__supermarq_hamiltonian_simulation_tfim_n30__915afebbe455",
+    "supermarq__supermarq_qaoa_vanilla_n10__16dd64351366",
+    "supermarq__supermarq_vqe_x_basis_n10__d4ac75e93c62",
+    "mqt_v2_qft_indep_opt0_n24",
+    "mqt_v2_qpeinexact_indep_opt0_n24",
+    "mqt_v2_qnn_indep_opt0_n24",
+    "mqt_v2_vqe_su2_indep_opt0_n24",
+    "mqt_v2_qaoa_indep_opt0_n24",
+    "mqt_v2_randomcircuit_indep_opt0_n24",
+    "mqt_v2_cdkm_ripple_carry_adder_indep_opt0_n24",
+    "mqt_v2_ae_indep_opt0_n24",
+    "ref_qaoa_u3r_n32_s20261221_p1",
+    "ref_grcs_5x6_c11_i0"
+  ],
+  "wall_timeout_seconds": 45,
+  "qasmbench_small_qelib": "small",
+  "normalization_limits": {
+    "max_instructions": 50000,
+    "max_depth": 32,
+    "max_expansion_steps": 200000,
+    "max_seconds": 15.0
+  },
+  "semantic_limits": {
+    "operator_qubits": 6,
+    "probe_qubits": 10,
+    "max_work": 2000,
+    "local_qubits": 4,
+    "local_checks": 16,
+    "random_probes": 3,
+    "seed": 3703,
+    "atol": 1e-09,
+    "rtol": 1e-09
+  },
+  "rows": [
+    {
+      "benchmark_id": "qasmbench__adder_n10__485a03faa769",
+      "dataset_relative_path": "raw/qasmbench/small/adder_n10/adder_n10.qasm",
+      "expected_sha256": "89af975627593648e7aca6ac6cb936d2c872093c1eedcaa1b2ab4fa14b602624",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "small/adder_n10/adder_n10.qasm",
+      "family_id": "adder",
+      "family_original": "adder",
+      "analysis_scope": "PRIMARY_CANDIDATE",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_compositional"
+      },
+      "error": null,
+      "raw_sha256": "89af975627593648e7aca6ac6cb936d2c872093c1eedcaa1b2ab4fa14b602624",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\small\\qelib1.inc",
+          "sha256": "d5daa23fa05f73acd0a140ea0e0db587d80ecc47038776f133aeb20a926ae0e0"
+        }
+      ],
+      "parsed_num_qubits": 10,
+      "parsed_num_clbits": 5,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 10,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 19,
+        "gates": 14,
+        "two_qubit_operations": 1,
+        "logical_depth": 11
+      },
+      "normalized_sha256": "75e7dd5b4d2521d15ce2674bafc5339d268339f0ce2f0d25967a20f470afffe0",
+      "artifact": "normalized/75e7dd5b4d2521d15ce2674bafc5339d268339f0ce2f0d25967a20f470afffe0.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 147,
+        "gates": 142,
+        "two_qubit_operations": 65,
+        "logical_depth": 100
+      },
+      "semantic_validation": {
+        "status": "passed_compositional",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 14,
+            "expected_comparisons": 14
+          },
+          {
+            "method": "whole_circuit",
+            "status": "skipped",
+            "reason": "Complete compositional verification available",
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 1.4680000000080327,
+      "wall_seconds": 2.6560000000026776,
+      "semantic_validation_eligible": true,
+      "run_id": "8f97b1186dba44ed8abf9bee4ebbf14a"
+    },
+    {
+      "benchmark_id": "qasmbench__sat_n11__919d214d5a3b",
+      "dataset_relative_path": "raw/qasmbench/medium/sat_n11/sat_n11.qasm",
+      "expected_sha256": "a876bce6261e0c6b2eff07cca8606a6937fe37ba46d8b1c28cc735d9c8fa325e",
+      "historical_source_sha256": null,
+      "source": "QASMBench",
+      "source_version": "UNKNOWN",
+      "source_relative_path": "medium/sat_n11/sat_n11.qasm",
+      "family_id": "sat",
+      "family_original": "sat",
+      "analysis_scope": "PRIMARY_CANDIDATE",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "unverified"
+      },
+      "error": null,
+      "raw_sha256": "a876bce6261e0c6b2eff07cca8606a6937fe37ba46d8b1c28cc735d9c8fa325e",
+      "qasm_version": "2.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm2.loads",
+      "parser_version": "2.5.2",
+      "header_recovered": true,
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "parsed_num_qubits": 11,
+      "parsed_num_clbits": 4,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 11,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 95,
+        "gates": 91,
+        "two_qubit_operations": 0,
+        "logical_depth": 51
+      },
+      "normalized_sha256": "b7abc2da0d3295526dee9fa5cc0993da422f36fea54b6b1477e06a3c092dd76b",
+      "artifact": "normalized/b7abc2da0d3295526dee9fa5cc0993da422f36fea54b6b1477e06a3c092dd76b.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 683,
+        "gates": 679,
+        "two_qubit_operations": 252,
+        "logical_depth": 410
+      },
+      "semantic_validation": {
+        "status": "unverified",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "sampled",
+            "reason": "Checked a bounded subset of expansions",
+            "max_absolute_error": 0.0,
+            "comparisons": 16,
+            "expected_comparisons": 91
+          },
+          {
+            "method": "whole_circuit",
+            "status": "skipped",
+            "reason": "Circuit exceeds numerical qubit limits",
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 1.562999999994645,
+      "wall_seconds": 2.827999999994063,
+      "semantic_validation_eligible": false,
+      "run_id": "8f97b1186dba44ed8abf9bee4ebbf14a"
+    },
+    {
+      "benchmark_id": "supermarq__supermarq_ghz_ladder_n30__f07ca9f5d707",
+      "dataset_relative_path": "raw/supermarq/t03_supermarq_raw_v1/raw/supermarq_ghz_ladder_n30.qasm",
+      "expected_sha256": "f31dac83050630cd3519c97166fe5c3a2d8027c8c0780c0321518b853de99214",
+      "historical_source_sha256": null,
+      "source": "SupermarQ",
+      "source_version": "0.5.70",
+      "source_relative_path": "raw/supermarq_ghz_ladder_n30.qasm",
+      "family_id": "ghz_cat_state",
+      "family_original": "ghz",
+      "analysis_scope": "PRIMARY_CANDIDATE",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_exact"
+      },
+      "error": null,
+      "raw_sha256": "f31dac83050630cd3519c97166fe5c3a2d8027c8c0780c0321518b853de99214",
+      "qasm_version": "3.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm3.loads",
+      "parser_version": "0.6.0",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "stdgates.inc",
+          "provider": "qiskit_qasm3_import",
+          "sha256": null
+        }
+      ],
+      "parsed_num_qubits": 30,
+      "parsed_num_clbits": 30,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 30,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 60,
+        "gates": 30,
+        "two_qubit_operations": 29,
+        "logical_depth": 31
+      },
+      "normalized_sha256": "de4609c75983e92143a74ab94e294c57deab065f78b651505542308f0bb8e751",
+      "artifact": "normalized/de4609c75983e92143a74ab94e294c57deab065f78b651505542308f0bb8e751.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 60,
+        "gates": 30,
+        "two_qubit_operations": 29,
+        "logical_depth": 31
+      },
+      "semantic_validation": {
+        "status": "passed_exact",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "exact_structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 1.6560000000026776,
+      "wall_seconds": 2.7339999999967404,
+      "semantic_validation_eligible": true,
+      "run_id": "8f97b1186dba44ed8abf9bee4ebbf14a"
+    },
+    {
+      "benchmark_id": "supermarq__supermarq_hamiltonian_simulation_tfim_n30__915afebbe455",
+      "dataset_relative_path": "raw/supermarq/t03_supermarq_raw_v1/raw/supermarq_hamiltonian_simulation_tfim_n30.qasm",
+      "expected_sha256": "239cddfebe819a7d8fe4faa3b77acb2335ce49812eb7402a5fe6ab11a9dd0ecd",
+      "historical_source_sha256": null,
+      "source": "SupermarQ",
+      "source_version": "0.5.70",
+      "source_relative_path": "raw/supermarq_hamiltonian_simulation_tfim_n30.qasm",
+      "family_id": "ising_simulation",
+      "family_original": "hamiltonian_simulation",
+      "analysis_scope": "PRIMARY_CANDIDATE",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_exact"
+      },
+      "error": null,
+      "raw_sha256": "239cddfebe819a7d8fe4faa3b77acb2335ce49812eb7402a5fe6ab11a9dd0ecd",
+      "qasm_version": "3.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm3.loads",
+      "parser_version": "0.6.0",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "stdgates.inc",
+          "provider": "qiskit_qasm3_import",
+          "sha256": null
+        }
+      ],
+      "parsed_num_qubits": 30,
+      "parsed_num_clbits": 30,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 30,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 561,
+        "gates": 531,
+        "two_qubit_operations": 174,
+        "logical_depth": 109
+      },
+      "normalized_sha256": "8c504e5ff767312bfdc2b0d83a1e14e9f32c4c904471ca15514d956e12caeafc",
+      "artifact": "normalized/8c504e5ff767312bfdc2b0d83a1e14e9f32c4c904471ca15514d956e12caeafc.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 561,
+        "gates": 531,
+        "two_qubit_operations": 174,
+        "logical_depth": 109
+      },
+      "semantic_validation": {
+        "status": "passed_exact",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "exact_structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 5.8439999999973224,
+      "wall_seconds": 7.139999999999418,
+      "semantic_validation_eligible": true,
+      "run_id": "8f97b1186dba44ed8abf9bee4ebbf14a"
+    },
+    {
+      "benchmark_id": "supermarq__supermarq_qaoa_vanilla_n10__16dd64351366",
+      "dataset_relative_path": "raw/supermarq/t03_supermarq_variational_v1/raw/supermarq_qaoa_vanilla_n10.qasm",
+      "expected_sha256": "f5fb19755493024673160ab99c35f44b60bb3edab2c40b37ba9e60d6f9d31293",
+      "historical_source_sha256": null,
+      "source": "SupermarQ",
+      "source_version": "0.5.70",
+      "source_relative_path": "raw/supermarq_qaoa_vanilla_n10.qasm",
+      "family_id": "qaoa",
+      "family_original": "qaoa",
+      "analysis_scope": "PRIMARY_CANDIDATE",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_exact"
+      },
+      "error": null,
+      "raw_sha256": "f5fb19755493024673160ab99c35f44b60bb3edab2c40b37ba9e60d6f9d31293",
+      "qasm_version": "3.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm3.loads",
+      "parser_version": "0.6.0",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "stdgates.inc",
+          "provider": "qiskit_qasm3_import",
+          "sha256": null
+        }
+      ],
+      "parsed_num_qubits": 10,
+      "parsed_num_clbits": 10,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 10,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 165,
+        "gates": 155,
+        "two_qubit_operations": 90,
+        "logical_depth": 72
+      },
+      "normalized_sha256": "98ba9fc4ae70cde8db2ef8ce547edba4533337c1ae3bcb4de028ddc217262506",
+      "artifact": "normalized/98ba9fc4ae70cde8db2ef8ce547edba4533337c1ae3bcb4de028ddc217262506.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 165,
+        "gates": 155,
+        "two_qubit_operations": 90,
+        "logical_depth": 72
+      },
+      "semantic_validation": {
+        "status": "passed_exact",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "exact_structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 2.422000000005937,
+      "wall_seconds": 3.7810000000026776,
+      "semantic_validation_eligible": true,
+      "run_id": "8f97b1186dba44ed8abf9bee4ebbf14a"
+    },
+    {
+      "benchmark_id": "supermarq__supermarq_vqe_x_basis_n10__d4ac75e93c62",
+      "dataset_relative_path": "raw/supermarq/t03_supermarq_variational_v1/raw/supermarq_vqe_x_basis_n10.qasm",
+      "expected_sha256": "d1fd8e76cd3642871b467889f612b3e5377a1c7dafd911416b0e31b17186c8fb",
+      "historical_source_sha256": null,
+      "source": "SupermarQ",
+      "source_version": "0.5.70",
+      "source_relative_path": "raw/supermarq_vqe_x_basis_n10.qasm",
+      "family_id": "vqe",
+      "family_original": "vqe",
+      "analysis_scope": "PRIMARY_CANDIDATE",
+      "source_variant": "",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_exact"
+      },
+      "error": null,
+      "raw_sha256": "d1fd8e76cd3642871b467889f612b3e5377a1c7dafd911416b0e31b17186c8fb",
+      "qasm_version": "3.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm3.loads",
+      "parser_version": "0.6.0",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "stdgates.inc",
+          "provider": "qiskit_qasm3_import",
+          "sha256": null
+        }
+      ],
+      "parsed_num_qubits": 10,
+      "parsed_num_clbits": 10,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 10,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 69,
+        "gates": 59,
+        "two_qubit_operations": 9,
+        "logical_depth": 15
+      },
+      "normalized_sha256": "61acd5905c1b0a435611c09ee75a28f954b2127fec84ae5d7c8eaf5d1691b6c1",
+      "artifact": "normalized/61acd5905c1b0a435611c09ee75a28f954b2127fec84ae5d7c8eaf5d1691b6c1.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 69,
+        "gates": 59,
+        "two_qubit_operations": 9,
+        "logical_depth": 15
+      },
+      "semantic_validation": {
+        "status": "passed_exact",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "exact_structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 1.8289999999979045,
+      "wall_seconds": 2.937999999994645,
+      "semantic_validation_eligible": true,
+      "run_id": "8f97b1186dba44ed8abf9bee4ebbf14a"
+    },
+    {
+      "benchmark_id": "mqt_v2_qft_indep_opt0_n24",
+      "dataset_relative_path": "raw/t03_mqt_extension_v1/mqt_v2_qft_indep_opt0_n24.qasm",
+      "expected_sha256": "1a128f53739c119d00a95d4d94759f5c22b3f9854a08ef500cf69e95548b0942",
+      "historical_source_sha256": null,
+      "source": "MQT Bench",
+      "source_version": "2.4.0",
+      "source_relative_path": "raw/qft/mqt_v2_qft_indep_opt0_n24.qasm",
+      "family_id": "qft",
+      "family_original": "qft",
+      "analysis_scope": "PRIMARY_CANDIDATE",
+      "source_variant": "INDEP_opt0",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_exact"
+      },
+      "error": null,
+      "raw_sha256": "1a128f53739c119d00a95d4d94759f5c22b3f9854a08ef500cf69e95548b0942",
+      "qasm_version": "3.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm3.loads",
+      "parser_version": "0.6.0",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "stdgates.inc",
+          "provider": "qiskit_qasm3_import",
+          "sha256": null
+        }
+      ],
+      "parsed_num_qubits": 24,
+      "parsed_num_clbits": 24,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 24,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 337,
+        "gates": 312,
+        "two_qubit_operations": 288,
+        "logical_depth": 49
+      },
+      "normalized_sha256": "bc9768d31a4b02441ff8a2973fd341c695c1dde8aa07704bfc63ea1498499b55",
+      "artifact": "normalized/bc9768d31a4b02441ff8a2973fd341c695c1dde8aa07704bfc63ea1498499b55.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 337,
+        "gates": 312,
+        "two_qubit_operations": 288,
+        "logical_depth": 49
+      },
+      "semantic_validation": {
+        "status": "passed_exact",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "exact_structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 6.485000000000582,
+      "wall_seconds": 7.952999999994063,
+      "semantic_validation_eligible": true,
+      "run_id": "8f97b1186dba44ed8abf9bee4ebbf14a"
+    },
+    {
+      "benchmark_id": "mqt_v2_qpeinexact_indep_opt0_n24",
+      "dataset_relative_path": "raw/t03_mqt_extension_v1/mqt_v2_qpeinexact_indep_opt0_n24.qasm",
+      "expected_sha256": "e1e4e77534b48811e5c04d49a2845daf2307af65dff72ca7c4a1271b6da6428c",
+      "historical_source_sha256": null,
+      "source": "MQT Bench",
+      "source_version": "2.4.0",
+      "source_relative_path": "raw/qpeinexact/mqt_v2_qpeinexact_indep_opt0_n24.qasm",
+      "family_id": "phase_estimation",
+      "family_original": "qpeinexact",
+      "analysis_scope": "PRIMARY_CANDIDATE",
+      "source_variant": "INDEP_opt0",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_exact"
+      },
+      "error": null,
+      "raw_sha256": "e1e4e77534b48811e5c04d49a2845daf2307af65dff72ca7c4a1271b6da6428c",
+      "qasm_version": "3.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm3.loads",
+      "parser_version": "0.6.0",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "stdgates.inc",
+          "provider": "qiskit_qasm3_import",
+          "sha256": null
+        }
+      ],
+      "parsed_num_qubits": 24,
+      "parsed_num_clbits": 23,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 24,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 358,
+        "gates": 334,
+        "two_qubit_operations": 287,
+        "logical_depth": 71
+      },
+      "normalized_sha256": "239c2d78e93414b486619114711bca494b791f13cf63dbae2b995163bc07b706",
+      "artifact": "normalized/239c2d78e93414b486619114711bca494b791f13cf63dbae2b995163bc07b706.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 358,
+        "gates": 334,
+        "two_qubit_operations": 287,
+        "logical_depth": 71
+      },
+      "semantic_validation": {
+        "status": "passed_exact",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "exact_structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 4.625,
+      "wall_seconds": 5.9060000000026776,
+      "semantic_validation_eligible": true,
+      "run_id": "8f97b1186dba44ed8abf9bee4ebbf14a"
+    },
+    {
+      "benchmark_id": "mqt_v2_qnn_indep_opt0_n24",
+      "dataset_relative_path": "raw/t03_mqt_extension_v1/mqt_v2_qnn_indep_opt0_n24.qasm",
+      "expected_sha256": "9a6d70e1627acfb139461cb9e44aecefb212ab7ff2045f9c4d691b524113b6f5",
+      "historical_source_sha256": null,
+      "source": "MQT Bench",
+      "source_version": "2.4.0",
+      "source_relative_path": "raw/qnn/mqt_v2_qnn_indep_opt0_n24.qasm",
+      "family_id": "qnn",
+      "family_original": "qnn",
+      "analysis_scope": "PRIMARY_CANDIDATE",
+      "source_variant": "INDEP_opt0",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_exact"
+      },
+      "error": null,
+      "raw_sha256": "9a6d70e1627acfb139461cb9e44aecefb212ab7ff2045f9c4d691b524113b6f5",
+      "qasm_version": "3.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm3.loads",
+      "parser_version": "0.6.0",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "stdgates.inc",
+          "provider": "qiskit_qasm3_import",
+          "sha256": null
+        }
+      ],
+      "parsed_num_qubits": 24,
+      "parsed_num_clbits": 24,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 24,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 192,
+        "gates": 167,
+        "two_qubit_operations": 23,
+        "logical_depth": 30
+      },
+      "normalized_sha256": "62026e88a03e5f488f52be882a01658b909f2bfb4ca1681bc618ce80e00b1664",
+      "artifact": "normalized/62026e88a03e5f488f52be882a01658b909f2bfb4ca1681bc618ce80e00b1664.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 192,
+        "gates": 167,
+        "two_qubit_operations": 23,
+        "logical_depth": 30
+      },
+      "semantic_validation": {
+        "status": "passed_exact",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "exact_structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 3.2810000000026776,
+      "wall_seconds": 4.5310000000026776,
+      "semantic_validation_eligible": true,
+      "run_id": "8f97b1186dba44ed8abf9bee4ebbf14a"
+    },
+    {
+      "benchmark_id": "mqt_v2_vqe_su2_indep_opt0_n24",
+      "dataset_relative_path": "raw/t03_mqt_extension_v1/mqt_v2_vqe_su2_indep_opt0_n24.qasm",
+      "expected_sha256": "f7155d8204e17b07754cb642bbaf129c42df49806df72cbf5c6f829de3bb2d95",
+      "historical_source_sha256": null,
+      "source": "MQT Bench",
+      "source_version": "2.4.0",
+      "source_relative_path": "raw/vqe_su2/mqt_v2_vqe_su2_indep_opt0_n24.qasm",
+      "family_id": "vqe",
+      "family_original": "vqe_su2",
+      "analysis_scope": "PRIMARY_CANDIDATE",
+      "source_variant": "INDEP_opt0",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_exact"
+      },
+      "error": null,
+      "raw_sha256": "f7155d8204e17b07754cb642bbaf129c42df49806df72cbf5c6f829de3bb2d95",
+      "qasm_version": "3.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm3.loads",
+      "parser_version": "0.6.0",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "stdgates.inc",
+          "provider": "qiskit_qasm3_import",
+          "sha256": null
+        }
+      ],
+      "parsed_num_qubits": 24,
+      "parsed_num_clbits": 24,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 24,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 286,
+        "gates": 261,
+        "two_qubit_operations": 69,
+        "logical_depth": 36
+      },
+      "normalized_sha256": "81cfe0b30339caa71ec937c1ee76153b22df09237b124cc48d73de358933c7bf",
+      "artifact": "normalized/81cfe0b30339caa71ec937c1ee76153b22df09237b124cc48d73de358933c7bf.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 286,
+        "gates": 261,
+        "two_qubit_operations": 69,
+        "logical_depth": 36
+      },
+      "semantic_validation": {
+        "status": "passed_exact",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "exact_structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 2.125,
+      "wall_seconds": 3.077999999994063,
+      "semantic_validation_eligible": true,
+      "run_id": "8f97b1186dba44ed8abf9bee4ebbf14a"
+    },
+    {
+      "benchmark_id": "mqt_v2_qaoa_indep_opt0_n24",
+      "dataset_relative_path": "raw/t03_mqt_extension_v1/mqt_v2_qaoa_indep_opt0_n24.qasm",
+      "expected_sha256": "accfa30d2628056bdff2ebeeeb9b8337c6821ebdabe9e8c4f17038d94eb454c5",
+      "historical_source_sha256": null,
+      "source": "MQT Bench",
+      "source_version": "2.4.0",
+      "source_relative_path": "raw/qaoa/mqt_v2_qaoa_indep_opt0_n24.qasm",
+      "family_id": "qaoa",
+      "family_original": "qaoa",
+      "analysis_scope": "PRIMARY_CANDIDATE",
+      "source_variant": "INDEP_opt0",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "unverified"
+      },
+      "error": null,
+      "raw_sha256": "accfa30d2628056bdff2ebeeeb9b8337c6821ebdabe9e8c4f17038d94eb454c5",
+      "qasm_version": "3.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm3.loads",
+      "parser_version": "0.6.0",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "stdgates.inc",
+          "provider": "qiskit_qasm3_import",
+          "sha256": null
+        }
+      ],
+      "parsed_num_qubits": 24,
+      "parsed_num_clbits": 24,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 24,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 369,
+        "gates": 344,
+        "two_qubit_operations": 272,
+        "logical_depth": 59
+      },
+      "normalized_sha256": "354bb6735a283f821a15fea7a5d433b5da7c01deaed8e41f58c3afc7c503a909",
+      "artifact": "normalized/354bb6735a283f821a15fea7a5d433b5da7c01deaed8e41f58c3afc7c503a909.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 913,
+        "gates": 888,
+        "two_qubit_operations": 544,
+        "logical_depth": 169
+      },
+      "semantic_validation": {
+        "status": "unverified",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "sampled",
+            "reason": "Checked a bounded subset of expansions",
+            "max_absolute_error": 0.0,
+            "comparisons": 16,
+            "expected_comparisons": 272
+          },
+          {
+            "method": "whole_circuit",
+            "status": "skipped",
+            "reason": "Circuit exceeds numerical qubit limits",
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 1.9069999999919673,
+      "wall_seconds": 2.4060000000026776,
+      "semantic_validation_eligible": false,
+      "run_id": "8f97b1186dba44ed8abf9bee4ebbf14a"
+    },
+    {
+      "benchmark_id": "mqt_v2_randomcircuit_indep_opt0_n24",
+      "dataset_relative_path": "raw/t03_mqt_extension_v1/mqt_v2_randomcircuit_indep_opt0_n24.qasm",
+      "expected_sha256": "37d3234890e559de5378be79bbd3ea50939caa0a4e65de5bce7c6444c2f1b238",
+      "historical_source_sha256": null,
+      "source": "MQT Bench",
+      "source_version": "2.4.0",
+      "source_relative_path": "raw/randomcircuit/mqt_v2_randomcircuit_indep_opt0_n24.qasm",
+      "family_id": "random_circuit",
+      "family_original": "randomcircuit",
+      "analysis_scope": "PRIMARY_CANDIDATE",
+      "source_variant": "INDEP_opt0",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "unverified"
+      },
+      "error": null,
+      "raw_sha256": "37d3234890e559de5378be79bbd3ea50939caa0a4e65de5bce7c6444c2f1b238",
+      "qasm_version": "3.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm3.loads",
+      "parser_version": "0.6.0",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "stdgates.inc",
+          "provider": "qiskit_qasm3_import",
+          "sha256": null
+        }
+      ],
+      "parsed_num_qubits": 24,
+      "parsed_num_clbits": 24,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 24,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 603,
+        "gates": 578,
+        "two_qubit_operations": 102,
+        "logical_depth": 49
+      },
+      "normalized_sha256": "bda6a54b34bf45e677cdc9bd31f21305318ed5a24c5767debbd2d2cfa2b0e29f",
+      "artifact": "normalized/bda6a54b34bf45e677cdc9bd31f21305318ed5a24c5767debbd2d2cfa2b0e29f.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 4143,
+        "gates": 4118,
+        "two_qubit_operations": 1505,
+        "logical_depth": 593
+      },
+      "semantic_validation": {
+        "status": "unverified",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "sampled",
+            "reason": "Checked a bounded subset of expansions",
+            "max_absolute_error": 4.440892098500626e-16,
+            "comparisons": 16,
+            "expected_comparisons": 301
+          },
+          {
+            "method": "whole_circuit",
+            "status": "skipped",
+            "reason": "Circuit exceeds numerical qubit limits",
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 8.5,
+      "wall_seconds": 9.859000000011292,
+      "semantic_validation_eligible": false,
+      "run_id": "8f97b1186dba44ed8abf9bee4ebbf14a"
+    },
+    {
+      "benchmark_id": "mqt_v2_cdkm_ripple_carry_adder_indep_opt0_n24",
+      "dataset_relative_path": "raw/t03_mqt_extension_v1/mqt_v2_cdkm_ripple_carry_adder_indep_opt0_n24.qasm",
+      "expected_sha256": "113c39b5f0f87869c4286ae633795f29a642e0a56ed2dc03f1dac1101899c08f",
+      "historical_source_sha256": null,
+      "source": "MQT Bench",
+      "source_version": "2.4.0",
+      "source_relative_path": "raw/cdkm_ripple_carry_adder/mqt_v2_cdkm_ripple_carry_adder_indep_opt0_n24.qasm",
+      "family_id": "adder",
+      "family_original": "cdkm_ripple_carry_adder",
+      "analysis_scope": "PRIMARY_CANDIDATE",
+      "source_variant": "INDEP_opt0",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "unverified"
+      },
+      "error": null,
+      "raw_sha256": "113c39b5f0f87869c4286ae633795f29a642e0a56ed2dc03f1dac1101899c08f",
+      "qasm_version": "3.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm3.loads",
+      "parser_version": "0.6.0",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "stdgates.inc",
+          "provider": "qiskit_qasm3_import",
+          "sha256": null
+        }
+      ],
+      "parsed_num_qubits": 24,
+      "parsed_num_clbits": 12,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 24,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 36,
+        "gates": 23,
+        "two_qubit_operations": 1,
+        "logical_depth": 24
+      },
+      "normalized_sha256": "f08b05fb891303171bd901b569cf825fa6308f43b476b4155d4d7b24c1b8278b",
+      "artifact": "normalized/f08b05fb891303171bd901b569cf825fa6308f43b476b4155d4d7b24c1b8278b.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 388,
+        "gates": 375,
+        "two_qubit_operations": 177,
+        "logical_depth": 267
+      },
+      "semantic_validation": {
+        "status": "unverified",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "sampled",
+            "reason": "Checked a bounded subset of expansions",
+            "max_absolute_error": 4.440892098500626e-16,
+            "comparisons": 16,
+            "expected_comparisons": 22
+          },
+          {
+            "method": "whole_circuit",
+            "status": "skipped",
+            "reason": "Circuit exceeds numerical qubit limits",
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 2.125,
+      "wall_seconds": 3.437000000005355,
+      "semantic_validation_eligible": false,
+      "run_id": "8f97b1186dba44ed8abf9bee4ebbf14a"
+    },
+    {
+      "benchmark_id": "mqt_v2_ae_indep_opt0_n24",
+      "dataset_relative_path": "raw/t03_mqt_ae_retry_v1/mqt_v2_ae_indep_opt0_n24.qasm",
+      "expected_sha256": "20bb053b532f1786273714dc8fe14e558d969b4e740e5b6e235bd93dfcf77f36",
+      "historical_source_sha256": null,
+      "source": "MQT Bench",
+      "source_version": "2.4.0",
+      "source_relative_path": "mqt_v2_ae_indep_opt0_n24/candidate.qasm",
+      "family_id": "amplitude_estimation",
+      "family_original": "ae",
+      "analysis_scope": "PRIMARY_CANDIDATE",
+      "source_variant": "INDEP_opt0_local_matrix_export",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "unverified"
+      },
+      "error": null,
+      "raw_sha256": "20bb053b532f1786273714dc8fe14e558d969b4e740e5b6e235bd93dfcf77f36",
+      "qasm_version": "3.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm3.loads",
+      "parser_version": "0.6.0",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "stdgates.inc",
+          "provider": "qiskit_qasm3_import",
+          "sha256": null
+        }
+      ],
+      "parsed_num_qubits": 24,
+      "parsed_num_clbits": 24,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 24,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 84,
+        "gates": 59,
+        "two_qubit_operations": 34,
+        "logical_depth": 27
+      },
+      "normalized_sha256": "e342981222b61d2dd2643f7857d04642af2d66edb226e245c7d84f2a962f69ba",
+      "artifact": "normalized/e342981222b61d2dd2643f7857d04642af2d66edb226e245c7d84f2a962f69ba.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 524,
+        "gates": 499,
+        "two_qubit_operations": 321,
+        "logical_depth": 164
+      },
+      "semantic_validation": {
+        "status": "unverified",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "sampled",
+            "reason": "Checked a bounded subset of expansions",
+            "max_absolute_error": 0.0,
+            "comparisons": 16,
+            "expected_comparisons": 24
+          },
+          {
+            "method": "whole_circuit",
+            "status": "skipped",
+            "reason": "Circuit exceeds numerical qubit limits",
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 6.797000000005937,
+      "wall_seconds": 8.35899999999674,
+      "semantic_validation_eligible": false,
+      "run_id": "8f97b1186dba44ed8abf9bee4ebbf14a"
+    },
+    {
+      "benchmark_id": "ref_qaoa_u3r_n32_s20261221_p1",
+      "dataset_relative_path": "raw/t03_reference_qaoa_v1/ref_qaoa_u3r_n32_s20261221_p1.qasm",
+      "expected_sha256": "2b529de9ea98729cd1442e43740c2b4132983b4aa74333dcd32d6650e3c5d2f8",
+      "historical_source_sha256": null,
+      "source": "Reference QAOA",
+      "source_version": "",
+      "source_relative_path": "raw/ref_qaoa_u3r_n32_s20261221_p1.qasm",
+      "family_id": "qaoa",
+      "family_original": "qaoa_u3r",
+      "analysis_scope": "PRIMARY_CANDIDATE",
+      "source_variant": "reference_style_not_original_paper_instance",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "unverified"
+      },
+      "error": null,
+      "raw_sha256": "2b529de9ea98729cd1442e43740c2b4132983b4aa74333dcd32d6650e3c5d2f8",
+      "qasm_version": "3.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm3.loads",
+      "parser_version": "0.6.0",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "stdgates.inc",
+          "provider": "qiskit_qasm3_import",
+          "sha256": null
+        }
+      ],
+      "parsed_num_qubits": 32,
+      "parsed_num_clbits": 32,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 32,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 144,
+        "gates": 112,
+        "two_qubit_operations": 48,
+        "logical_depth": 10
+      },
+      "normalized_sha256": "2673368fe09ebe50e003156a3216fdc68b8597e50be7c66a66fa2a4758c05e0e",
+      "artifact": "normalized/2673368fe09ebe50e003156a3216fdc68b8597e50be7c66a66fa2a4758c05e0e.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 240,
+        "gates": 208,
+        "two_qubit_operations": 96,
+        "logical_depth": 24
+      },
+      "semantic_validation": {
+        "status": "unverified",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "sampled",
+            "reason": "Checked a bounded subset of expansions",
+            "max_absolute_error": 0.0,
+            "comparisons": 16,
+            "expected_comparisons": 48
+          },
+          {
+            "method": "whole_circuit",
+            "status": "skipped",
+            "reason": "Circuit exceeds numerical qubit limits",
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 2.5310000000026776,
+      "wall_seconds": 4.0310000000026776,
+      "semantic_validation_eligible": false,
+      "run_id": "8f97b1186dba44ed8abf9bee4ebbf14a"
+    },
+    {
+      "benchmark_id": "ref_grcs_5x6_c11_i0",
+      "dataset_relative_path": "raw/t03_reference_grcs_v1/ref_grcs_5x6_c11_i0.qasm",
+      "expected_sha256": "7d3e01db5d100b73a9208c848f13d8c233fa2d99af5e3a3df714d6d60537bf91",
+      "historical_source_sha256": null,
+      "source": "Reference GRCS",
+      "source_version": "f4981a798219c20860ad0926a36b93bcfe3471ca",
+      "source_relative_path": "raw/ref_grcs_5x6_c11_i0.qasm",
+      "family_id": "random_circuit",
+      "family_original": "grcs",
+      "analysis_scope": "PRIMARY_CANDIDATE",
+      "source_variant": "official_source_transcribed_terminal_readout",
+      "policy": "aster-static-v1",
+      "stages": {
+        "identity": "passed",
+        "parse": "passed",
+        "normalization": "passed",
+        "semantic_validation": "passed_exact"
+      },
+      "error": null,
+      "raw_sha256": "7d3e01db5d100b73a9208c848f13d8c233fa2d99af5e3a3df714d6d60537bf91",
+      "qasm_version": "3.0",
+      "qiskit_version": "2.5.2",
+      "parser": "qiskit.qasm3.loads",
+      "parser_version": "0.6.0",
+      "header_recovered": false,
+      "includes": [
+        {
+          "name": "stdgates.inc",
+          "provider": "qiskit_qasm3_import",
+          "sha256": null
+        }
+      ],
+      "parsed_num_qubits": 30,
+      "parsed_num_clbits": 30,
+      "manifest_width_mismatches": {},
+      "manifest_num_qubits": 30,
+      "manifest_num_clbits": null,
+      "original_metrics": {
+        "instructions": 270,
+        "gates": 240,
+        "two_qubit_operations": 63,
+        "logical_depth": 13
+      },
+      "normalized_sha256": "0adf2982005a44494566d41927b49a1630e48ffd73883da5dc2cbb060dc79938",
+      "artifact": "normalized/0adf2982005a44494566d41927b49a1630e48ffd73883da5dc2cbb060dc79938.json",
+      "artifact_roundtrip": "passed",
+      "normalized_metrics": {
+        "instructions": 270,
+        "gates": 240,
+        "two_qubit_operations": 63,
+        "logical_depth": 13
+      },
+      "semantic_validation": {
+        "status": "passed_exact",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "exact_structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "worker_seconds": 2.687999999994645,
+      "wall_seconds": 4.0,
+      "semantic_validation_eligible": true,
+      "run_id": "8f97b1186dba44ed8abf9bee4ebbf14a"
+    }
+  ],
+  "duplicate_groups": {},
+  "semantic_validation_eligible_ids": [
+    "qasmbench__adder_n10__485a03faa769",
+    "supermarq__supermarq_ghz_ladder_n30__f07ca9f5d707",
+    "supermarq__supermarq_hamiltonian_simulation_tfim_n30__915afebbe455",
+    "supermarq__supermarq_qaoa_vanilla_n10__16dd64351366",
+    "supermarq__supermarq_vqe_x_basis_n10__d4ac75e93c62",
+    "mqt_v2_qft_indep_opt0_n24",
+    "mqt_v2_qpeinexact_indep_opt0_n24",
+    "mqt_v2_qnn_indep_opt0_n24",
+    "mqt_v2_vqe_su2_indep_opt0_n24",
+    "ref_grcs_5x6_c11_i0"
+  ]
+}
