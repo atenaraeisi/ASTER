@@ -1,8 +1,8 @@
 """Generator-neutral materialization of an ordered, statically valid reuse plan.
 
 Scope: Qiskit 0.45.3, unitary Gate operations, barriers, terminal measures.
-Every reused predecessor must have a terminal computational-basis measurement;
-otherwise materialization is rejected to avoid discarding a quantum output state.
+Measured predecessors are measured before the reuse reset. Unmeasured
+predecessors are allowed by default and rejected in strict mode.
 The shared compiler does *not* use any generator's internal compiler, and
 therefore is not claimed to reproduce its exact gate schedule or routing costs.
 It preserves logical dependencies and classical measurement destinations,
@@ -35,13 +35,14 @@ class MaterializationResult:
     source_measurement_count: int
     compiled_measurement_count: int
     emitted_reset_count: int
+    require_terminal_measurement: bool = False
 
     def as_metadata(self) -> dict:
         return {
             "schema_version": 1,
             "static_compilation_only": True,
             "physical_gain_measured": False,
-            "reuse_predecessors_require_terminal_measurement": True,
+            "reuse_predecessors_require_terminal_measurement": self.require_terminal_measurement,
             "active_width": self.active_width,
             "full_width": self.full_width,
             "logical_to_physical": {str(k): v for k, v in self.logical_to_physical.items()},
@@ -74,16 +75,21 @@ class StaticPlanMaterializer:
     Supply an existing checker to avoid repeating graph preprocessing when
     materializing many valid search candidates of the same source circuit.
 
-    Reuse is restricted to lifetimes whose predecessor has a terminal
-    computational-basis measurement. This ensures that the predecessor's
-    classical output is retained before the shared wire is reset. Unmeasured
-    final quantum outputs are never silently discarded. Exact semantic
-    equivalence is tested separately for small measured circuits.
+    Measured predecessors complete their measurements before the reset.
+    Unmeasured predecessors are allowed by default. Set
+    ``require_terminal_measurement=True`` to reject them, or supply a checker
+    configured with this policy.
     """
 
-    def __init__(self, source_circuit: Any, *, checker: ReuseValidityChecker | None = None):
+    def __init__(self, source_circuit: Any, *, checker: ReuseValidityChecker | None = None,
+                 require_terminal_measurement: bool = False):
         self.source = source_circuit
-        self.checker = checker if checker is not None else ReuseValidityChecker(source_circuit)
+        if checker is None:
+            checker = ReuseValidityChecker(
+                source_circuit, require_terminal_measurement=require_terminal_measurement)
+        elif require_terminal_measurement and not checker.require_terminal_measurement:
+            raise ValueError("checker must enable require_terminal_measurement when requested")
+        self.checker = checker
         if self.checker.source_circuit is not source_circuit:
             raise ValueError("checker must be constructed for exactly this source circuit")
         if self.checker.unsupported is not None:
@@ -184,7 +190,9 @@ class StaticPlanMaterializer:
                 raise AssertionError("active boundary missing a source instruction")
             # Same policy as the search/compatibility index; a failure here
             # would indicate an internal checker inconsistency, not a new rule.
-            if a not in self.checker.terminally_measured:
+            if (self.checker.require_terminal_measurement
+                    and self.checker.terminally_measured is not None
+                    and a not in self.checker.terminally_measured):
                 raise AssertionError("checker accepted an unmeasured predecessor")
             graph.add_edge(last[a], first[b])
             reset_at.setdefault(first[b], []).append(b)
@@ -229,4 +237,5 @@ class StaticPlanMaterializer:
             source_measurement_count=source_measurements,
             compiled_measurement_count=count_measures,
             emitted_reset_count=count_resets,
+            require_terminal_measurement=bool(self.checker.require_terminal_measurement),
         )

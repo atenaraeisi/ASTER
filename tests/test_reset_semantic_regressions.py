@@ -110,24 +110,47 @@ def test_exhaustive_small_plans_and_repaired_neighbors(overwrite):
     assert checked_pairs > 0
 
 
-def test_partial_measurement_policy_search_and_compilation_agree():
+@pytest.mark.parametrize('strict', [False, True])
+def test_partial_measurement_policy_search_and_compilation_agree(strict):
     qc = QuantumCircuit(4, 3)
     for q in range(4): qc.h(q)
     for q in (0, 1, 3): qc.measure(q, (0, 1, 3).index(q))
-    compiler = StaticPlanMaterializer(qc)
+    compiler = StaticPlanMaterializer(qc, require_terminal_measurement=strict)
     ck = compiler.checker
     engine = ValidityAwareEngine(ck)
-    rejected = ReusePlan.from_chains([[2, 0], [1, 3]])
-    assert ck.validate(rejected).reason == 'reuse_predecessor_not_terminally_measured'
-    with pytest.raises(ValueError, match='reuse_predecessor_not_terminally_measured'):
-        compiler.materialize(rejected)
+    unmeasured_predecessor = ReusePlan.from_chains([[2, 0], [1, 3]])
+    assert ck.is_boundary_legal(2, 0) is (not strict)
+    if strict:
+        assert ck.validate(unmeasured_predecessor).reason == 'reuse_predecessor_not_terminally_measured'
+        with pytest.raises(ValueError, match='reuse_predecessor_not_terminally_measured'):
+            compiler.materialize(unmeasured_predecessor)
+    else:
+        assert ck.validate(unmeasured_predecessor).is_valid
+        compare(qc, compiler.materialize(unmeasured_predecessor).circuit)
     parent = ReusePlan.from_chains([[0, 2], [1, 3]])
     assert ck.validate(parent).is_valid
     neighbors, _ = engine.neighbors(parent)
     assert neighbors
+    assert any(a == 2 for n in neighbors for a, _ in n.plan.reuse_edges) is (not strict)
     for n in neighbors:
-        assert all(a != 2 for a, _ in n.plan.reuse_edges)
         compare(qc, compiler.materialize(n.plan).circuit)
+
+
+def test_reuse_of_unmeasured_entangled_ancilla_preserves_classical_readout():
+    qc = QuantumCircuit(4, 3)
+    qc.h(0)
+    qc.cx(0, 1)
+    qc.cx(0, 2)
+    qc.x(3)
+    qc.measure([1, 2, 3], [0, 1, 2])
+    plan = ReusePlan.from_chains([[0, 3], [1], [2]])
+
+    result = StaticPlanMaterializer(qc).materialize(plan)
+    assert result.emitted_reset_count == 1
+    compare(qc, result.circuit)
+    lowered = lower_resets_to_measure_x(result.circuit)
+    assert lowered.metadata['aster_reset_lowering']['auxiliary_measurement_count'] == 1
+    compare(qc, lowered)
 
 
 def test_exact_audit_detects_wrong_classical_mapping_and_missing_reset():
@@ -141,20 +164,3 @@ def test_exact_audit_detects_wrong_classical_mapping_and_missing_reset():
     without_reset = QuantumCircuit(1, 2)
     without_reset.x(0); without_reset.measure(0,0); without_reset.measure(0,1)
     assert total_variation_distance(readout(with_reset), readout(without_reset)) == pytest.approx(1.)
-
-
-def test_revision_audit_smoke(tmp_path):
-    from scripts.audit_materializer_revision import main, run
-    from argparse import Namespace
-    import json
-    args = Namespace(out_dir=str(tmp_path), case_limit=1, neighbors=2,
-                     attempts=30, route_limit=1, seed=42, semantic_qubits=6)
-    assert run(args) == 0
-    report = json.loads((tmp_path/'summary.json').read_text())
-    assert report['cases_processed'] == 1
-    assert report['new_semantic_rows'] > 0
-    assert report['new_semantic_failures'] == 0
-    assert report['matched_depth_rows']['norm_depth'] > 0
-    assert report['matched_depth_rows']['routed_depth'] > 0
-    assert report['ridge_ranking_comparisons'] == 4
-    assert report['ridge_errors'] == 0

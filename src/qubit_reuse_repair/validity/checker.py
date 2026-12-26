@@ -4,8 +4,8 @@ Port of the user's experiments/reuse_audit_fixed/pilot_code/reuse_validity.py,
 using the common immutable ReusePlan from phase 1.  No GidNET/CaQR/DQCC imports.
 
 Support: static circuits with Gate instructions, barriers, terminal measurement.
-Reuse predecessors must have terminal measurements; this is a necessary
-condition for supported materialization, not a general semantic proof.
+Unmeasured reuse predecessors are allowed by default. Strict mode requires
+each reuse predecessor to have a terminal measurement.
 """
 from __future__ import annotations
 
@@ -108,9 +108,10 @@ class ReuseValidityChecker:
     Construct once per circuit, reuse across many candidates. Pair legality is
     computed on a graph without terminal measurements; global acyclicity is
     tested on the original graph including terminal measurements.
+    Set ``require_terminal_measurement=True`` to reject unmeasured predecessors.
     """
 
-    def __init__(self, circuit: Any):
+    def __init__(self, circuit: Any, *, require_terminal_measurement: bool = False):
         active = active_qubits_from_circuit(circuit)
         if not active:
             raise ValueError("No gate-active logical qubits")
@@ -121,6 +122,7 @@ class ReuseValidityChecker:
         self.terminally_measured = frozenset(
             circuit.find_bit(q).index for inst in circuit.data
             if inst.operation.name == "measure" for q in inst.qubits)
+        self.require_terminal_measurement = bool(require_terminal_measurement)
         self.original_graph, self.input_nodes, self.output_nodes = _circuit_to_graph(
             circuit, omit_final_measurements=False)
         self.candidate_graph, self.candidate_inputs, self.candidate_outputs = _circuit_to_graph(
@@ -137,9 +139,10 @@ class ReuseValidityChecker:
         unsupported: ValidationResult | None = None,
         terminally_measured: Iterable[int] | None = None,
     ) -> "ReuseValidityChecker":
-        """Qiskit-free constructor. None means abstract graph-only legality;
-        pass explicit measured IDs to apply the executable-circuit policy.
-        Graph-only verdicts do not certify measurement safety.
+        """Construct from graphs without Qiskit.
+
+        Explicit measured IDs enable strict mode. With ``None``, legality
+        depends on the graphs alone.
         """
         obj = cls.__new__(cls)
         obj.spec = CircuitSpec(num_qubits, frozenset(active_qubits))
@@ -147,6 +150,7 @@ class ReuseValidityChecker:
         obj.unsupported = unsupported
         obj.terminally_measured = (None if terminally_measured is None
                                    else frozenset(terminally_measured))
+        obj.require_terminal_measurement = obj.terminally_measured is not None
         if obj.terminally_measured is not None and not obj.terminally_measured <= set(range(num_qubits)):
             raise ValueError("Terminal measurement IDs must be declared logical qubits")
         obj.original_graph = full_graph.copy()
@@ -194,8 +198,10 @@ class ReuseValidityChecker:
         return frozenset(blocked)
 
     def is_boundary_legal(self, a: int, b: int) -> bool:
+        if (self.require_terminal_measurement and self.terminally_measured is not None
+                and a not in self.terminally_measured):
+            return False
         return (a in self.active_qubits and b in self.active_qubits
-                and (self.terminally_measured is None or a in self.terminally_measured)
                 and (a, b) not in self._forbidden_pairs)
 
     def validate(self, plan: ReusePlan | Sequence[Sequence[int]], *,
@@ -219,7 +225,7 @@ class ReuseValidityChecker:
             return ValidationResult(False, self.unsupported.reason, width, full_width,
                                     details=self.unsupported.details)
         edges = p.reuse_edges
-        if self.terminally_measured is not None:
+        if self.require_terminal_measurement and self.terminally_measured is not None:
             unmeasured = tuple((a, b) for a, b in edges if a not in self.terminally_measured)
             if unmeasured:
                 return ValidationResult(False, "reuse_predecessor_not_terminally_measured",

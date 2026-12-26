@@ -161,23 +161,38 @@ def test_unmeasured_quantum_output_cannot_be_discarded_by_reuse():
     qc.h(0)
     qc.x(1)
     qc.z(2)
-    compiler = StaticPlanMaterializer(qc)
+    compiler = StaticPlanMaterializer(qc, require_terminal_measurement=True)
     plan = ReusePlan.from_chains([[0, 1], [2]])
     with pytest.raises(ValueError, match='reuse_predecessor_not_terminally_measured'):
         compiler.materialize(plan)
 
 
-def test_no_clbits_without_reuse_and_materialization_pair_width_guard():
+def test_materializer_honors_supplied_checker_policy():
+    qc, plan = prepare_pair()
+    checker = ReuseValidityChecker(qc, require_terminal_measurement=True)
+    result = StaticPlanMaterializer(qc, checker=checker).materialize(plan)
+    assert result.as_metadata()['reuse_predecessors_require_terminal_measurement'] is True
+
+    checker = ReuseValidityChecker(qc)
+    with pytest.raises(ValueError, match='checker must enable require_terminal_measurement'):
+        StaticPlanMaterializer(qc, checker=checker, require_terminal_measurement=True)
+
+
+def test_measurement_free_reuse_and_materialization_pair_width_guard():
     qc = QuantumCircuit(3)
     qc.h(0)
     qc.x(1)
     qc.z(2)
     compiler = StaticPlanMaterializer(qc)
     identity = ReusePlan.from_chains([[0], [1], [2]])
-    result = compiler.materialize(identity)
+    plan = ReusePlan.from_chains([[0, 1], [2]])
+    result = compiler.materialize(plan)
     assert result.circuit.num_clbits == 0
+    assert result.full_width == 2
+    assert result.emitted_reset_count == 1
+    assert result.as_metadata()['reuse_predecessors_require_terminal_measurement'] is False
     with pytest.raises(ValueError, match='repair changed active width'):
-        compiler.materialize_pair(identity, ReusePlan.from_chains([[0, 1], [2]]))
+        compiler.materialize_pair(identity, plan)
 
 
 def test_shared_depth_metrics_use_the_canonical_reset_lowering():
