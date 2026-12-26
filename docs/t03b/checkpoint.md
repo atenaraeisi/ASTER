@@ -1,5 +1,7 @@
 ﻿# T-03B Checkpoint - 2026-12-25
 
+The checkpoint below records the starting evidence for the final pass. See the [completion report](completion.md) for the frozen protocol, final outcomes and reproduction commands.
+
 ## Status
 
 IN PROGRESS - implementation and pilot validation checkpoint.

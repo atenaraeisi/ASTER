@@ -21,6 +21,7 @@ from qubit_reuse_repair import (CaQRChainsAdapter, QiskitSabreRouter, ReusePlan,
 from qubit_reuse_repair.circuits import POLICY_VERSION, circuit_from_canonical, parse_qasm
 from qubit_reuse_repair.circuits.normalization import circuit_metrics, check_static_source
 from qubit_reuse_repair.compiler import lower_resets_to_measure_x
+from qubit_reuse_repair.compiler.semantic_audit import exact_classical_distribution, total_variation_distance
 
 
 def describe_circuit(circuit):
@@ -43,7 +44,7 @@ def describe_circuit(circuit):
     return result, checker, extractor
 
 
-def describe_plan(source, checker, extractor, plan, router, seed):
+def describe_plan(source, checker, extractor, plan, router, seed, audit_readout=False):
     import qiskit
 
     verdict = checker.validate(plan)
@@ -81,6 +82,8 @@ def describe_plan(source, checker, extractor, plan, router, seed):
     except Exception as exc:
         result["depth_feature_error"] = f"{type(exc).__name__}: {exc}"
     result["materialized_width"] = compiled.full_width
+    if audit_readout:
+        result["materialized_readout"] = compare_readout(source, compiled.circuit)
     if router is not None:
         try:
             result["routing"] = router.route(compiled.circuit, seed=seed).to_dict()
@@ -91,6 +94,21 @@ def describe_plan(source, checker, extractor, plan, router, seed):
     else:
         stages["routing"] = "disabled"
     return result
+
+
+def compare_readout(source, materialized):
+    """Compare ideal |0…0> readout with bounded branching."""
+    if (source.num_qubits > 8 or max(len(source.data), len(materialized.data)) > 512
+            or not any(item.operation.name == "measure" for item in source.data)):
+        return {"status": "unverified", "reason": "Outside the bounded readout check"}
+    try:
+        output_bits = tuple(range(source.num_clbits))
+        before = exact_classical_distribution(source, output_bits=output_bits, max_branches=4096)
+        after = exact_classical_distribution(materialized, output_bits=output_bits, max_branches=4096)
+    except ValueError as exc:
+        return {"status": "unverified", "reason": str(exc)}
+    tvd = total_variation_distance(before, after)
+    return {"status": "passed_ideal_readout" if tvd <= 1e-9 else "failed", "tvd": tvd}
 
 
 def compare_to(reference, variant):
@@ -128,7 +146,7 @@ def compare_to(reference, variant):
     return result
 
 
-def describe_variant(path, plan_path, include_dirs, qs, target_qubits, router, seed):
+def describe_variant(path, plan_path, include_dirs, qs, target_qubits, router, seed, audit_readout=False):
     start = perf_counter()
     stages = dict.fromkeys(("load", "describe", "plan_input", "plan_validation", "materialization", "routing"),
                            "not_run")
@@ -177,7 +195,7 @@ def describe_variant(path, plan_path, include_dirs, qs, target_qubits, router, s
         record["plan_provenance"]["plan_sha256"] = plan.signature
         record["plan_seconds"] = perf_counter() - plan_start
         stage = "plan_validation"
-        record["plan"] = describe_plan(source, checker, extractor, plan, router, seed)
+        record["plan"] = describe_plan(source, checker, extractor, plan, router, seed, audit_readout)
         stages.update(record["plan"]["stages"])
         for checked_stage in ("plan_validation", "materialization", "routing"):
             if stages[checked_stage] == "invalid_plan":
@@ -214,6 +232,7 @@ def main():
     parser.add_argument("--target-qubits", type=int, help="Common requested declared width for CaQR")
     parser.add_argument("--route-line-width", type=int, help="Enable the existing SABRE router on a fixed line")
     parser.add_argument("--seed", type=int, default=200)
+    parser.add_argument("--audit-readout", action="store_true", help="Check bounded ideal materialized readout")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     variants, plans = named_paths(args.variant, parser), named_paths(args.plan, parser)
@@ -243,7 +262,8 @@ def main():
                                   RoutingSettings())
 
     records = {
-        name: describe_variant(path, plans.get(name), args.include_dir, qs, args.target_qubits, router, args.seed)
+        name: describe_variant(path, plans.get(name), args.include_dir, qs, args.target_qubits, router, args.seed,
+                               args.audit_readout)
         for name, path in variants.items()
     }
 

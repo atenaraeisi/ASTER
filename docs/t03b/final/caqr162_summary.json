@@ -1,0 +1,199 @@
+{
+  "protocol": {
+    "roster_sha256": "72ccab9b13d9f5c99defb6ce43a2b7cf5a44194072096f7ea7552290f1c712df",
+    "screen_sha256": "4b45e9cf58d696a18fe5431fa8b9f30f4fed7ce24b79f326e9d0bf9178e978a7",
+    "policy": "aster-static-v1",
+    "python": "3.12.10",
+    "qiskit": "0.45.3",
+    "importer": null,
+    "historical_legacy": true,
+    "normalization_limits": {
+      "max_instructions": 50000,
+      "max_depth": 32,
+      "max_expansion_steps": 200000,
+      "max_seconds": 15.0
+    },
+    "semantic_limits": {
+      "operator_qubits": 6,
+      "probe_qubits": 10,
+      "max_work": 50000,
+      "local_qubits": 4,
+      "local_checks": 512,
+      "random_probes": 3,
+      "seed": 3703,
+      "atol": 1e-09,
+      "rtol": 1e-09
+    },
+    "wall_timeout_seconds": 120,
+    "small_qelib": "legacy_builtin",
+    "ambiguous_ids": []
+  },
+  "duplicate_groups": {
+    "4a2e95a9b57e97de93026083b490555705f173cbc1ef7caf74388a89aff41e6e": [
+      "9symml_195.qasm",
+      "sym9_193.qasm"
+    ],
+    "33b7028dbfcb19c780aa99fde20dd4b667f2f2864ca839adef369c27208098fb": [
+      "cm42a_207.qasm",
+      "pm1_249.qasm"
+    ],
+    "d71cda017cb1182f9b6eb3d822ce182e829a66c1b7b576ac2323170004cb65ae": [
+      "ex1_226.qasm",
+      "xor5_254.qasm"
+    ]
+  },
+  "counts": {
+    "all": {
+      "all": {
+        "total": 162,
+        "outcome.recorded": 162,
+        "identity.passed": 160,
+        "parse.passed": 160,
+        "normalization.passed": 146,
+        "artifact_roundtrip.passed": 146,
+        "semantic_validation.not_run": 162,
+        "provenance.campaign_hash_verified": 160,
+        "eligibility.held": 162,
+        "worker_status.": 162,
+        "normalization.failed": 14,
+        "artifact_roundtrip.not_run": 16,
+        "identity.failed": 2,
+        "parse.not_run": 2,
+        "normalization.not_run": 2,
+        "provenance.unverified": 2
+      }
+    },
+    "source": {
+      "CaQR_162": {
+        "total": 162,
+        "outcome.recorded": 162,
+        "identity.passed": 160,
+        "parse.passed": 160,
+        "normalization.passed": 146,
+        "artifact_roundtrip.passed": 146,
+        "semantic_validation.not_run": 162,
+        "provenance.campaign_hash_verified": 160,
+        "eligibility.held": 162,
+        "worker_status.": 162,
+        "normalization.failed": 14,
+        "artifact_roundtrip.not_run": 16,
+        "identity.failed": 2,
+        "parse.not_run": 2,
+        "normalization.not_run": 2,
+        "provenance.unverified": 2
+      }
+    },
+    "family": {
+      "all": {
+        "total": 162,
+        "outcome.recorded": 162,
+        "identity.passed": 160,
+        "parse.passed": 160,
+        "normalization.passed": 146,
+        "artifact_roundtrip.passed": 146,
+        "semantic_validation.not_run": 162,
+        "provenance.campaign_hash_verified": 160,
+        "eligibility.held": 162,
+        "worker_status.": 162,
+        "normalization.failed": 14,
+        "artifact_roundtrip.not_run": 16,
+        "identity.failed": 2,
+        "parse.not_run": 2,
+        "normalization.not_run": 2,
+        "provenance.unverified": 2
+      }
+    },
+    "width": {
+      "16": {
+        "total": 157,
+        "outcome.recorded": 157,
+        "identity.passed": 157,
+        "parse.passed": 157,
+        "normalization.passed": 143,
+        "artifact_roundtrip.passed": 143,
+        "semantic_validation.not_run": 157,
+        "provenance.campaign_hash_verified": 157,
+        "eligibility.held": 157,
+        "worker_status.": 157,
+        "normalization.failed": 14,
+        "artifact_roundtrip.not_run": 14
+      },
+      "10": {
+        "total": 2,
+        "outcome.recorded": 2,
+        "identity.passed": 2,
+        "parse.passed": 2,
+        "normalization.passed": 2,
+        "artifact_roundtrip.passed": 2,
+        "semantic_validation.not_run": 2,
+        "provenance.campaign_hash_verified": 2,
+        "eligibility.held": 2,
+        "worker_status.": 2
+      },
+      "13": {
+        "total": 1,
+        "outcome.recorded": 1,
+        "identity.passed": 1,
+        "parse.passed": 1,
+        "normalization.passed": 1,
+        "artifact_roundtrip.passed": 1,
+        "semantic_validation.not_run": 1,
+        "provenance.campaign_hash_verified": 1,
+        "eligibility.held": 1,
+        "worker_status.": 1
+      },
+      "all": {
+        "total": 2,
+        "outcome.recorded": 2,
+        "identity.failed": 2,
+        "parse.not_run": 2,
+        "normalization.not_run": 2,
+        "artifact_roundtrip.not_run": 2,
+        "semantic_validation.not_run": 2,
+        "provenance.unverified": 2,
+        "eligibility.held": 2,
+        "worker_status.": 2
+      }
+    },
+    "width_group": {
+      "all": {
+        "total": 162,
+        "outcome.recorded": 162,
+        "identity.passed": 160,
+        "parse.passed": 160,
+        "normalization.passed": 146,
+        "artifact_roundtrip.passed": 146,
+        "semantic_validation.not_run": 162,
+        "provenance.campaign_hash_verified": 160,
+        "eligibility.held": 162,
+        "worker_status.": 162,
+        "normalization.failed": 14,
+        "artifact_roundtrip.not_run": 16,
+        "identity.failed": 2,
+        "parse.not_run": 2,
+        "normalization.not_run": 2,
+        "provenance.unverified": 2
+      }
+    },
+    "scope": {
+      "all": {
+        "total": 162,
+        "outcome.recorded": 162,
+        "identity.passed": 160,
+        "parse.passed": 160,
+        "normalization.passed": 146,
+        "artifact_roundtrip.passed": 146,
+        "semantic_validation.not_run": 162,
+        "provenance.campaign_hash_verified": 160,
+        "eligibility.held": 162,
+        "worker_status.": 162,
+        "normalization.failed": 14,
+        "artifact_roundtrip.not_run": 16,
+        "identity.failed": 2,
+        "parse.not_run": 2,
+        "normalization.not_run": 2,
+        "provenance.unverified": 2
+      }
+    }
+  }
+}

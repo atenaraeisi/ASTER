@@ -15,11 +15,12 @@ from tempfile import TemporaryDirectory
 from time import monotonic
 from uuid import uuid4
 
-from qubit_reuse_repair.circuits import (POLICY_VERSION, CircuitError, IncludeFile, NormalizationLimits,
+from qubit_reuse_repair.circuits import (POLICY_VERSION, CircuitError, IncludeFile, LoadedQasm, NormalizationLimits,
                                          canonical_bytes, circuit_from_canonical, normalize_circuit, parse_qasm)
+from qubit_reuse_repair.circuits.qasm import IncludeRecord
 from qubit_reuse_repair.compiler.semantic_audit import SemanticLimits, validate_normalization
 
-STAGES = ("identity", "parse", "normalization", "semantic_validation")
+STAGES = ("identity", "parse", "normalization", "artifact_roundtrip", "semantic_validation")
 REPORT_VERSION = 2
 SEMANTICALLY_ELIGIBLE = {"passed_exact", "passed_compositional", "passed_operator"}
 SAT_ROW = "raw/qasmbench/medium/sat_n11/sat_n11.qasm"
@@ -98,9 +99,23 @@ def audit_case(job, checkpoint):
 
         begin("parse")
         includes = include_policy(root, row, job["small_qelib"])
-        loaded = parse_qasm(raw, include_files=includes,
-                            recover_t03_sat_header=(row.get("source") == "QASMBench"
-                                                    and row["dataset_relative_path"] == SAT_ROW))
+        if job.get("historical_legacy"):
+            # Match the archived CaQR campaign's QuantumCircuit.from_qasm_file parser.
+            import qiskit
+            from qiskit import QuantumCircuit
+
+            if qiskit.__version__ != "0.45.3" or includes:
+                raise CircuitError("historical_parser_mismatch", "Expected Qiskit 0.45.3 and its legacy qelib1")
+            loaded = LoadedQasm(
+                circuit=QuantumCircuit.from_qasm_str(raw.decode("utf-8-sig")), raw_bytes=raw, raw_sha256=digest,
+                qasm_version="2.0", parser="QuantumCircuit.from_qasm_str", parser_version=qiskit.__version__,
+                qiskit_version=qiskit.__version__, includes=(IncludeRecord("qelib1.inc", "qiskit_legacy_builtin"),),
+                header_recovered=False,
+            )
+        else:
+            loaded = parse_qasm(raw, include_files=includes,
+                                recover_t03_sat_header=(row.get("source") == "QASMBench"
+                                                        and row["dataset_relative_path"] == SAT_ROW))
         result.update(qasm_version=loaded.qasm_version, qiskit_version=loaded.qiskit_version,
                       parser=loaded.parser, parser_version=loaded.parser_version,
                       header_recovered=loaded.header_recovered,
@@ -123,6 +138,10 @@ def audit_case(job, checkpoint):
         result["original_metrics"] = asdict(circuit_metrics(loaded.circuit))
         write_json(checkpoint, result)
         normalized = normalize_circuit(loaded.circuit, NormalizationLimits(**job["normalization_limits"]))
+        result["normalized_metrics"] = asdict(normalized.normalized_metrics)
+        result["stages"][stage] = "passed"
+
+        begin("artifact_roundtrip")
         content = canonical_bytes(normalized.circuit)
         normalized_digest = sha256(content).hexdigest()
         relative_artifact = f"normalized/{normalized_digest}.json"
@@ -137,9 +156,11 @@ def audit_case(job, checkpoint):
         circuit_from_canonical(written)
         temporary.replace(artifact)
         result.update(normalized_sha256=normalized_digest, artifact=relative_artifact,
-                      artifact_roundtrip="passed",
-                      normalized_metrics=asdict(normalized.normalized_metrics))
+                      artifact_roundtrip="passed")
         result["stages"][stage] = "passed"
+
+        if job.get("historical_legacy"):
+            return
 
         begin("semantic_validation")
         semantic = validate_normalization(loaded.circuit, normalized, SemanticLimits(**job["semantic_limits"]))
@@ -149,8 +170,9 @@ def audit_case(job, checkpoint):
         result["stages"][stage] = "failed"
         result["error"] = {"stage": stage, "code": getattr(exc, "code", type(exc).__name__),
                            "message": str(exc)}
-    result["worker_seconds"] = monotonic() - start
-    write_json(checkpoint, result)
+    finally:
+        result["worker_seconds"] = monotonic() - start
+        write_json(checkpoint, result)
 
 
 def run_case(job, timeout):

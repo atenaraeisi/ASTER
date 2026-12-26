@@ -552,6 +552,29 @@ def test_audit_hash_groups_include_all_normally_written_artifacts():
     assert [row["benchmark_id"] for row in rows if tools["is_semantically_eligible"](row)] == statuses[-3:]
 
 
+def test_audit_roundtrip_failure_keeps_successful_normalization(tmp_path, monkeypatch):
+    from dataclasses import asdict
+
+    tools = runpy.run_path(str(ROOT / "scripts" / "audit_t03b_qasm.py"))
+    audit = tools["audit_case"]
+
+    def reject_artifact(_content):
+        raise ValueError("Invalid canonical fixture")
+
+    monkeypatch.setitem(audit.__globals__, "circuit_from_canonical", reject_artifact)
+    (tmp_path / "source.qasm").write_bytes(QASM2)
+    row = {"benchmark_id": "input", "dataset_relative_path": "source.qasm", "sha256": sha256(QASM2).hexdigest()}
+    checkpoint = tmp_path / "case.json"
+    audit(dict(row=row, root=str(tmp_path), output=str(tmp_path), small_qelib=None,
+               normalization_limits=asdict(NormalizationLimits())), checkpoint)
+    report = json.loads(checkpoint.read_text(encoding="utf-8"))
+    assert report["stages"]["normalization"] == "passed"
+    assert report["stages"]["artifact_roundtrip"] == "failed"
+    assert report["stages"]["semantic_validation"] == "not_run"
+    assert report["error"]["stage"] == "artifact_roundtrip"
+    assert "normalized_sha256" not in report
+
+
 @pytest.fixture
 def registry_artifact():
     circuit = QuantumCircuit(2, 2, global_phase=0.25)

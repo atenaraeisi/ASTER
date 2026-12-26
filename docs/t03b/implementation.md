@@ -1,6 +1,8 @@
 # ASTER T-03B implementation report
 
-The static ingestion, normalization, interchange, and audit infrastructure is implemented. Full dataset coverage, algorithm comparisons, and routing impact remain research work.
+This report describes the implementation checkpoint. The [completion report](completion.md) gives the final include decisions, dataset audit and representation pilot.
+
+The static ingestion, normalization, interchange, and audit infrastructure is implemented. Full dataset coverage, algorithm comparisons, and routing impact remained open at this checkpoint.
 
 ## Targeted follow-up
 
