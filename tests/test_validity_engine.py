@@ -264,3 +264,27 @@ def test_adversarial_malformed_inputs_fail_closed_300_cases():
         else:
             p = [[0],[1],[2],[3],[-1]] # negative ID
         assert not ck.validate(p).is_valid
+
+
+def test_terminal_measurement_policy_on_abstract_graph_and_neighbor_filter():
+    graph = nx.DiGraph()
+    ins = {q: ('in', q) for q in range(4)}
+    outs = {q: ('out', q) for q in range(4)}
+    graph.add_edges_from((ins[q], outs[q]) for q in range(4))
+    ck = ReuseValidityChecker.from_graphs(num_qubits=4, active_qubits=range(4),
+        full_graph=graph, full_inputs=ins, full_outputs=outs,
+        terminally_measured={0, 1, 3})
+    engine = ValidityAwareEngine(ck)
+    for width in range(1, 5):
+        for plan in all_plans(4, width):
+            expected = all(a != 2 for a, _ in plan.reuse_edges)
+            assert ck.validate(plan).is_valid == expected
+            if not expected:
+                assert ck.validate(plan).reason == 'reuse_predecessor_not_terminally_measured'
+                continue
+            neighbors, stats = engine.neighbors(plan)
+            assert all(ck.validate(n.plan).is_valid for n in neighbors)
+            assert all(a != 2 for n in neighbors for a, _ in n.plan.reuse_edges)
+            assert stats.full_reject == 0
+    assert not engine.index.legal_boundary(2, 0)
+    assert engine.index.legal_boundary(0, 2)

@@ -1,6 +1,8 @@
 """Generator-neutral materialization of an ordered, statically valid reuse plan.
 
 Scope: Qiskit 0.45.3, unitary Gate operations, barriers, terminal measures.
+Measured predecessors are measured before the reuse reset. Unmeasured
+predecessors are allowed by default and rejected in strict mode.
 The shared compiler does *not* use any generator's internal compiler, and
 therefore is not claimed to reproduce its exact gate schedule or routing costs.
 It preserves logical dependencies and classical measurement destinations,
@@ -33,12 +35,14 @@ class MaterializationResult:
     source_measurement_count: int
     compiled_measurement_count: int
     emitted_reset_count: int
+    require_terminal_measurement: bool = False
 
     def as_metadata(self) -> dict:
         return {
             "schema_version": 1,
             "static_compilation_only": True,
             "physical_gain_measured": False,
+            "reuse_predecessors_require_terminal_measurement": self.require_terminal_measurement,
             "active_width": self.active_width,
             "full_width": self.full_width,
             "logical_to_physical": {str(k): v for k, v in self.logical_to_physical.items()},
@@ -71,15 +75,21 @@ class StaticPlanMaterializer:
     Supply an existing checker to avoid repeating graph preprocessing when
     materializing many valid search candidates of the same source circuit.
 
-    Important scope limitation: when an original logical qubit is never
-    measured, its final *quantum output state* is NOT retained separately after
-    reuse; this compiler only promises preservation of operations/measurements
-    under the supported static-lifetime model. Semantic testing is separate.
+    Measured predecessors complete their measurements before the reset.
+    Unmeasured predecessors are allowed by default. Set
+    ``require_terminal_measurement=True`` to reject them, or supply a checker
+    configured with this policy.
     """
 
-    def __init__(self, source_circuit: Any, *, checker: ReuseValidityChecker | None = None):
+    def __init__(self, source_circuit: Any, *, checker: ReuseValidityChecker | None = None,
+                 require_terminal_measurement: bool = False):
         self.source = source_circuit
-        self.checker = checker if checker is not None else ReuseValidityChecker(source_circuit)
+        if checker is None:
+            checker = ReuseValidityChecker(
+                source_circuit, require_terminal_measurement=require_terminal_measurement)
+        elif require_terminal_measurement and not checker.require_terminal_measurement:
+            raise ValueError("checker must enable require_terminal_measurement when requested")
+        self.checker = checker
         if self.checker.source_circuit is not source_circuit:
             raise ValueError("checker must be constructed for exactly this source circuit")
         if self.checker.unsupported is not None:
@@ -101,6 +111,23 @@ class StaticPlanMaterializer:
                 before.circuit.num_clbits != after.circuit.num_clbits):
             raise AssertionError("original/repaired register dimensions differ")
         return MaterializationPair(before, after)
+
+    def depth_metrics(self, plan: ReusePlan) -> tuple[float, float]:
+        """Return (logical depth with reset, reset-lowered depth) from one plan.
+
+        Both values are computed from this exact materialization.  The second
+        value uses the canonical measure+conditional-X lowering shared with
+        the feature pipeline; it is a legacy feature proxy, not routed depth.
+        """
+        from .reset_lowering import lower_resets_to_measure_x
+
+        dynamic = self.materialize(plan).circuit
+        lowered = lower_resets_to_measure_x(dynamic)
+        logical_depth = float(dynamic.depth() or 0)
+        reset_lowered_depth = float(lowered.depth() or 0)
+        if logical_depth < 0 or reset_lowered_depth < 0:
+            raise AssertionError("Qiskit returned a negative circuit depth")
+        return logical_depth, reset_lowered_depth
 
     def materialize(self, plan: ReusePlan) -> MaterializationResult:
         from qiskit import QuantumCircuit  # optional until called
@@ -125,7 +152,6 @@ class StaticPlanMaterializer:
             raise AssertionError("internal error: checker/full-width disagreement")
 
         source_ops = []
-        original_indices = []
         first: dict[int, int] = {}
         last: dict[int, int] = {}
         last_q: dict[int, int] = {}
@@ -139,7 +165,6 @@ class StaticPlanMaterializer:
             qids = tuple(self.source.find_bit(q).index for q in item.qubits)
             cids = tuple(self.source.find_bit(c).index for c in item.clbits)
             source_ops.append((position, item, qids, cids))
-            original_indices.append(position)
             graph.add_node(position)
             if item.operation.name == "measure":
                 source_measurements += 1
@@ -163,6 +188,12 @@ class StaticPlanMaterializer:
         for a, b in plan.reuse_edges:
             if a not in last or b not in first:
                 raise AssertionError("active boundary missing a source instruction")
+            # Same policy as the search/compatibility index; a failure here
+            # would indicate an internal checker inconsistency, not a new rule.
+            if (self.checker.require_terminal_measurement
+                    and self.checker.terminally_measured is not None
+                    and a not in self.checker.terminally_measured):
+                raise AssertionError("checker accepted an unmeasured predecessor")
             graph.add_edge(last[a], first[b])
             reset_at.setdefault(first[b], []).append(b)
         if not nx.is_directed_acyclic_graph(graph):
@@ -206,4 +237,5 @@ class StaticPlanMaterializer:
             source_measurement_count=source_measurements,
             compiled_measurement_count=count_measures,
             emitted_reset_count=count_resets,
+            require_terminal_measurement=bool(self.checker.require_terminal_measurement),
         )

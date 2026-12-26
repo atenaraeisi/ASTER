@@ -13,7 +13,6 @@ from typing import Any
 from ..core import ReusePlan
 from ..compiler.static import StaticPlanMaterializer
 from .structural import LEGACY_RIDGE_COLUMNS, StructuralFeatureExtractor
-from .legacy_reset import normalize_reset_for_depth
 
 
 class MaterializerRawFeatureProvider:
@@ -27,10 +26,11 @@ class MaterializerRawFeatureProvider:
     def __call__(self, plan: ReusePlan) -> dict[str, float]:
         if plan.signature not in self._cache:
             row = self.extractor.extract(plan)
-            dynamic = self.materializer.materialize(plan).circuit
-            normalized = normalize_reset_for_depth(dynamic)
-            row['logical_depth'] = float(dynamic.depth() or 0)
-            row['norm_depth'] = float(normalized.depth() or 0)
+            logical_depth, reset_lowered_depth = self.materializer.depth_metrics(plan)
+            row['logical_depth'] = logical_depth
+            # Keep the historical checkpoint column name, but make its exact
+            # meaning explicit: depth after canonical reset -> measure+X lowering.
+            row['norm_depth'] = reset_lowered_depth
             if any(c not in row for c in LEGACY_RIDGE_COLUMNS):
                 raise ValueError('Common raw materializer extractor missing named features')
             self._cache[plan.signature] = {k:float(row[k]) for k in LEGACY_RIDGE_COLUMNS}
