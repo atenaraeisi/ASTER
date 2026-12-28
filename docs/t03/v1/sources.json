@@ -1,0 +1,35 @@
+{
+  "QASMBench": {
+    "archive_filename": "QASMBench-master.zip",
+    "archive_sha256": "d3fb6062c44419edaade5cb32fe22dbf2c23d9c940ddbfa16c8deb9cbbaa78fb",
+    "archive_bytes": 170681438,
+    "upstream_version": "UNKNOWN",
+    "source_url": "https://github.com/pnnl/QASMBench",
+    "archive_comment": "357b942396d5c2b7cbc1c229c585a6ef5ccaebac",
+    "possible_git_commit_from_archive_comment": "357b942396d5c2b7cbc1c229c585a6ef5ccaebac"
+  },
+  "MQT Bench": {
+    "archive_filename": "results.zip",
+    "archive_sha256": "04a7be4d9b8fce04bc8e69efdb18fc7022cb1bdd7737666d3f476c52e8347a28",
+    "archive_bytes": 17213,
+    "upstream_version": "UNKNOWN",
+    "archive_alias": {
+      "filename": "results(1).zip",
+      "sha256": "04a7be4d9b8fce04bc8e69efdb18fc7022cb1bdd7737666d3f476c52e8347a28",
+      "same_bytes": true
+    },
+    "note": "Original downloaded benchmark archive; upstream package version not verified.",
+    "archive_comment": ""
+  },
+  "SupermarQ": {
+    "source_version": [
+      "0.5.70"
+    ],
+    "generator_runs": [
+      "t03_supermarq_raw_v1",
+      "t03_supermarq_variational_v1"
+    ],
+    "note": "Generated with the package circuit APIs and QASM3 exporter; report and environment preserved.",
+    "environment_snapshot_sha256": "b87cec3e37a815aea44cf8fae09e1e14dab406b79504cfbea16458643d6d3987"
+  }
+}

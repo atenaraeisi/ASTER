@@ -1,0 +1,3 @@
+# ASTER T03 dataset v2
+
+250 raw candidates; v1 preserved separately. No performance-based selection. All raw copies checked against recorded SHA-256. Exact byte duplicate aliases retained and listed; canonical deduplication and semantics pending T03B. Extension evidence includes original AE QPY, GRCS text, QAOA graph data and failure logs. Original report paths are relative to their original batches; use manifest for relocated QASM paths. Reference QAOA is newly generated, not exact paper instances; GRCS has added terminal measurements. Family grouping is provisional and conservative. Repairability pending T05.
