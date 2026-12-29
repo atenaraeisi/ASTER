@@ -76,8 +76,11 @@ class RouteObservation:
             for k, v in self.operation_counts.items()
         ):
             raise ValueError("operation_counts must be a string-to-nonnegative-int mapping")
-        if self.operation_counts.get("swap", 0) != self.swap_count:
+        if self.swap_checkpoint_count() != self.swap_count:
             raise ValueError("swap_count disagrees with routed operation counts")
+
+    def swap_checkpoint_count(self):
+        return self.operation_counts.get("swap", 0)
 
     def to_dict(self) -> dict:
         return {

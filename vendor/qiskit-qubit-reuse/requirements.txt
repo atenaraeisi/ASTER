@@ -1,0 +1,3 @@
+# ASTER compatibility target
+qiskit==2.6.3
+rustworkx>=0.14.0

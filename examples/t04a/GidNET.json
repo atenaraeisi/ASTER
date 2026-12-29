@@ -1,0 +1,19 @@
+{
+  "schema": "aster.plan.v1",
+  "generator": "GidNET",
+  "revision": "1a578ae10aec1f1935161643e65dc08208f97a42",
+  "generator_qiskit": "0.45.3",
+  "seed": 200,
+  "source_sha256": "a716a9a4e26826820b84950787522eaccef9ce40fa7ea5a739686e1f04873641",
+  "normalized_sha256": "bc14a3e42733da6b703e06267b5e036c5ff1cb32cf6f4ddc0052e392f0b6fdc2",
+  "chains": [
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      3
+    ]
+  ]
+}

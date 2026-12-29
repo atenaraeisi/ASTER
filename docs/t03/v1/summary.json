@@ -1,0 +1,28 @@
+{
+  "raw_candidates": 178,
+  "source_counts": {
+    "MQT Bench": 16,
+    "QASMBench": 132,
+    "SupermarQ": 30
+  },
+  "copy_status": {
+    "COPIED_VERIFIED": 178
+  },
+  "archive_status": {
+    "VERIFIED": 148,
+    "GENERATED_REPORT": 30
+  },
+  "analysis_scope_counts": {
+    "SMALL_BENCHMARK": 21,
+    "PRIMARY_CANDIDATE": 76,
+    "SMALL_VALIDATION": 31,
+    "LARGE_SCALABILITY": 50
+  },
+  "family_count": 45,
+  "exact_byte_duplicate_groups": 0,
+  "collection_issues": {
+    "MISSING_OPENQASM_HEADER": 1
+  },
+  "support_files": 5,
+  "excluded_transpiled_variants": 120
+}

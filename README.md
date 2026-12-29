@@ -1,3 +1,5 @@
+> **Local T-04A delivery.** Start with [START_HERE.md](START_HERE.md) for the adapted community plugin, updated tests and installation.
+
 # ASTER: Post-Generation Fixed-Width Qubit Reuse Repair
 
 **ASTER** is a generator-agnostic, post-generation optimization framework for repairing qubit reuse plans without increasing circuit width. Given a valid reuse plan from generators such as CaQR, DQCC, or GidNET, ASTER explores width-preserving structural transformations (`Suffix Swap` and `Chain Transfer`) under strict dependency and cycle-validity constraints to reduce physical compilation cost (SWAP count and routed depth).
@@ -50,3 +52,9 @@ pytest -q
 - Extended Persian notes, phase logs, and quickstarts are archived under `docs/`.
 - External benchmark runner instructions are in `docs/EXTERNAL_BENCHMARKS_README.md`.
 - Baseline campaign summaries are stored in `reports/v1_baseline/`.
+## Modern reuse qualification (T-04A)
+
+See the [reference matrix, setup and test evidence](reports/t04a/README.md).
+Use `scripts/export_reference_plan.py` in the isolated generator environment and
+`scripts/modern_reuse.py` in Qiskit 2.6.3 for fixed-subgraph opt=2/3 runs.
+Earlier campaign entry points retain their historical routing protocols.

@@ -1,4 +1,4 @@
-"""Canonical reset lowering for Qiskit 0.45.x depth-parity measurements.
+"""Canonical reset lowering for legacy and modern Qiskit depth measurements.
 
 A reset is represented as a computational-basis measurement followed by a
 classically conditioned X.  When the immediately preceding state of the same
@@ -12,6 +12,27 @@ from __future__ import annotations
 from typing import Any
 
 
+def conditional_gate(item):
+    """Recognize only a one-bit if with a single unconditional gate and no else."""
+    from qiskit.circuit import Gate, Clbit, IfElseOp
+
+    op = item.operation
+    if not isinstance(op, IfElseOp):
+        return None
+    body = op.blocks[0]
+    if (len(op.blocks) != 1 or len(body.data) != 1 or len(item.clbits) != 1
+            or not isinstance(op.condition, tuple)
+            or not isinstance(op.condition[0], Clbit)
+            or op.condition[0] != item.clbits[0]):
+        raise ValueError("unsupported conditional block")
+    inner = body.data[0]
+    if (not isinstance(inner.operation, Gate) or inner.clbits
+            or getattr(inner.operation, "condition", None) is not None
+            or list(inner.qubits) != body.qubits):
+        raise ValueError("unsupported conditional gate")
+    return inner.operation
+
+
 def lower_resets_to_measure_x(circuit: Any):
     """Return a copy with each reset lowered to measure + conditional X.
 
@@ -20,7 +41,7 @@ def lower_resets_to_measure_x(circuit: Any):
     chosen to avoid collisions with registers already present in ``circuit``.
     """
     from qiskit import ClassicalRegister
-    from qiskit.circuit import Gate
+    from qiskit.circuit import Gate, InstructionSet
 
     # Unlike reconstructing from registers, this preserves loose bits and
     # original bit order, including register aliases.
@@ -49,7 +70,7 @@ def lower_resets_to_measure_x(circuit: Any):
         condition = getattr(op, "condition", None)
         if op.name in {"measure", "reset"} and condition is not None:
             raise ValueError("conditional measurement/reset is unsupported in reset lowering")
-        if op.name not in {"measure", "reset", "barrier"} and (not isinstance(op, Gate) or cargs):
+        if op.name not in {"measure", "reset", "barrier"} and (not isinstance(op, Gate) or cargs) and conditional_gate(item) is None:
             raise ValueError(f"unsupported reset-lowering instruction: {op.name}")
 
         if op.name == "measure":
@@ -84,7 +105,11 @@ def lower_resets_to_measure_x(circuit: Any):
                 cbit = aux[next_aux]
                 next_aux += 1
                 out.measure(qargs[0], cbit)
-            out.x(qargs[0]).c_if(cbit, 1)
+            if hasattr(InstructionSet, "c_if"):
+                out.x(qargs[0]).c_if(cbit, 1)
+            else:
+                with out.if_test((cbit, True)):
+                    out.x(qargs[0])
             # The wire is now known to be |0>; no earlier measurement can be
             # reused for a later reset unless a fresh measurement occurs.
             continue

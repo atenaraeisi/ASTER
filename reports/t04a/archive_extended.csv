@@ -1,0 +1,397 @@
+case,level,active,declared_after_reuse,status,reason
+0410184_169,2,14,16,PASS,
+0410184_169,3,14,16,PASS,
+3_17_13,2,3,16,PASS,
+3_17_13,3,3,16,PASS,
+4_49_16,2,5,16,PASS,
+4_49_16,3,5,16,PASS,
+4gt10-v1_81,2,5,16,PASS,
+4gt10-v1_81,3,5,16,PASS,
+4gt11_82,2,5,16,PASS,
+4gt11_82,3,5,16,PASS,
+4gt11_83,2,3,14,PASS,
+4gt11_83,3,3,14,PASS,
+4gt11_84,2,3,15,PASS,
+4gt11_84,3,3,15,PASS,
+4gt12-v0_86,2,6,16,PASS,
+4gt12-v0_86,3,6,16,PASS,
+4gt12-v0_87,2,6,16,PASS,
+4gt12-v0_87,3,6,16,PASS,
+4gt12-v0_88,2,6,16,PASS,
+4gt12-v0_88,3,6,16,PASS,
+4gt12-v1_89,2,6,16,PASS,
+4gt12-v1_89,3,6,16,PASS,
+4gt13-v1_93,2,5,16,PASS,
+4gt13-v1_93,3,5,16,PASS,
+4gt13_90,2,5,16,PASS,
+4gt13_90,3,5,16,PASS,
+4gt13_91,2,5,16,PASS,
+4gt13_91,3,5,16,PASS,
+4gt13_92,2,5,16,PASS,
+4gt13_92,3,5,16,PASS,
+4gt4-v0_72,2,6,16,PASS,
+4gt4-v0_72,3,6,16,PASS,
+4gt4-v0_73,2,6,16,PASS,
+4gt4-v0_73,3,6,16,PASS,
+4gt4-v0_78,2,6,16,PASS,
+4gt4-v0_78,3,6,16,PASS,
+4gt4-v0_79,2,6,16,PASS,
+4gt4-v0_79,3,6,16,PASS,
+4gt4-v0_80,2,6,16,PASS,
+4gt4-v0_80,3,6,16,PASS,
+4gt4-v1_74,2,6,16,PASS,
+4gt4-v1_74,3,6,16,PASS,
+4gt5_75,2,5,16,PASS,
+4gt5_75,3,5,16,PASS,
+4gt5_76,2,5,16,PASS,
+4gt5_76,3,5,16,PASS,
+4gt5_77,2,5,16,PASS,
+4gt5_77,3,5,16,PASS,
+4mod5-bdd_287,2,4,13,PASS,
+4mod5-bdd_287,3,4,13,PASS,
+4mod5-v0_18,2,4,15,PASS,
+4mod5-v0_18,3,4,15,PASS,
+4mod5-v0_19,2,3,14,PASS,
+4mod5-v0_19,3,3,14,PASS,
+4mod5-v0_20,2,3,14,PASS,
+4mod5-v0_20,3,3,14,PASS,
+4mod5-v1_22,2,4,15,PASS,
+4mod5-v1_22,3,4,15,PASS,
+4mod5-v1_23,2,4,15,PASS,
+4mod5-v1_23,3,4,15,PASS,
+4mod5-v1_24,2,4,15,PASS,
+4mod5-v1_24,3,4,15,PASS,
+4mod7-v0_94,2,5,16,PASS,
+4mod7-v0_94,3,5,16,PASS,
+4mod7-v1_96,2,5,16,PASS,
+4mod7-v1_96,3,5,16,PASS,
+9symml_195,2,,,SKIP,source exceeds 32768 bytes
+9symml_195,3,,,SKIP,source exceeds 32768 bytes
+C17_204,2,7,16,PASS,
+C17_204,3,7,16,PASS,
+adr4_197,2,,,SKIP,source exceeds 32768 bytes
+adr4_197,3,,,SKIP,source exceeds 32768 bytes
+aj-e11_165,2,5,16,PASS,
+aj-e11_165,3,5,16,PASS,
+alu-bdd_288,2,5,14,PASS,
+alu-bdd_288,3,5,14,PASS,
+alu-v0_26,2,5,16,PASS,
+alu-v0_26,3,5,16,PASS,
+alu-v0_27,2,4,15,PASS,
+alu-v0_27,3,4,15,PASS,
+alu-v1_28,2,4,15,PASS,
+alu-v1_28,3,4,15,PASS,
+alu-v1_29,2,4,15,PASS,
+alu-v1_29,3,4,15,PASS,
+alu-v2_30,2,6,16,PASS,
+alu-v2_30,3,6,16,PASS,
+alu-v2_31,2,5,16,PASS,
+alu-v2_31,3,5,16,PASS,
+alu-v2_32,2,5,16,PASS,
+alu-v2_32,3,5,16,PASS,
+alu-v2_33,2,4,15,PASS,
+alu-v2_33,3,4,15,PASS,
+alu-v3_34,2,4,15,PASS,
+alu-v3_34,3,4,15,PASS,
+alu-v3_35,2,4,15,PASS,
+alu-v3_35,3,4,15,PASS,
+alu-v4_36,2,5,16,PASS,
+alu-v4_36,3,5,16,PASS,
+alu-v4_37,2,4,15,PASS,
+alu-v4_37,3,4,15,PASS,
+bv_n10,2,2,2,PASS,
+bv_n10,3,2,2,PASS,
+cc_n10,2,2,2,PASS,
+cc_n10,3,2,2,PASS,
+clip_206,2,,,SKIP,source exceeds 32768 bytes
+clip_206,3,,,SKIP,source exceeds 32768 bytes
+cm152a_212,2,8,12,PASS,
+cm152a_212,3,8,12,PASS,
+cm42a_207,2,11,13,PASS,
+cm42a_207,3,11,13,PASS,
+cm82a_208,2,8,16,PASS,
+cm82a_208,3,8,16,PASS,
+cm85a_209,2,,,SKIP,source exceeds 32768 bytes
+cm85a_209,3,,,SKIP,source exceeds 32768 bytes
+cnt3-5_179,2,6,6,PASS,
+cnt3-5_179,3,6,6,PASS,
+cnt3-5_180,2,6,6,PASS,
+cnt3-5_180,3,6,6,PASS,
+co14_215,2,,,SKIP,source exceeds 32768 bytes
+co14_215,3,,,SKIP,source exceeds 32768 bytes
+con1_216,2,9,16,PASS,
+con1_216,3,9,16,PASS,
+cycle10_2_110,2,,,SKIP,source exceeds 32768 bytes
+cycle10_2_110,3,,,SKIP,source exceeds 32768 bytes
+dc1_220,2,11,16,PASS,
+dc1_220,3,11,16,PASS,
+dc2_222,2,,,SKIP,source exceeds 32768 bytes
+dc2_222,3,,,SKIP,source exceeds 32768 bytes
+decod24-bdd_294,2,4,14,PASS,
+decod24-bdd_294,3,4,14,PASS,
+decod24-enable_126,2,6,16,PASS,
+decod24-enable_126,3,6,16,PASS,
+decod24-v0_38,2,4,16,PASS,
+decod24-v0_38,3,4,16,PASS,
+decod24-v1_41,2,5,16,PASS,
+decod24-v1_41,3,5,16,PASS,
+decod24-v2_43,2,4,16,PASS,
+decod24-v2_43,3,4,16,PASS,
+decod24-v3_45,2,5,16,PASS,
+decod24-v3_45,3,5,16,PASS,
+dist_223,2,,,SKIP,source exceeds 32768 bytes
+dist_223,3,,,SKIP,source exceeds 32768 bytes
+ex-1_166,2,3,16,PASS,
+ex-1_166,3,3,16,PASS,
+ex1_226,2,2,12,PASS,
+ex1_226,3,2,12,PASS,
+ex2_227,2,7,16,PASS,
+ex2_227,3,7,16,PASS,
+ex3_229,2,6,16,PASS,
+ex3_229,3,6,16,PASS,
+ex_qasmbench_large_32_45093e91e2,2,,,SKIP,source exceeds 32768 bytes
+ex_qasmbench_large_32_45093e91e2,3,,,SKIP,source exceeds 32768 bytes
+ex_qasmbench_large_qft_n29_e17668cbd8,2,,,SKIP,source exceeds 32768 bytes
+ex_qasmbench_large_qft_n29_e17668cbd8,3,,,SKIP,source exceeds 32768 bytes
+ex_qasmbench_medium_bigadder_n18_097ac44672,2,16,16,PASS,
+ex_qasmbench_medium_bigadder_n18_097ac44672,3,16,16,PASS,
+ex_qasmbench_medium_cat_state_n22_a7b6a6a5c8,2,22,22,PASS,
+ex_qasmbench_medium_cat_state_n22_a7b6a6a5c8,3,22,22,PASS,
+ex_qasmbench_medium_dnn_n16_c194be8740,2,,,SKIP,source exceeds 32768 bytes
+ex_qasmbench_medium_dnn_n16_c194be8740,3,,,SKIP,source exceeds 32768 bytes
+ex_qasmbench_medium_gcm_h6_2519fdb644,2,,,SKIP,source exceeds 32768 bytes
+ex_qasmbench_medium_gcm_h6_2519fdb644,3,,,SKIP,source exceeds 32768 bytes
+ex_qasmbench_medium_ghz_state_n23_27e77c753e,2,23,23,PASS,
+ex_qasmbench_medium_ghz_state_n23_27e77c753e,3,23,23,PASS,
+ex_qasmbench_medium_ising_n26_ac0dc5f6af,2,26,26,PASS,
+ex_qasmbench_medium_ising_n26_ac0dc5f6af,3,26,26,PASS,
+ex_qasmbench_medium_qft_n18_5ed6ee804a,2,18,18,PASS,
+ex_qasmbench_medium_qft_n18_5ed6ee804a,3,18,18,PASS,
+ex_qasmbench_medium_swap_test_n25_45649f6f4a,2,8,8,PASS,
+ex_qasmbench_medium_swap_test_n25_45649f6f4a,3,8,8,PASS,
+ex_qasmbench_medium_wstate_n27_ecd71063a3,2,27,27,PASS,
+ex_qasmbench_medium_wstate_n27_ecd71063a3,3,27,27,PASS,
+ex_qasmbench_small_basis_change_n3_2d99884032,2,3,3,PASS,
+ex_qasmbench_small_basis_change_n3_2d99884032,3,3,3,PASS,
+ex_qasmbench_small_basis_test_n4_a6056d13a1,2,4,4,PASS,
+ex_qasmbench_small_basis_test_n4_a6056d13a1,3,4,4,PASS,
+ex_qasmbench_small_basis_trotter_n4_9ead0e7d5f,2,,,SKIP,source exceeds 32768 bytes
+ex_qasmbench_small_basis_trotter_n4_9ead0e7d5f,3,,,SKIP,source exceeds 32768 bytes
+ex_qasmbench_small_bell_n4_1f3a111538,2,3,3,PASS,
+ex_qasmbench_small_bell_n4_1f3a111538,3,3,3,PASS,
+ex_qasmbench_small_cat_state_n4_caa882935b,2,2,2,PASS,
+ex_qasmbench_small_cat_state_n4_caa882935b,3,2,2,PASS,
+ex_qasmbench_small_deutsch_n2_56a7b33894,2,2,2,PASS,
+ex_qasmbench_small_deutsch_n2_56a7b33894,3,2,2,PASS,
+ex_qasmbench_small_dnn_n2_ce0359edb6,2,2,2,PASS,
+ex_qasmbench_small_dnn_n2_ce0359edb6,3,2,2,PASS,
+ex_qasmbench_small_dnn_n8_7f1f342a59,2,8,8,PASS,
+ex_qasmbench_small_dnn_n8_7f1f342a59,3,8,8,PASS,
+ex_qasmbench_small_error_correctiond3_n5_c33b5a0349,2,5,5,PASS,
+ex_qasmbench_small_error_correctiond3_n5_c33b5a0349,3,5,5,PASS,
+ex_qasmbench_small_fredkin_n3_5ede0e9d4c,2,3,3,PASS,
+ex_qasmbench_small_fredkin_n3_5ede0e9d4c,3,3,3,PASS,
+ex_qasmbench_small_grover_n2_afd134759f,2,2,2,PASS,
+ex_qasmbench_small_grover_n2_afd134759f,3,2,2,PASS,
+ex_qasmbench_small_hhl_n7_8d7754418a,2,7,7,PASS,
+ex_qasmbench_small_hhl_n7_8d7754418a,3,7,7,PASS,
+ex_qasmbench_small_hs4_n4_f362ca9ffd,2,2,2,PASS,
+ex_qasmbench_small_hs4_n4_f362ca9ffd,3,2,2,PASS,
+ex_qasmbench_small_ising_n10_c10edc4a40,2,10,10,PASS,
+ex_qasmbench_small_ising_n10_c10edc4a40,3,10,10,PASS,
+ex_qasmbench_small_linearsolver_n3_ad98aaab04,2,3,3,PASS,
+ex_qasmbench_small_linearsolver_n3_ad98aaab04,3,3,3,PASS,
+ex_qasmbench_small_lpn_n5_4216e9b4fd,2,2,2,PASS,
+ex_qasmbench_small_lpn_n5_4216e9b4fd,3,2,2,PASS,
+ex_qasmbench_small_pea_n5_0ab8129a30,2,5,5,PASS,
+ex_qasmbench_small_pea_n5_0ab8129a30,3,5,5,PASS,
+ex_qasmbench_small_qec_en_n5_d7b9596732,2,4,4,PASS,
+ex_qasmbench_small_qec_en_n5_d7b9596732,3,4,4,PASS,
+ex_qasmbench_small_qft_n4_62c6c8c7dd,2,4,4,PASS,
+ex_qasmbench_small_qft_n4_62c6c8c7dd,3,4,4,PASS,
+ex_qasmbench_small_qrng_n4_627d604f68,2,1,1,PASS,
+ex_qasmbench_small_qrng_n4_627d604f68,3,1,1,PASS,
+ex_qasmbench_small_quantumwalks_n2_dea9382810,2,2,2,PASS,
+ex_qasmbench_small_quantumwalks_n2_dea9382810,3,2,2,PASS,
+ex_qasmbench_small_simon_n6_756eee6bf9,2,5,6,FAIL,ValueError: non-idle wire outside allowed width
+ex_qasmbench_small_simon_n6_756eee6bf9,3,5,6,FAIL,ValueError: non-idle wire outside allowed width
+ex_qasmbench_small_teleportation_n3_71891c017a,2,2,2,PASS,
+ex_qasmbench_small_teleportation_n3_71891c017a,3,2,2,PASS,
+ex_qasmbench_small_toffoli_n3_3cd72f8349,2,3,3,PASS,
+ex_qasmbench_small_toffoli_n3_3cd72f8349,3,3,3,PASS,
+ex_qasmbench_small_variational_n4_df4ced794d,2,3,3,PASS,
+ex_qasmbench_small_variational_n4_df4ced794d,3,3,3,PASS,
+ex_qasmbench_small_vqe_n4_f6777e4fdd,2,4,4,PASS,
+ex_qasmbench_small_vqe_n4_f6777e4fdd,3,4,4,PASS,
+ex_qasmbench_small_wstate_n3_9077432a88,2,3,3,PASS,
+ex_qasmbench_small_wstate_n3_9077432a88,3,3,3,PASS,
+f2_232,2,8,16,PASS,
+f2_232,3,8,16,PASS,
+graycode6_47,2,3,13,PASS,
+graycode6_47,3,3,13,PASS,
+ground_state_estimation_10,2,,,SKIP,source exceeds 32768 bytes
+ground_state_estimation_10,3,,,SKIP,source exceeds 32768 bytes
+ham15_107,2,,,SKIP,source exceeds 32768 bytes
+ham15_107,3,,,SKIP,source exceeds 32768 bytes
+ham3_102,2,3,16,PASS,
+ham3_102,3,3,16,PASS,
+ham7_104,2,7,16,PASS,
+ham7_104,3,7,16,PASS,
+hwb4_49,2,5,16,PASS,
+hwb4_49,3,5,16,PASS,
+hwb5_53,2,6,16,PASS,
+hwb5_53,3,6,16,PASS,
+hwb6_56,2,,,SKIP,source exceeds 32768 bytes
+hwb6_56,3,,,SKIP,source exceeds 32768 bytes
+hwb7_59,2,,,SKIP,source exceeds 32768 bytes
+hwb7_59,3,,,SKIP,source exceeds 32768 bytes
+hwb8_113,2,,,SKIP,source exceeds 32768 bytes
+hwb8_113,3,,,SKIP,source exceeds 32768 bytes
+hwb9_119,2,,,SKIP,source exceeds 32768 bytes
+hwb9_119,3,,,SKIP,source exceeds 32768 bytes
+inc_237,2,,,SKIP,source exceeds 32768 bytes
+inc_237,3,,,SKIP,source exceeds 32768 bytes
+ising_model_10,2,10,16,PASS,
+ising_model_10,3,10,16,PASS,
+ising_model_13,2,11,14,PASS,
+ising_model_13,3,11,14,PASS,
+ising_model_16,2,11,11,PASS,
+ising_model_16,3,11,11,PASS,
+life_238,2,,,SKIP,source exceeds 32768 bytes
+life_238,3,,,SKIP,source exceeds 32768 bytes
+majority_239,2,7,16,PASS,
+majority_239,3,7,16,PASS,
+max46_240,2,,,SKIP,source exceeds 32768 bytes
+max46_240,3,,,SKIP,source exceeds 32768 bytes
+miller_11,2,3,16,PASS,
+miller_11,3,3,16,PASS,
+mini-alu_167,2,5,16,PASS,
+mini-alu_167,3,5,16,PASS,
+mini_alu_305,2,6,12,PASS,
+mini_alu_305,3,6,12,PASS,
+misex1_241,2,,,SKIP,source exceeds 32768 bytes
+misex1_241,3,,,SKIP,source exceeds 32768 bytes
+mlp4_245,2,,,SKIP,source exceeds 32768 bytes
+mlp4_245,3,,,SKIP,source exceeds 32768 bytes
+mod10_171,2,5,16,PASS,
+mod10_171,3,5,16,PASS,
+mod10_176,2,5,16,PASS,
+mod10_176,3,5,16,PASS,
+mod5adder_127,2,6,16,PASS,
+mod5adder_127,3,6,16,PASS,
+mod5d1_63,2,5,16,PASS,
+mod5d1_63,3,5,16,PASS,
+mod5d2_64,2,5,16,PASS,
+mod5d2_64,3,5,16,PASS,
+mod5mils_65,2,3,14,PASS,
+mod5mils_65,3,3,14,PASS,
+mod8-10_177,2,6,16,PASS,
+mod8-10_177,3,6,16,PASS,
+mod8-10_178,2,6,16,PASS,
+mod8-10_178,3,6,16,PASS,
+multiply_n13,2,8,8,PASS,
+multiply_n13,3,8,8,PASS,
+one-two-three-v0_97,2,5,16,PASS,
+one-two-three-v0_97,3,5,16,PASS,
+one-two-three-v0_98,2,5,16,PASS,
+one-two-three-v0_98,3,5,16,PASS,
+one-two-three-v1_99,2,5,16,PASS,
+one-two-three-v1_99,3,5,16,PASS,
+one-two-three-v2_100,2,5,16,PASS,
+one-two-three-v2_100,3,5,16,PASS,
+one-two-three-v3_101,2,5,16,PASS,
+one-two-three-v3_101,3,5,16,PASS,
+plus63mod4096_163,2,,,SKIP,source exceeds 32768 bytes
+plus63mod4096_163,3,,,SKIP,source exceeds 32768 bytes
+plus63mod8192_164,2,,,SKIP,source exceeds 32768 bytes
+plus63mod8192_164,3,,,SKIP,source exceeds 32768 bytes
+pm1_249,2,11,13,PASS,
+pm1_249,3,11,13,PASS,
+qft_10,2,10,16,PASS,
+qft_10,3,10,16,PASS,
+qft_16,2,16,16,PASS,
+qft_16,3,16,16,PASS,
+radd_250,2,,,SKIP,source exceeds 32768 bytes
+radd_250,3,,,SKIP,source exceeds 32768 bytes
+rd32-v0_66,2,3,15,PASS,
+rd32-v0_66,3,3,15,PASS,
+rd32-v1_68,2,3,15,PASS,
+rd32-v1_68,3,3,15,PASS,
+rd32_270,2,5,16,PASS,
+rd32_270,3,5,16,PASS,
+rd53_130,2,7,16,PASS,
+rd53_130,3,7,16,PASS,
+rd53_131,2,7,16,PASS,
+rd53_131,3,7,16,PASS,
+rd53_133,2,7,16,PASS,
+rd53_133,3,7,16,PASS,
+rd53_135,2,7,16,PASS,
+rd53_135,3,7,16,PASS,
+rd53_138,2,6,14,PASS,
+rd53_138,3,6,14,PASS,
+rd53_251,2,8,16,PASS,
+rd53_251,3,8,16,PASS,
+rd53_311,2,8,11,PASS,
+rd53_311,3,8,11,PASS,
+rd73_140,2,5,11,PASS,
+rd73_140,3,5,11,PASS,
+rd73_252,2,,,SKIP,source exceeds 32768 bytes
+rd73_252,3,,,SKIP,source exceeds 32768 bytes
+rd84_142,2,9,10,PASS,
+rd84_142,3,9,10,PASS,
+rd84_253,2,,,SKIP,source exceeds 32768 bytes
+rd84_253,3,,,SKIP,source exceeds 32768 bytes
+root_255,2,,,SKIP,source exceeds 32768 bytes
+root_255,3,,,SKIP,source exceeds 32768 bytes
+sao2_257,2,,,SKIP,source exceeds 32768 bytes
+sao2_257,3,,,SKIP,source exceeds 32768 bytes
+sf_274,2,6,16,PASS,
+sf_274,3,6,16,PASS,
+sf_276,2,6,16,PASS,
+sf_276,3,6,16,PASS,
+sqn_258,2,,,SKIP,source exceeds 32768 bytes
+sqn_258,3,,,SKIP,source exceeds 32768 bytes
+sqrt8_260,2,,,SKIP,source exceeds 32768 bytes
+sqrt8_260,3,,,SKIP,source exceeds 32768 bytes
+square_root_7,2,,,SKIP,source exceeds 32768 bytes
+square_root_7,3,,,SKIP,source exceeds 32768 bytes
+sym10_262,2,,,SKIP,source exceeds 32768 bytes
+sym10_262,3,,,SKIP,source exceeds 32768 bytes
+sym6_145,2,,,SKIP,source exceeds 32768 bytes
+sym6_145,3,,,SKIP,source exceeds 32768 bytes
+sym6_316,2,7,9,PASS,
+sym6_316,3,7,9,PASS,
+sym9_146,2,5,9,PASS,
+sym9_146,3,5,9,PASS,
+sym9_148,2,,,SKIP,source exceeds 32768 bytes
+sym9_148,3,,,SKIP,source exceeds 32768 bytes
+sym9_193,2,,,SKIP,source exceeds 32768 bytes
+sym9_193,3,,,SKIP,source exceeds 32768 bytes
+sys6-v0_111,2,7,13,PASS,
+sys6-v0_111,3,7,13,PASS,
+system9,2,7,11,PASS,
+system9,3,7,11,PASS,
+urf1_149,2,,,SKIP,source exceeds 32768 bytes
+urf1_149,3,,,SKIP,source exceeds 32768 bytes
+urf1_278,2,,,SKIP,source exceeds 32768 bytes
+urf1_278,3,,,SKIP,source exceeds 32768 bytes
+urf2_152,2,,,SKIP,source exceeds 32768 bytes
+urf2_152,3,,,SKIP,source exceeds 32768 bytes
+urf2_277,2,,,SKIP,source exceeds 32768 bytes
+urf2_277,3,,,SKIP,source exceeds 32768 bytes
+urf3_155,2,,,SKIP,source exceeds 32768 bytes
+urf3_155,3,,,SKIP,source exceeds 32768 bytes
+urf3_279,2,,,SKIP,source exceeds 32768 bytes
+urf3_279,3,,,SKIP,source exceeds 32768 bytes
+urf4_187,2,,,SKIP,source exceeds 32768 bytes
+urf4_187,3,,,SKIP,source exceeds 32768 bytes
+urf5_158,2,,,SKIP,source exceeds 32768 bytes
+urf5_158,3,,,SKIP,source exceeds 32768 bytes
+urf5_280,2,,,SKIP,source exceeds 32768 bytes
+urf5_280,3,,,SKIP,source exceeds 32768 bytes
+urf6_160,2,,,SKIP,source exceeds 32768 bytes
+urf6_160,3,,,SKIP,source exceeds 32768 bytes
+xor5_254,2,2,12,PASS,
+xor5_254,3,2,12,PASS,
+z4_268,2,,,SKIP,source exceeds 32768 bytes
+z4_268,3,,,SKIP,source exceeds 32768 bytes

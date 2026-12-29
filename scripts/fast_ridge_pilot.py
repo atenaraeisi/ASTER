@@ -134,14 +134,14 @@ def run(args):
     res=repair_and_route(source,original,config=cfg,backend=backend,scorer=model,
                          limits=caps,evaluation_seed=args.seed,
                          control_second_seed=args.control_second_seed)
-    from qiskit import QuantumCircuit
+    from qiskit import qasm2
     for label,observation in [('original',res.physical.original_route),
         ('candidate',res.physical.repaired_route),('selected',res.physical.selected_route)]:
         if observation is not None:
-            (output/(label+'_routed.qasm')).write_text(observation.circuit.qasm(),encoding='utf-8')
+            (output/(label+'_routed.qasm')).write_text(qasm2.dumps(observation.circuit),encoding='utf-8')
     if res.physical.original_best_of_two is not None:
         second=res.physical.original_best_of_two.second_original
-        (output/'original_control_second_routed.qasm').write_text(second.circuit.qasm(),encoding='utf-8')
+        (output/'original_control_second_routed.qasm').write_text(qasm2.dumps(second.circuit),encoding='utf-8')
     report={
         'schema':'generator_neutral_materializer_ridge_pilot_v2',
         'generator_label_user_supplied':args.generator,

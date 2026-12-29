@@ -20,10 +20,9 @@ def test_real_qiskit_static_search_pre_routing():
 
 
 def test_real_qiskit_model_free_baseline():
-    qc = qiskit.QuantumCircuit(4, 4)
+    qc = qiskit.QuantumCircuit(4)
     for q in range(4):
         qc.h(q)
-        qc.measure(q, q)
     orig = ReusePlan.from_chains(((0,1),(2,3)))
     result = search_plan(qc, orig,
         RepairConfig(search_policy='random_uniform', model='none', budget=10, max_depth=2),

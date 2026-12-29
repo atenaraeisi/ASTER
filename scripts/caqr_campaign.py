@@ -89,7 +89,7 @@ def screen_records(outdir):
 
 def native_chain_to_plan(chain_file,original):
     """CaQR writes only multi-lifetime chains. Complete with active singletons."""
-    from qubit_reuse_repair import ReusePlan
+    from qubit_reuse_repair import CaQRChainsAdapter
     from qubit_reuse_repair.validity.checker import active_qubits_from_circuit
     active=set(active_qubits_from_circuit(original))
     if not active: raise ValueError('No gate-active qubits')
@@ -104,8 +104,7 @@ def native_chain_to_plan(chain_file,original):
         raise ValueError('CaQR chain has duplicate logical-qubit IDs')
     if not set(used)<=active:
         raise ValueError(f'CaQR chain includes inactive/out-of-bounds IDs: {set(used)-active}')
-    chains.extend([[q] for q in sorted(active-set(used))])
-    return ReusePlan.from_chains(chains)
+    return CaQRChainsAdapter().complete_chains(original, chains)
 
 
 def screen_one(entry,caqr_root:Path,outdir:Path,timeout:int,attempts:int):
