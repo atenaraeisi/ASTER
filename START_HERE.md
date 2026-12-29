@@ -1,3 +1,5 @@
+> See [the final T-04A report](reports/t04a/ASTER-T04A-Report.md) for the audited compatibility matrix and reference decisions.
+
 # ASTER T-04A with the community generator
 
 Complete working tree for the T-04A delivery based on ASTER main 51fa7ba9beeb593cd7bf33222671cbe0337146be. Includes the original T-04A changes and the local plugin follow-up. No Git history, environments or external legacy generator checkouts. Extract into a fresh folder and open PowerShell in the folder containing pyproject.toml.
@@ -20,7 +22,7 @@ Choose new output filenames for repeats. To install from source use the director
 
 ## Test evidence
 
-The follow-up supersedes the earlier plugin status. Direct mode, dual reversal, default ties, invalid inputs, init registration with hardware routing at levels 2 and 3, multi-register output ordering, and exact classical distributions of plugin and ASTER outputs were exercised. All 37 new cases passed. The full modern suite with the legacy peer passed 232 with one optional dataset skip. Legacy with the modern peer passed 179 with 18 skips and 35 warnings. All three modern exports ran through scripts/modern_reuse.py on the probe at both levels. No claim of broad benchmark speedup or general equivalence follows.
+The follow-up supersedes the earlier plugin status. Direct mode, dual reversal, default ties, invalid inputs, init registration with hardware routing at levels 2 and 3, multi-register output ordering, and exact classical distributions of plugin and ASTER outputs were exercised. All 37 new cases passed. The full modern suite with the legacy peer passed 234 with one optional dataset skip. Legacy with the modern peer passed 181 with 18 skips and 35 warnings. All three modern exports ran through scripts/modern_reuse.py on the probe at both levels. No claim of broad benchmark speedup or general equivalence follows.
 
 ## Research interpretation
 

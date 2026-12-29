@@ -1,0 +1,4 @@
+generator,revision,qiskit,variant,case,status,width,chains,native_tvd,materialized_tvd,exception
+CaQR,0b935d962bffa6e845f2b9548b768f2f558cbe18,0.45.3,default,bell_pairs,PASS,2,"[[0, 2], [1, 3]]",,0.0,
+CaQR,0b935d962bffa6e845f2b9548b768f2f558cbe18,0.45.3,default,independent,PASS,1,"[[3, 0, 1, 2]]",,0.0,
+CaQR,0b935d962bffa6e845f2b9548b768f2f558cbe18,0.45.3,default,connected,PASS,4,"[[0], [1], [2], [3]]",,0.0,

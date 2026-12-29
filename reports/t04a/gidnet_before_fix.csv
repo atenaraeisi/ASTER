@@ -1,0 +1,4 @@
+generator,revision,qiskit,variant,case,status,width,chains,native_tvd,materialized_tvd,exception
+GidNET,1a578ae10aec1f1935161643e65dc08208f97a42,0.45.3,default,bell_pairs,PASS,2,"[[0, 2], [1, 3]]",,0.0,
+GidNET,1a578ae10aec1f1935161643e65dc08208f97a42,0.45.3,default,independent,PASS,1,"[[0, 1, 2, 3]]",,0.0,
+GidNET,1a578ae10aec1f1935161643e65dc08208f97a42,0.45.3,default,connected,FAIL,,,,,TypeError: 'NoneType' object is not iterable

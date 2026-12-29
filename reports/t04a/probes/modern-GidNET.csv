@@ -1,0 +1,4 @@
+generator,revision,qiskit,variant,case,status,width,chains,native_tvd,materialized_tvd,exception
+GidNET,1a578ae10aec1f1935161643e65dc08208f97a42,2.6.3,default,bell_pairs,FAIL,,,,,ModuleNotFoundError: No module named 'qiskit.circuit.quantumregister'
+GidNET,1a578ae10aec1f1935161643e65dc08208f97a42,2.6.3,default,independent,FAIL,,,,,ModuleNotFoundError: No module named 'qiskit.circuit.quantumregister'
+GidNET,1a578ae10aec1f1935161643e65dc08208f97a42,2.6.3,default,connected,FAIL,,,,,ModuleNotFoundError: No module named 'qiskit.circuit.quantumregister'

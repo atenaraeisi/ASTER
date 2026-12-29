@@ -1,0 +1,14 @@
+generator,revision,qiskit,passed,attempted,variants,observed_errors
+CaQR,0b935d962bffa6e845f2b9548b768f2f558cbe18,0.45.3,3,3,default,
+DQCC,88e39cf39ec6169fdacebb38faf076c9166209a0,0.45.3,3,3,default,
+GidNET,1a578ae10aec1f1935161643e65dc08208f97a42,0.45.3,3,3,default,
+QS-CaQR,b44f773eac95ec69a0293a7d5428198c0fa79e21,0.45.3,3,3,default,
+SR-CaQR,b44f773eac95ec69a0293a7d5428198c0fa79e21,0.45.3,3,6,2 | 3,RuntimeError: No fresh physical qubit available to map near physical 0
+community,57231666d8870083ef41bc341e8d5fd708d2cded,0.45.3,9,9,default | dual | normal,
+CaQR,0b935d962bffa6e845f2b9548b768f2f558cbe18,2.6.3,0,3,default,ModuleNotFoundError: No module named 'qiskit.visualization.pulse_v2'
+DQCC,88e39cf39ec6169fdacebb38faf076c9166209a0,2.6.3,3,3,default,
+GidNET,1a578ae10aec1f1935161643e65dc08208f97a42,2.6.3,0,3,default,ModuleNotFoundError: No module named 'qiskit.circuit.quantumregister'
+QS-CaQR,b44f773eac95ec69a0293a7d5428198c0fa79e21,2.6.3,0,3,default,ModuleNotFoundError: No module named 'qiskit.visualization.pulse_v2'
+SR-CaQR,b44f773eac95ec69a0293a7d5428198c0fa79e21,2.6.3,3,6,2 | 3,RuntimeError: No fresh physical qubit available to map near physical 0
+adapted,57231666d8870083ef41bc341e8d5fd708d2cded+aster.1,2.6.3,9,9,default | dual | normal,
+community,57231666d8870083ef41bc341e8d5fd708d2cded,2.6.3,0,9,default | dual | normal,AttributeError: '_SingletonHGate' object has no attribute 'condition' | AttributeError: '_SingletonMeasure' object has no attribute 'condition'

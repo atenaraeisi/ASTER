@@ -1,0 +1,10 @@
+generator,revision,qiskit,variant,case,status,width,chains,native_tvd,materialized_tvd,exception
+community,57231666d8870083ef41bc341e8d5fd708d2cded,0.45.3,normal,bell_pairs,PASS,2,,0.0,,
+community,57231666d8870083ef41bc341e8d5fd708d2cded,0.45.3,normal,independent,PASS,1,,0.0,,
+community,57231666d8870083ef41bc341e8d5fd708d2cded,0.45.3,normal,connected,PASS,4,,0.0,,
+community,57231666d8870083ef41bc341e8d5fd708d2cded,0.45.3,dual,bell_pairs,PASS,2,,0.0,,
+community,57231666d8870083ef41bc341e8d5fd708d2cded,0.45.3,dual,independent,PASS,1,,0.0,,
+community,57231666d8870083ef41bc341e8d5fd708d2cded,0.45.3,dual,connected,PASS,4,,0.0,,
+community,57231666d8870083ef41bc341e8d5fd708d2cded,0.45.3,default,bell_pairs,PASS,2,,0.0,,
+community,57231666d8870083ef41bc341e8d5fd708d2cded,0.45.3,default,independent,PASS,1,,0.0,,
+community,57231666d8870083ef41bc341e8d5fd708d2cded,0.45.3,default,connected,PASS,4,,0.0,,

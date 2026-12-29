@@ -1,0 +1,10 @@
+generator,revision,qiskit,variant,case,status,width,chains,native_tvd,materialized_tvd,exception
+community,57231666d8870083ef41bc341e8d5fd708d2cded,2.6.3,normal,bell_pairs,FAIL,,,,,AttributeError: '_SingletonHGate' object has no attribute 'condition'
+community,57231666d8870083ef41bc341e8d5fd708d2cded,2.6.3,normal,independent,FAIL,,,,,AttributeError: '_SingletonHGate' object has no attribute 'condition'
+community,57231666d8870083ef41bc341e8d5fd708d2cded,2.6.3,normal,connected,FAIL,,,,,AttributeError: '_SingletonHGate' object has no attribute 'condition'
+community,57231666d8870083ef41bc341e8d5fd708d2cded,2.6.3,dual,bell_pairs,FAIL,,,,,AttributeError: '_SingletonMeasure' object has no attribute 'condition'
+community,57231666d8870083ef41bc341e8d5fd708d2cded,2.6.3,dual,independent,FAIL,,,,,AttributeError: '_SingletonMeasure' object has no attribute 'condition'
+community,57231666d8870083ef41bc341e8d5fd708d2cded,2.6.3,dual,connected,FAIL,,,,,AttributeError: '_SingletonMeasure' object has no attribute 'condition'
+community,57231666d8870083ef41bc341e8d5fd708d2cded,2.6.3,default,bell_pairs,FAIL,,,,,AttributeError: '_SingletonHGate' object has no attribute 'condition'
+community,57231666d8870083ef41bc341e8d5fd708d2cded,2.6.3,default,independent,FAIL,,,,,AttributeError: '_SingletonHGate' object has no attribute 'condition'
+community,57231666d8870083ef41bc341e8d5fd708d2cded,2.6.3,default,connected,FAIL,,,,,AttributeError: '_SingletonHGate' object has no attribute 'condition'

@@ -1,0 +1,4 @@
+generator,revision,qiskit,variant,case,status,width,chains,native_tvd,materialized_tvd,exception
+QS-CaQR,b44f773eac95ec69a0293a7d5428198c0fa79e21,2.6.3,default,bell_pairs,FAIL,,,,,ModuleNotFoundError: No module named 'qiskit.visualization.pulse_v2'
+QS-CaQR,b44f773eac95ec69a0293a7d5428198c0fa79e21,2.6.3,default,independent,FAIL,,,,,ModuleNotFoundError: No module named 'qiskit.visualization.pulse_v2'
+QS-CaQR,b44f773eac95ec69a0293a7d5428198c0fa79e21,2.6.3,default,connected,FAIL,,,,,ModuleNotFoundError: No module named 'qiskit.visualization.pulse_v2'

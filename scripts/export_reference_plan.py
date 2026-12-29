@@ -64,7 +64,15 @@ def generate(name, qc):
         return dqcc(qc)
     if name == "GidNET":
         from gidnet.qubitreuse import GidNET
-        chains = GidNET(qc).compute_optimized_reuse_sequences(10)
+        generator = GidNET(qc)
+        chains = generator.compute_optimized_reuse_sequences(10)
+        # The pinned API returns None for an empty initial candidate matrix.
+        # Keep such cases in the denominator, but never mask an unexpected None.
+        if chains is None:
+            matrix = generator.candidate_matrix_copy
+            if matrix.shape != (qc.num_qubits, qc.num_qubits) or np.any(matrix):
+                raise ValueError("unexpected missing GidNET sequences")
+            chains = [[i] for i in range(qc.num_qubits)]
         return ReusePlan.from_chains([[int(q) for q in chain] for chain in chains])
     import main as caqr
     captured = []
@@ -113,6 +121,7 @@ def main():
     StaticPlanMaterializer(qc).materialize(plan)
     record = dict(schema="aster.plan.v1", generator=args.generator, revision=sha,
                   generator_qiskit=qiskit.__version__, seed=args.seed,
+                  reuse_edges=len(plan.reuse_edges),
                   source_sha256=loaded.raw_sha256, normalized_sha256=fingerprint(qc),
                   chains=plan.chains)
     with args.output.open("x", encoding="utf-8") as f:

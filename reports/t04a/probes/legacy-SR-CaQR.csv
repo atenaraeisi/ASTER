@@ -1,0 +1,7 @@
+generator,revision,qiskit,variant,case,status,width,chains,native_tvd,materialized_tvd,exception
+SR-CaQR,b44f773eac95ec69a0293a7d5428198c0fa79e21,0.45.3,2,bell_pairs,FAIL,,,,,RuntimeError: No fresh physical qubit available to map near physical 0
+SR-CaQR,b44f773eac95ec69a0293a7d5428198c0fa79e21,0.45.3,2,independent,PASS,2,,0.0,,
+SR-CaQR,b44f773eac95ec69a0293a7d5428198c0fa79e21,0.45.3,2,connected,FAIL,,,,,RuntimeError: No fresh physical qubit available to map near physical 0
+SR-CaQR,b44f773eac95ec69a0293a7d5428198c0fa79e21,0.45.3,3,bell_pairs,PASS,3,,2.220446049250313e-16,,
+SR-CaQR,b44f773eac95ec69a0293a7d5428198c0fa79e21,0.45.3,3,independent,PASS,3,,0.0,,
+SR-CaQR,b44f773eac95ec69a0293a7d5428198c0fa79e21,0.45.3,3,connected,FAIL,,,,,RuntimeError: No fresh physical qubit available to map near physical 0
