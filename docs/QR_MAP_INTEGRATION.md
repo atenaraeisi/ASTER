@@ -2,9 +2,46 @@
 
 ASTER can generate a plan with QR-Map, check it against the logical circuit, and run the existing fixed-width repair and routing pipeline. QR-Map runs from its standalone checkout through the supported `python -m qr_map` CLI. The QR-Map adapter is available through the Python API and the `--generator QR-Map` option in `examples/repair_and_route_qasm.py`.
 
+## Final integration audit (EXP-036)
+
+**Recommendation: GO for the QR-Map adapter and model-free evaluation.** At Qiskit 2.6.3, both optimization levels ran all six predetermined cases end to end. All kept their initial full reuse width and passed exact ideal classical readout checks. The full modern test suite has the same 16 pre-existing failures as `main`. Those failures block modern use of reset-lowered depth features and their Ridge consumers. The common model-free evaluator materializes actual `reset` instructions and runs the structural scorer, SABRE and routing guard directly.
+
+### Why EXP-035 used 2.5.2
+
+The integration at `6888012` reused T-03B's existing `qcompile-env`. That environment imports Qiskit 2.5.2, and the original runner explicitly enforced 2.5.2 for ASTER evaluation. Only the standalone worker used 2.6.3. The audit follows the T-04 modern configuration by using 2.6.3 in both interpreters and reporting optimization levels 2 and 3 independently. The 2.5.2 level-1 evidence remains available as EXP-035. [T-03B environments](t03b/implementation.md#software-checks-and-registry-compatibility) · [T-04 compatibility report](https://github.com/atenaraeisi/ASTER/blob/c36888a3398a68bdd0eceb342ad3e38bf005acc0/reports/t04a/ASTER-T04A-Report.md)
+
+### Matched Qiskit 2.6.3 results
+
+SWAP and depth columns show the initial common route followed by the frozen, unguarded repair proposal. The results files also record the guard's decision and selected output, native QR-Map routing, runtimes, and each readout comparison.
+
+| Case | Original → initial → repaired width | Level 2 SWAPs | Level 2 depth | Level 3 SWAPs | Level 3 depth | Exact readout at both levels |
+|---|---:|---:|---:|---:|---:|---|
+| Deutsch | 2 → 2 → 2 | 0 → 0 | 4 → 4 | 0 → 0 | 4 → 4 | Passed |
+| Bell | 4 → 3 → 3 | 0 → 0 | 8 → 8 | 0 → 0 | 8 → 8 | Passed |
+| W state | 3 → 3 → 3 | 2 → 2 | 13 → 13 | 2 → 2 | 13 → 13 | Passed |
+| Adder | 10 → 10 → 10 | 15 → 15 | 116 → 116 | 15 → 15 | 116 → 116 | Passed |
+| Bernstein–Vazirani | 14 → 2 → 2 | 0 → 0 | 64 → 64 | 0 → 0 | 64 → 64 | Passed |
+| Graph state | 8 → 5 → 5 | 1 → 0 | 13 → 9 | 1 → 0 | 13 → 9 | Passed |
+
+Both levels retained five ties and had the same changed proposal on graph state. The SWAP guard selected the graph-state proposal at each level. The cohort, normalized circuit hashes and initial and proposal plan signatures match EXP-035. Clean-checkout reruns reproduced the audit's routing metrics, placements, and semantic outcomes for both levels. These are single-seed observations. [Level 2 JSON](../reports/qr-map-pilot-qiskit263-opt2.json) · [Level 3 JSON](../reports/qr-map-pilot-qiskit263-opt3.json)
+
+The initial and proposal arms use the same materializer, Qiskit version, optimization level, router instance, directed edges, physical budget, SABRE trial policy and route seed 200. Neither arm supplies a layout or basis. The audit checks that both router inputs are layout-free, both routed widths equal the budget, and each routed two-qubit operation follows a coupling edge. The report retains the actual initial and final Qiskit placements for both arms. SWAPs are explicit `swap` operations left in the final circuit, and depth is `QuantumCircuit.depth()`.
+
+Native QR-Map still uses basic routing at level 0 with its own identity slot placement and width-sized path. For each native run, the audit verified that the full taper-only envelope, including slot order and inverse map, matched the native routed export apart from its added `routing` object. The latter preserves both native slot-to-site maps. Neither native placement enters a common routing call.
+
+### Exact Bernstein–Vazirani readout
+
+The original branch simulator reached its limit on the 14-qubit source in EXP-035. The audit evolved one `2^14` statevector for the static source and calculated the full marginal over 13 terminal classical bits. The source returned thirteen ones with probability 1 to numerical precision. For each width-two circuit, the audit propagated unnormalized density matrices over all `2^13` selected outcomes. It summed unobserved measurement branches by dephasing and applied reset by adding the two diagonal blocks into the zero block. The comparison uses full distributions and no shots or probability pruning. The largest total variation distance for Bernstein–Vazirani was `3.33e-16` across native, materialized and routed outputs. The pass criterion was `1e-9`. This establishes classical readout agreement for the ideal all-zero initialization.
+
+### Suite and component scope
+
+The unrestricted Qiskit 2.6.3 suite reported 202 passes and 16 failures on the integration code, compared with 168 passes and 16 failures on `main`. Both runs used the optional T-03 fixture and executed the same 16 failing test IDs. Fifteen failures reach `lower_resets_to_measure_x()`, whose `InstructionSet.c_if()` call is unavailable in this SDK. The remaining failure calls the removed API in its conditional-gate test fixture. The failing Ridge end-to-end and raw-feature tests demonstrate the production limitation. `StaticPlanMaterializer.depth_metrics()` and callers that require its reset-lowered `norm_depth` need the separate modern compatibility work. The audit kept all existing tests and added cross-checks for the exact readout method. The Qiskit 0.45.3 suite passed 186 and reported 32 skips for optional or modern-only cases. [Separate compatibility branch](https://github.com/atenaraeisi/ASTER/tree/c36888a3398a68bdd0eceb342ad3e38bf005acc0)
+
+The audit code changes are limited to the QR-Map adapter's worker import check, the pilot runner, its numerical audit and new tests. The ASTER repair, routing, materializer, Ridge and existing test implementations are identical to `6888012`. The workspace QR-Map checkout and the freshly cloned pinned checkout both report clean tracked and untracked status.
+
 ## Set up the two environments
 
-The external repository is pinned at `0f3df5be9b26e4704079538ffff089027fcc29f3` (QR-Map 0.1.0). Its worker used CPython 3.12.7 and Qiskit 2.6.3. ASTER used its existing `qcompile-env` with CPython 3.12.10 and Qiskit 2.5.2. The run records the imported versions, QR-Map's schema digest, and the numerical and schema-validation dependency versions. [QR-Map checkout](https://github.com/atenaraeisi/QR-Map/tree/0f3df5be9b26e4704079538ffff089027fcc29f3) · [Pilot JSON](../reports/qr-map-pilot.json)
+The external repository is pinned at `0f3df5be9b26e4704079538ffff089027fcc29f3` (QR-Map 0.1.0). On the audit run, both interpreters used CPython 3.12.10 and Qiskit 2.6.3. The runner records the imported versions, QR-Map's schema digest, and the numerical and schema-validation dependency versions. The adapter verifies the worker's imported package path against the pinned checkout. [QR-Map checkout](https://github.com/atenaraeisi/QR-Map/tree/0f3df5be9b26e4704079538ffff089027fcc29f3)
 
 With an existing checkout, set `$qrRoot` to it. For a fresh checkout, use the commands below from the ASTER root. The worker environment can live outside the QR-Map checkout. The adapter loads the package directly from the pinned `src` directory and disables bytecode writes.
 
@@ -19,24 +56,29 @@ py -3.12 -m venv .venv/qr-map-worker
 $qrPython = (Resolve-Path .venv/qr-map-worker/Scripts/python.exe).Path
 & $qrPython -m pip install -c "$qrRoot/requirements-validation.txt" 'qiskit==2.6.3'
 
-# From a clean ASTER environment, using the documented modern Qiskit version.
+# Create an isolated ASTER evaluation environment.
 py -3.12 -m venv .venv/qr-map-eval
 $modern = (Resolve-Path .venv/qr-map-eval/Scripts/python.exe).Path
-& $modern -m pip install -e '.[test,qasm3,qr_map]' 'qiskit==2.5.2' 'qiskit-qasm3-import==0.6.0' 'networkx==3.6.1' 'numpy==2.5.2' 'scipy==1.18.1' 'rustworkx==0.18.1'
+& $modern -m pip install -c "$qrRoot/requirements-validation.txt" -e '.[test,qasm3,qr_map]' 'qiskit==2.6.3' 'networkx==3.6.1' 'pandas==3.0.5'
+& $modern -m pip check
 ```
 
-In the existing ASTER environment, use `$env:USERPROFILE\qcompile-env\Scripts\python.exe` for `$modern`. The recorded pilot used the T-03B site-packages fallback for pytest and NetworkX and attached jsonschema 4.25.1 from an ASTER-local dependency directory. The clean setup above contains those packages directly.
+Clean reproduction used a local ASTER clone at audit code commit `7752ef379317a9d8b8c3b8471ddc22b246e4b7ff`, a fresh GitHub clone of the pinned QR-Map revision, and fresh evaluation and worker environments. The six benchmark files and two includes were recovered byte-for-byte from their SHA-256-verified T-03 archives. All 34 QR-Map adapter and readout tests passed in the clean evaluation environment. Git blob `54a64c24d93483c242d4f71af3bd5536c6620c87` identifies the same schema in both QR-Map checkouts. Raw schema hashes differ because the existing checkout has LF and the clean checkout has CRLF. The audit verified byte equality after line-ending normalization and identical parsed JSON.
+
+The older evidence used the documented `qcompile-env` and an external 2.6.3 worker. To replay it, run the original `6888012` runner in that 2.5.2 evaluation environment. [Historical pilot JSON](../reports/qr-map-pilot.json)
 
 ## Run
 
 ```powershell
-& $modern -B examples/repair_and_route_qasm.py examples/sample_static.qasm --generator QR-Map --qr-map-root $qrRoot --qr-map-python $qrPython --out-dir results/qr-map-example
+& $modern -B examples/repair_and_route_qasm.py examples/sample_static.qasm --generator QR-Map --optimization-level 2 --qr-map-root $qrRoot --qr-map-python $qrPython --out-dir results/qr-map-example
 
 $env:ASTER_QR_MAP_ROOT = $qrRoot
 $env:ASTER_QR_MAP_PYTHON = $qrPython
-& $modern -B -m pytest -q tests/test_qr_map_adapter.py tests/test_feature_pipeline.py tests/test_routing_qiskit_optional.py tests/test_search_qiskit_optional.py tests/test_t03b_qasm.py
+& $modern -B -m pytest -q --tb=short
 
-& $modern -B scripts/run_qr_map_pilot.py --qr-map-root $qrRoot --qr-map-python $qrPython --dataset results/t03_dataset_v2 --out results/qr-map-pilot.json
+foreach ($level in 2,3) {
+    & $modern -B scripts/run_qr_map_pilot.py --optimization-level $level --qr-map-root $qrRoot --qr-map-python $qrPython --dataset results/t03_dataset_v2 --out "results/qr-map-pilot-qiskit263-opt$level.json"
+}
 ```
 
 The pilot takes the existing T-03 v2 dataset root. Select the six `COHORT` IDs from the benchmark manifest to stage just the required archive members. Copy the `archive_member` bytes for each row to its `dataset_relative_path`. Use `QASMBench-master.zip` for the five QASMBench members and `results.zip` for the MQT graph-state member. Copy the two `qelib1.inc` members from QASMBench using the same columns of the support-file manifest. The loader checks the raw files and includes against their manifest hashes. [Cohort](../scripts/run_qr_map_pilot.py) · [Benchmark manifest](t03/v2/benchmark_manifest.csv) · [Support-file manifest](t03/v2/support_files.csv) · [Archive provenance](EXTERNAL_BENCHMARKS_README.md#4-provenance-and-reproducibility)
