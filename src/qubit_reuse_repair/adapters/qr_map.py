@@ -77,16 +77,18 @@ class QRMapAdapter:
                 ["-c", "import json, platform, qiskit, qr_map; "
                  "from importlib.metadata import version; "
                  "dependencies = ('numpy', 'scipy', 'dill', 'rustworkx', 'stevedore', 'typing-extensions'); "
-                 "print(json.dumps([platform.python_version(), qiskit.__version__, qr_map.__version__, "
+                 "print(json.dumps([platform.python_version(), qiskit.__version__, qr_map.__version__, qr_map.__file__, "
                  "{name: version(name) for name in dependencies}]))"], Path(work))
-        python_version, qiskit_version, qr_map_version, dependencies = json.loads(worker)
+        python_version, qiskit_version, qr_map_version, module_file, dependencies = json.loads(worker)
+        if Path(module_file).resolve() != (self.checkout / "src" / "qr_map" / "__init__.py").resolve():
+            raise ValueError(f"QR-Map worker imported {module_file} instead of the pinned checkout")
         if (qiskit_version, qr_map_version) != (QR_MAP_QISKIT, QR_MAP_VERSION):
             raise ValueError(f"QR-Map worker requires qr-map {QR_MAP_VERSION} and Qiskit {QR_MAP_QISKIT}, "
                              f"found qr-map {qr_map_version} and Qiskit {qiskit_version}")
         self.provenance = {
             "repository": QR_MAP_URL, "commit": head, "schema_sha256": self.schema_sha256,
             "version": qr_map_version, "qiskit": qiskit_version, "python": python_version,
-            "dependencies": dependencies,
+            "dependencies": dependencies, "source_import_verified": True,
         }
 
     def _run(self, argv, **kwargs) -> str:
