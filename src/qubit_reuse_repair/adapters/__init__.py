@@ -1,5 +1,6 @@
 """Explicit ingress for external reuse-plan generators."""
 from .chains import ExplicitChainsAdapter, GidNETChainsAdapter, CaQRChainsAdapter, DQCCChainsAdapter
+from .dqcc import DQCCAdapter, DQCCPlan
 from .qr_map import QRMapAdapter, QRMapPlan
 
 GENERATOR_ADAPTERS = {
@@ -10,4 +11,4 @@ GENERATOR_ADAPTERS = {
 }
 
 __all__ = ["ExplicitChainsAdapter", "GidNETChainsAdapter", "CaQRChainsAdapter",
-           "DQCCChainsAdapter", "QRMapAdapter", "QRMapPlan", "GENERATOR_ADAPTERS"]
+           "DQCCChainsAdapter", "DQCCAdapter", "DQCCPlan", "QRMapAdapter", "QRMapPlan", "GENERATOR_ADAPTERS"]

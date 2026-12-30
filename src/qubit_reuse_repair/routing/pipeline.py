@@ -13,6 +13,7 @@ from ..compiler import StaticPlanMaterializer
 from ..core import RepairConfig, ReusePlan
 from ..search import SearchLimits, SearchResult, search_plan
 from ..search.scorers import PlanScorer
+from ..validity import ReuseValidityChecker
 from .backend import RoutingBackend
 from .selection import PhysicalSelectionResult, select_routed_plan
 
@@ -52,17 +53,21 @@ def repair_and_route(source_circuit: Any, original_plan: ReusePlan, *,
                      scorer: PlanScorer | None = None,
                      limits: SearchLimits | None = None,
                      evaluation_seed: int = 200,
-                     control_second_seed: int | None = None) -> RepairPipelineResult:
+                     control_second_seed: int | None = None,
+                     require_terminal_measurement: bool = False) -> RepairPipelineResult:
     """Generator-neutral API with explicit common ordered-chain reuse plan.
 
     Structural search has NO access to measured routing values. The plan is
     frozen before compiling and routing. All materialized output uses the
     same new materializer and must be statically valid and fixed width.
+    Strict mode shares one checker between search and materialization.
     """
     t0 = time.perf_counter()
-    sr = search_plan(source_circuit, original_plan, config, scorer=scorer, limits=limits)
+    checker = (ReuseValidityChecker(source_circuit, require_terminal_measurement=True)
+               if require_terminal_measurement else None)
+    sr = search_plan(source_circuit, original_plan, config, scorer=scorer, limits=limits, checker=checker)
     t1 = time.perf_counter()
-    materializer = StaticPlanMaterializer(source_circuit)
+    materializer = StaticPlanMaterializer(source_circuit, checker=checker)
     pair = materializer.materialize_pair(sr.original, sr.selected)
     t2 = time.perf_counter()
     physical = select_routed_plan(pair, backend, objective=config.objective,

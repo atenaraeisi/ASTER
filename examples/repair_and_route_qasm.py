@@ -17,7 +17,7 @@ import json
 from pathlib import Path
 
 from route_qasm_pair import add_router_args,create_router,prepare_out_dir,save_routes,print_result
-from qubit_reuse_repair.adapters import GENERATOR_ADAPTERS, QRMapAdapter
+from qubit_reuse_repair.adapters import DQCCAdapter, GENERATOR_ADAPTERS, QRMapAdapter
 
 
 def main():
@@ -25,9 +25,10 @@ def main():
     p.add_argument('qasm',type=Path)
     p.add_argument('original_plan',type=Path,nargs='?',help='Explicit ASTER chains JSON')
     p.add_argument('--generator',choices=tuple(GENERATOR_ADAPTERS),
-                   help='Generate with QR-Map or select the adapter for an explicit plan')
+                   help='Generate with QR-Map or DQCC, or select the adapter for an explicit plan')
     p.add_argument('--qr-map-root',type=Path,help='Pinned QR-Map checkout')
     p.add_argument('--qr-map-python',type=Path,help='QR-Map worker Python')
+    p.add_argument('--dqcc-root',type=Path,help='Pinned DQCC checkout for native MRV generation')
     p.add_argument('--policy',choices=('structural_beam','random_uniform'),default='structural_beam')
     p.add_argument('--search-seed',type=int,default=2026)
     p.add_argument('--budget',type=int,default=120)
@@ -41,8 +42,21 @@ def main():
     from qubit_reuse_repair import (ReusePlan,RepairConfig,SearchLimits,repair_and_route)
     if not args.qasm.is_file():
         p.error('Source QASM must exist')
+    if args.dqcc_root and (args.generator != DQCCAdapter.name or args.original_plan
+                           or args.qr_map_root or args.qr_map_python):
+        p.error('--dqcc-root requires --generator DQCC and replaces original_plan')
     generator = None
-    if args.generator == QRMapAdapter.name:
+    if args.dqcc_root:
+        from qubit_reuse_repair.circuits import load_qasm, normalize_circuit
+
+        circuit = normalize_circuit(load_qasm(args.qasm, include_dirs=(args.qasm.resolve().parent,)).circuit).circuit
+        adapter = DQCCAdapter(args.dqcc_root)
+        initial = adapter.generate(circuit)
+        if initial.plan is None:
+            p.error(f"Native DQCC plan is outside ASTER's plan domain: {initial.native_record()['aster']['reason']}")
+        plan = initial.plan
+        generator = {'provenance': adapter.provenance, 'native_plan': initial.native_record()}
+    elif args.generator == QRMapAdapter.name:
         from qubit_reuse_repair.circuits import normalize_circuit
 
         if args.original_plan or not (args.qr_map_root and args.qr_map_python):
@@ -69,7 +83,8 @@ def main():
                        max_attempts_per_operator=args.max_attempts_per_operator)
     prepare_out_dir(args.out_dir,args.overwrite)
     outcome=repair_and_route(circuit,plan,config=config,backend=backend,limits=limits,
-                             evaluation_seed=args.seed,control_second_seed=args.control_second_seed)
+                             evaluation_seed=args.seed,control_second_seed=args.control_second_seed,
+                             require_terminal_measurement=bool(args.dqcc_root))
     print('Search:',args.policy,'scored:',outcome.search.n_scored,'stop:',outcome.search.stop_reason)
     print('Original plan:',outcome.search.original.chains)
     print('Proposed plan:',outcome.search.selected.chains)

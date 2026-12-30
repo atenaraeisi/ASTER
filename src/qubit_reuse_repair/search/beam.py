@@ -15,7 +15,7 @@ import random
 from typing import Any
 
 from ..core import Objective, RepairConfig, ReusePlan, SearchPolicy
-from ..validity import ValidityAwareEngine
+from ..validity import ReuseValidityChecker, ValidityAwareEngine
 from ..validity.mutations import OPERATORS
 from .scorers import PlanScorer, RidgeDeltaScorer, StructuralScorer, RandomUniformScorer
 
@@ -205,9 +205,12 @@ class SearchEngine:
 
 
 def search_plan(source_circuit: Any, original: ReusePlan, config: RepairConfig,
-                scorer: PlanScorer | None = None, *, limits: SearchLimits | None = None) -> SearchResult:
-    """Convenience API for original static Qiskit circuits, no native adapter yet."""
-    validator = ValidityAwareEngine.from_circuit(source_circuit)
+                scorer: PlanScorer | None = None, *, limits: SearchLimits | None = None,
+                checker: ReuseValidityChecker | None = None) -> SearchResult:
+    """Run common search with the given source and optional validity policy."""
+    if checker is not None and checker.source_circuit is not source_circuit:
+        raise ValueError("checker must be constructed for exactly this source circuit")
+    validator = ValidityAwareEngine(checker) if checker is not None else ValidityAwareEngine.from_circuit(source_circuit)
     if scorer is None and config.search_policy is SearchPolicy.STRUCTURAL_BEAM:
         scorer = StructuralScorer.from_circuit(source_circuit)
     return SearchEngine(validator, config, scorer, limits=limits).run(original)
