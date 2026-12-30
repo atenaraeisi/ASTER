@@ -1,0 +1,6036 @@
+{
+  "schema": "aster/native-sr-caqr-pilot-v1",
+  "experiment": "EXP-037",
+  "cohort": [
+    "qasmbench__deutsch_n2__6e8b9b278d17",
+    "qasmbench__bell_n4__9cd82db3c7f1",
+    "qasmbench__wstate_n3__301fb3f3ce83",
+    "qasmbench__adder_n10__485a03faa769",
+    "qasmbench__bv_n14__fc9f8de911f6",
+    "mqtbench__graphstate_indep_opt0_8__55b1f3bd5dab"
+  ],
+  "controls": [
+    "sparse_qasm3",
+    "measurement_only",
+    "unmeasured",
+    "sr_routing_with_reuse"
+  ],
+  "manifest_sha256": "10e7570ad835c9d05a866b67d96d668e0ec53cea34e8dad2cc4d838b5064a565",
+  "generator": {
+    "commit": "3f9c19db1995ea139627ffc8328a5e1168b15c62",
+    "python": "3.12.10",
+    "qiskit": "2.6.3",
+    "source_import_verified": true,
+    "shared_interpreter": true,
+    "gidnet_available": false,
+    "dependencies": {
+      "qiskit": "2.6.3",
+      "qiskit-qasm3-import": "0.6.0",
+      "openqasm3": "1.0.2",
+      "antlr4-python3-runtime": "4.13.2",
+      "networkx": "3.3",
+      "numpy": "2.6.0",
+      "scipy": "1.18.1",
+      "rustworkx": "0.18.1",
+      "dill": "0.4.1",
+      "stevedore": "5.10.0",
+      "typing-extensions": "4.16.0"
+    }
+  },
+  "aster_dependencies": {
+    "qubit-reuse-repair": "0.7.0",
+    "qiskit": "2.6.3",
+    "qiskit-qasm3-import": "0.6.0",
+    "openqasm3": "1.0.2",
+    "antlr4-python3-runtime": "4.13.2",
+    "networkx": "3.3",
+    "numpy": "2.6.0",
+    "scipy": "1.18.1",
+    "rustworkx": "0.18.1",
+    "dill": "0.4.1",
+    "stevedore": "5.10.0",
+    "typing-extensions": "4.16.0"
+  },
+  "semantic_protocol": {
+    "input": "ideal all-zero; compare original classical outputs",
+    "tvd_threshold": 1e-09,
+    "branch_limit": 256,
+    "qubit_limit": 14,
+    "bv": "terminal statevector for reset-free outputs; density audit at dynamic width <= 4",
+    "extended_sr_branch_limit": 4096,
+    "extended_sr_qubit_limit": 10
+  },
+  "protocol": {
+    "topology": "bidirectional line",
+    "physical_budget": "matched to QS where available",
+    "control_physical_budget": 3,
+    "sr_native_rerouted": false,
+    "optional_original_sabre_baseline_seed": 200
+  },
+  "cases": [
+    {
+      "benchmark_id": "qasmbench__deutsch_n2__6e8b9b278d17",
+      "role": "cohort",
+      "raw_sha256": "56a7b3389495fb497df1a331abb7d4f64ac57d397aaa1c1169d0ac33a10889cd",
+      "dataset_relative_path": "raw/qasmbench/small/deutsch_n2/deutsch_n2.qasm",
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\small\\qelib1.inc",
+          "sha256": "d5daa23fa05f73acd0a140ea0e0db587d80ecc47038776f133aeb20a926ae0e0"
+        }
+      ],
+      "original_width": 2,
+      "classical_bits": 2,
+      "qasm_version": "2.0",
+      "normalization_semantic": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 5,
+            "expected_comparisons": 5
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "normalized_sha256": "50cd0fabdfa40f628aba7d3420a1159439b91ec57a95554e795659337fe13c48",
+      "reference_readout": {
+        "status": "computed",
+        "method": "branch_distribution",
+        "nonzero_outcomes": 2
+      },
+      "qs_ingress": {
+        "active_width": 2,
+        "full_width": 2,
+        "native_plan": {
+          "schema": "caqr/qs-reuse-plan",
+          "schema_version": 1,
+          "algorithm": "caqr_qs",
+          "logical_qubit_ids": [
+            0,
+            1
+          ],
+          "inactive_logical_qubit_ids": [],
+          "original_to_compact": {
+            "0": 0,
+            "1": 1
+          },
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "reuse_edges": [],
+          "selected_pairs": [],
+          "active_width": 2,
+          "requested_target_width": null,
+          "parameters": {
+            "depth_weight": 1,
+            "weight1": 1,
+            "weight2": 1,
+            "width_basis": "declared"
+          },
+          "circuit": {
+            "name": "circuit-41",
+            "declared_qubits": 2,
+            "classical_bits": 2,
+            "instruction_count": 7
+          },
+          "execution": {
+            "qiskit_version": "2.6.3",
+            "python_version": "3.12.10",
+            "scoring_depth": 5,
+            "executable_depth": 5,
+            "output_wire_ids": [
+              0,
+              1
+            ]
+          }
+        },
+        "source_qpy_sha256": "6d31c55672a42ab46069e18676201ecbb7c2ca43e69c35c96cdd9f6e44978099",
+        "canonical_plan": {
+          "schema_version": 1,
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ]
+        },
+        "signature": "57361b63331982d3b2000f0840884dc9f5c3e41fcc6ec2e32c9daf4721696adf",
+        "elapsed_sec": 2.013464399999066
+      },
+      "hardware": {
+        "physical_qubits": 2,
+        "directed_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "status": "ok",
+      "native_report": {
+        "schema_version": 1,
+        "mode": "sr",
+        "logical_qubits": 2,
+        "original_logical_width": 2,
+        "physical_qubits_available": 2,
+        "physical_qubits_used": 2,
+        "distinct_physical_qubits_used": [
+          0,
+          1
+        ],
+        "reclaim_count": 1,
+        "reuse_count": 0,
+        "reset_count": 1,
+        "reclaimed_but_never_reused_count": 1,
+        "reclaimed_but_never_reused": [
+          {
+            "logical": 1,
+            "physical": 0,
+            "reset": true,
+            "dag_remaining": true
+          }
+        ],
+        "inserted_swap_count": 0,
+        "swap_count": 0,
+        "depth": 5,
+        "two_qubit_gate_count": 1,
+        "original_two_qubit_gate_count": 1,
+        "routed_two_qubit_operation_count": 1,
+        "basis_two_qubit_gate_count": 1,
+        "translated_depth": 5,
+        "metric_definitions": {
+          "qiskit_version": "2.6.3",
+          "pre_basis_gates": [
+            "u1",
+            "u2",
+            "u3",
+            "cx",
+            "swap",
+            "measure",
+            "reset"
+          ],
+          "post_basis_gates": [
+            "u1",
+            "u2",
+            "u3",
+            "cx",
+            "measure",
+            "reset"
+          ],
+          "device": {
+            "name": "line2",
+            "num_qubits": 2,
+            "coupling_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          }
+        },
+        "pre_basis": {
+          "swap_count": 0,
+          "depth": 5,
+          "two_qubit_operation_count": 1,
+          "distinct_physical_qubits_used": [
+            0,
+            1
+          ],
+          "routed_two_qubit_operation_count": 1
+        },
+        "post_basis": {
+          "basis_gates": [
+            "u1",
+            "u2",
+            "u3",
+            "cx",
+            "measure",
+            "reset"
+          ],
+          "basis_two_qubit_gate_count": 1,
+          "translated_depth": 5,
+          "counts": {
+            "u3": 4,
+            "measure": 2,
+            "cx": 1,
+            "reset": 1
+          }
+        },
+        "mapping_history": [
+          {
+            "event": "map",
+            "logical": 1,
+            "physical": 0,
+            "reason": "critical single-qubit gate",
+            "node_id": 0
+          },
+          {
+            "event": "map",
+            "logical": 0,
+            "physical": 1,
+            "reason": "critical single-qubit gate",
+            "node_id": 1
+          },
+          {
+            "event": "reclaim",
+            "logical": 1,
+            "physical": 0,
+            "reset": true,
+            "dag_remaining": true
+          }
+        ],
+        "final_logical_to_physical": {
+          "0": 1
+        },
+        "reuse_events": [],
+        "reclaim_events": [
+          {
+            "logical": 1,
+            "physical": 0,
+            "reset": true,
+            "dag_remaining": true
+          }
+        ],
+        "swap_events": [],
+        "measurement_events": [
+          {
+            "logical": 1,
+            "physical": 0,
+            "classical_bit": 1,
+            "original_index": 6
+          },
+          {
+            "logical": 0,
+            "physical": 1,
+            "classical_bit": 0,
+            "original_index": 5
+          }
+        ],
+        "scheduled_original_node_ids": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "scheduled_input_instruction_indices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "qiskit_sabre_baseline": {
+          "status": "ok",
+          "qiskit_version": "2.6.3",
+          "routing_method": "sabre",
+          "optimization_level": 3,
+          "seed": 200,
+          "logical_qubits": 2,
+          "physical_qubits_available": 2,
+          "pre_basis_gates": [
+            "u1",
+            "u2",
+            "u3",
+            "cx",
+            "swap",
+            "measure",
+            "reset"
+          ],
+          "post_basis_gates": [
+            "u1",
+            "u2",
+            "u3",
+            "cx",
+            "measure",
+            "reset"
+          ],
+          "device": {
+            "name": "line2",
+            "num_qubits": 2,
+            "coupling_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "swap_count": 0,
+          "depth": 4,
+          "two_qubit_gate_count": 1,
+          "physical_qubits_used": 2,
+          "distinct_physical_qubits_used": [
+            0,
+            1
+          ],
+          "pre_basis": {
+            "swap_count": 0,
+            "depth": 4,
+            "two_qubit_operation_count": 1,
+            "distinct_physical_qubits_used": [
+              0,
+              1
+            ]
+          },
+          "post_basis": {
+            "basis_gates": [
+              "u1",
+              "u2",
+              "u3",
+              "cx",
+              "measure",
+              "reset"
+            ],
+            "basis_two_qubit_gate_count": 1,
+            "translated_depth": 4,
+            "counts": {
+              "u3": 2,
+              "measure": 2,
+              "u2": 1,
+              "cx": 1
+            }
+          }
+        }
+      },
+      "source_qpy_sha256": "6d31c55672a42ab46069e18676201ecbb7c2ca43e69c35c96cdd9f6e44978099",
+      "routed_qpy_sha256": "7dcca33804e702112c323c1539084ad1a6d49c60dd82b097b4982139f2366ac6",
+      "local_routed_artifact": "native-routes/qasmbench__deutsch_n2__6e8b9b278d17.qpy",
+      "native_structure": "passed",
+      "semantic": {
+        "status": "passed",
+        "total_variation_distance": 2.220446049250313e-16,
+        "method": "sr_branch_distribution"
+      },
+      "elapsed_sec": 1.9760779999996885
+    },
+    {
+      "benchmark_id": "qasmbench__bell_n4__9cd82db3c7f1",
+      "role": "cohort",
+      "raw_sha256": "1f3a1115385d87f6a444189776e521d6bba1d300f96454e85cb58bb3e297bf81",
+      "dataset_relative_path": "raw/qasmbench/small/bell_n4/bell_n4.qasm",
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\small\\qelib1.inc",
+          "sha256": "d5daa23fa05f73acd0a140ea0e0db587d80ecc47038776f133aeb20a926ae0e0"
+        }
+      ],
+      "original_width": 4,
+      "classical_bits": 4,
+      "qasm_version": "2.0",
+      "normalization_semantic": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 33,
+            "expected_comparisons": 33
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "normalized_sha256": "7a279887bdbe24e3f79adf526323fe759a043a62e8ecd094055b280177757ba2",
+      "reference_readout": {
+        "status": "computed",
+        "method": "branch_distribution",
+        "nonzero_outcomes": 16
+      },
+      "qs_ingress": {
+        "active_width": 3,
+        "full_width": 3,
+        "native_plan": {
+          "schema": "caqr/qs-reuse-plan",
+          "schema_version": 1,
+          "algorithm": "caqr_qs",
+          "logical_qubit_ids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "inactive_logical_qubit_ids": [],
+          "original_to_compact": {
+            "0": 0,
+            "1": 1,
+            "2": 2,
+            "3": 3
+          },
+          "chains": [
+            [
+              0,
+              3
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "reuse_edges": [
+            [
+              0,
+              3
+            ]
+          ],
+          "selected_pairs": [
+            [
+              0,
+              3
+            ]
+          ],
+          "active_width": 3,
+          "requested_target_width": null,
+          "parameters": {
+            "depth_weight": 1,
+            "weight1": 1,
+            "weight2": 1,
+            "width_basis": "declared"
+          },
+          "circuit": {
+            "name": "circuit-152",
+            "declared_qubits": 4,
+            "classical_bits": 4,
+            "instruction_count": 37
+          },
+          "execution": {
+            "qiskit_version": "2.6.3",
+            "python_version": "3.12.10",
+            "scoring_depth": 28,
+            "executable_depth": 27,
+            "output_wire_ids": [
+              0,
+              1,
+              2
+            ]
+          }
+        },
+        "source_qpy_sha256": "4c39463b7acce44ce5d07487c4148fb6d1bfd1eb2a4eb51e26c9e7c837563d91",
+        "canonical_plan": {
+          "schema_version": 1,
+          "chains": [
+            [
+              0,
+              3
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ]
+        },
+        "signature": "177c54c7940fefc80021aaa3b9638a812406b60ff36347c6020c472f255a228a",
+        "elapsed_sec": 2.43227840000327
+      },
+      "hardware": {
+        "physical_qubits": 3,
+        "directed_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "status": "failed",
+      "error": "RuntimeError: CaQR command exited 1: RuntimeError: No fresh physical qubit available for logical q3",
+      "elapsed_sec": 2.8931207000059658
+    },
+    {
+      "benchmark_id": "qasmbench__wstate_n3__301fb3f3ce83",
+      "role": "cohort",
+      "raw_sha256": "9077432a88fea0f3da2c3b24558333c1a329261b20836ba82b253418d8c7b0dd",
+      "dataset_relative_path": "raw/qasmbench/small/wstate_n3/wstate_n3.qasm",
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\small\\qelib1.inc",
+          "sha256": "d5daa23fa05f73acd0a140ea0e0db587d80ecc47038776f133aeb20a926ae0e0"
+        }
+      ],
+      "original_width": 3,
+      "classical_bits": 3,
+      "qasm_version": "2.0",
+      "normalization_semantic": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 6,
+            "expected_comparisons": 6
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 2.9893669801409083e-16,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "normalized_sha256": "0c71994c4f2e457fad16fb5582f171db97177460916bc0b225faf1acab13671d",
+      "reference_readout": {
+        "status": "computed",
+        "method": "branch_distribution",
+        "nonzero_outcomes": 3
+      },
+      "qs_ingress": {
+        "active_width": 3,
+        "full_width": 3,
+        "native_plan": {
+          "schema": "caqr/qs-reuse-plan",
+          "schema_version": 1,
+          "algorithm": "caqr_qs",
+          "logical_qubit_ids": [
+            0,
+            1,
+            2
+          ],
+          "inactive_logical_qubit_ids": [],
+          "original_to_compact": {
+            "0": 0,
+            "1": 1,
+            "2": 2
+          },
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "reuse_edges": [],
+          "selected_pairs": [],
+          "active_width": 3,
+          "requested_target_width": null,
+          "parameters": {
+            "depth_weight": 1,
+            "weight1": 1,
+            "weight2": 1,
+            "width_basis": "declared"
+          },
+          "circuit": {
+            "name": "circuit-724",
+            "declared_qubits": 3,
+            "classical_bits": 3,
+            "instruction_count": 33
+          },
+          "execution": {
+            "qiskit_version": "2.6.3",
+            "python_version": "3.12.10",
+            "scoring_depth": 23,
+            "executable_depth": 23,
+            "output_wire_ids": [
+              0,
+              1,
+              2
+            ]
+          }
+        },
+        "source_qpy_sha256": "0e833616a7513da425573a9bc4aef6854b433d2429049e9fd168e8a023c070e6",
+        "canonical_plan": {
+          "schema_version": 1,
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ]
+        },
+        "signature": "1f40aff81e6bc99080eeb68eb2c35024a6cc3dab63f6c911a63c9b743598cf0d",
+        "elapsed_sec": 2.36333050000394
+      },
+      "hardware": {
+        "physical_qubits": 3,
+        "directed_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "status": "ok",
+      "native_report": {
+        "schema_version": 1,
+        "mode": "sr",
+        "logical_qubits": 3,
+        "original_logical_width": 3,
+        "physical_qubits_available": 3,
+        "physical_qubits_used": 3,
+        "distinct_physical_qubits_used": [
+          0,
+          1,
+          2
+        ],
+        "reclaim_count": 1,
+        "reuse_count": 0,
+        "reset_count": 1,
+        "reclaimed_but_never_reused_count": 1,
+        "reclaimed_but_never_reused": [
+          {
+            "logical": 2,
+            "physical": 2,
+            "reset": true,
+            "dag_remaining": true
+          }
+        ],
+        "inserted_swap_count": 3,
+        "swap_count": 3,
+        "depth": 23,
+        "two_qubit_gate_count": 12,
+        "original_two_qubit_gate_count": 9,
+        "routed_two_qubit_operation_count": 9,
+        "basis_two_qubit_gate_count": 18,
+        "translated_depth": 29,
+        "metric_definitions": {
+          "qiskit_version": "2.6.3",
+          "pre_basis_gates": [
+            "u1",
+            "u2",
+            "u3",
+            "cx",
+            "swap",
+            "measure",
+            "reset"
+          ],
+          "post_basis_gates": [
+            "u1",
+            "u2",
+            "u3",
+            "cx",
+            "measure",
+            "reset"
+          ],
+          "device": {
+            "name": "line3",
+            "num_qubits": 3,
+            "coupling_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                1
+              ]
+            ]
+          }
+        },
+        "pre_basis": {
+          "swap_count": 3,
+          "depth": 23,
+          "two_qubit_operation_count": 12,
+          "distinct_physical_qubits_used": [
+            0,
+            1,
+            2
+          ],
+          "routed_two_qubit_operation_count": 9
+        },
+        "post_basis": {
+          "basis_gates": [
+            "u1",
+            "u2",
+            "u3",
+            "cx",
+            "measure",
+            "reset"
+          ],
+          "basis_two_qubit_gate_count": 18,
+          "translated_depth": 29,
+          "counts": {
+            "u3": 21,
+            "cx": 18,
+            "measure": 3,
+            "reset": 1
+          }
+        },
+        "mapping_history": [
+          {
+            "event": "delay",
+            "node_id": 0,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "map",
+            "logical": 1,
+            "physical": 1,
+            "reason": "critical single-qubit gate",
+            "node_id": 1
+          },
+          {
+            "event": "map",
+            "logical": 0,
+            "physical": 0,
+            "reason": "critical single-qubit gate",
+            "node_id": 0
+          },
+          {
+            "event": "map",
+            "logical": 2,
+            "physical": 2,
+            "reason": "critical single-qubit gate",
+            "node_id": 12
+          },
+          {
+            "event": "swap",
+            "left": 0,
+            "right": 1,
+            "owner_left_before": 0,
+            "owner_right_before": 1,
+            "reason": "route q0 toward q2",
+            "node_id": 15
+          },
+          {
+            "event": "swap",
+            "left": 0,
+            "right": 1,
+            "owner_left_before": 1,
+            "owner_right_before": 0,
+            "reason": "route q1 toward q2",
+            "node_id": 17
+          },
+          {
+            "event": "swap",
+            "left": 0,
+            "right": 1,
+            "owner_left_before": 0,
+            "owner_right_before": 1,
+            "reason": "route q0 toward q2",
+            "node_id": 19
+          },
+          {
+            "event": "reclaim",
+            "logical": 2,
+            "physical": 2,
+            "reset": true,
+            "dag_remaining": true
+          }
+        ],
+        "final_logical_to_physical": {
+          "1": 0,
+          "0": 1
+        },
+        "reuse_events": [],
+        "reclaim_events": [
+          {
+            "logical": 2,
+            "physical": 2,
+            "reset": true,
+            "dag_remaining": true
+          }
+        ],
+        "swap_events": [
+          {
+            "left": 0,
+            "right": 1,
+            "owner_left_before": 0,
+            "owner_right_before": 1,
+            "reason": "route q0 toward q2",
+            "node_id": 15
+          },
+          {
+            "left": 0,
+            "right": 1,
+            "owner_left_before": 1,
+            "owner_right_before": 0,
+            "reason": "route q1 toward q2",
+            "node_id": 17
+          },
+          {
+            "left": 0,
+            "right": 1,
+            "owner_left_before": 0,
+            "owner_right_before": 1,
+            "reason": "route q0 toward q2",
+            "node_id": 19
+          }
+        ],
+        "measurement_events": [
+          {
+            "logical": 2,
+            "physical": 2,
+            "classical_bit": 2,
+            "original_index": 32
+          },
+          {
+            "logical": 0,
+            "physical": 1,
+            "classical_bit": 0,
+            "original_index": 30
+          },
+          {
+            "logical": 1,
+            "physical": 0,
+            "classical_bit": 1,
+            "original_index": 31
+          }
+        ],
+        "scheduled_original_node_ids": [
+          1,
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "scheduled_input_instruction_indices": [
+          1,
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "qiskit_sabre_baseline": {
+          "status": "ok",
+          "qiskit_version": "2.6.3",
+          "routing_method": "sabre",
+          "optimization_level": 3,
+          "seed": 200,
+          "logical_qubits": 3,
+          "physical_qubits_available": 3,
+          "pre_basis_gates": [
+            "u1",
+            "u2",
+            "u3",
+            "cx",
+            "swap",
+            "measure",
+            "reset"
+          ],
+          "post_basis_gates": [
+            "u1",
+            "u2",
+            "u3",
+            "cx",
+            "measure",
+            "reset"
+          ],
+          "device": {
+            "name": "line3",
+            "num_qubits": 3,
+            "coupling_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                1
+              ]
+            ]
+          },
+          "swap_count": 2,
+          "depth": 17,
+          "two_qubit_gate_count": 8,
+          "physical_qubits_used": 3,
+          "distinct_physical_qubits_used": [
+            0,
+            1,
+            2
+          ],
+          "pre_basis": {
+            "swap_count": 2,
+            "depth": 17,
+            "two_qubit_operation_count": 8,
+            "distinct_physical_qubits_used": [
+              0,
+              1,
+              2
+            ]
+          },
+          "post_basis": {
+            "basis_gates": [
+              "u1",
+              "u2",
+              "u3",
+              "cx",
+              "measure",
+              "reset"
+            ],
+            "basis_two_qubit_gate_count": 12,
+            "translated_depth": 21,
+            "counts": {
+              "cx": 12,
+              "u3": 10,
+              "measure": 3,
+              "u1": 2,
+              "u2": 1
+            }
+          }
+        }
+      },
+      "source_qpy_sha256": "0e833616a7513da425573a9bc4aef6854b433d2429049e9fd168e8a023c070e6",
+      "routed_qpy_sha256": "ea21f5eddfad13c18441b2c9c4b5f1de2edbe47cc30171444b4cadff4fa39f5d",
+      "local_routed_artifact": "native-routes/qasmbench__wstate_n3__301fb3f3ce83.qpy",
+      "native_structure": "passed",
+      "semantic": {
+        "status": "passed",
+        "total_variation_distance": 2.7755575615628914e-16,
+        "method": "sr_branch_distribution"
+      },
+      "elapsed_sec": 2.262524999998277
+    },
+    {
+      "benchmark_id": "qasmbench__adder_n10__485a03faa769",
+      "role": "cohort",
+      "raw_sha256": "89af975627593648e7aca6ac6cb936d2c872093c1eedcaa1b2ab4fa14b602624",
+      "dataset_relative_path": "raw/qasmbench/small/adder_n10/adder_n10.qasm",
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\small\\qelib1.inc",
+          "sha256": "d5daa23fa05f73acd0a140ea0e0db587d80ecc47038776f133aeb20a926ae0e0"
+        }
+      ],
+      "original_width": 10,
+      "classical_bits": 5,
+      "qasm_version": "2.0",
+      "normalization_semantic": {
+        "status": "passed_compositional",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 14,
+            "expected_comparisons": 14
+          },
+          {
+            "method": "whole_circuit",
+            "status": "skipped",
+            "reason": "Complete compositional verification available",
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "normalized_sha256": "75e7dd5b4d2521d15ce2674bafc5339d268339f0ce2f0d25967a20f470afffe0",
+      "reference_readout": {
+        "status": "computed",
+        "method": "branch_distribution",
+        "nonzero_outcomes": 1
+      },
+      "qs_ingress": {
+        "active_width": 10,
+        "full_width": 10,
+        "native_plan": {
+          "schema": "caqr/qs-reuse-plan",
+          "schema_version": 1,
+          "algorithm": "caqr_qs",
+          "logical_qubit_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "inactive_logical_qubit_ids": [],
+          "original_to_compact": {
+            "0": 0,
+            "1": 1,
+            "2": 2,
+            "3": 3,
+            "4": 4,
+            "5": 5,
+            "6": 6,
+            "7": 7,
+            "8": 8,
+            "9": 9
+          },
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ],
+            [
+              8
+            ],
+            [
+              9
+            ]
+          ],
+          "reuse_edges": [],
+          "selected_pairs": [],
+          "active_width": 10,
+          "requested_target_width": null,
+          "parameters": {
+            "depth_weight": 1,
+            "weight1": 1,
+            "weight2": 1,
+            "width_basis": "declared"
+          },
+          "circuit": {
+            "name": "circuit-1142",
+            "declared_qubits": 10,
+            "classical_bits": 5,
+            "instruction_count": 147
+          },
+          "execution": {
+            "qiskit_version": "2.6.3",
+            "python_version": "3.12.10",
+            "scoring_depth": 100,
+            "executable_depth": 100,
+            "output_wire_ids": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        "source_qpy_sha256": "f0ec9f9262e5e440942d0184c6b656e20a034c7380dac9426a135f8daccce647",
+        "canonical_plan": {
+          "schema_version": 1,
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ],
+            [
+              8
+            ],
+            [
+              9
+            ]
+          ]
+        },
+        "signature": "b4cee96465376f6d71a217789116600343cd9248dd821c85885a0fb0104fcb68",
+        "elapsed_sec": 2.663777299996582
+      },
+      "hardware": {
+        "physical_qubits": 10,
+        "directed_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            6
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            8
+          ]
+        ]
+      },
+      "status": "ok",
+      "native_report": {
+        "schema_version": 1,
+        "mode": "sr",
+        "logical_qubits": 10,
+        "original_logical_width": 10,
+        "physical_qubits_available": 10,
+        "physical_qubits_used": 10,
+        "distinct_physical_qubits_used": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "reclaim_count": 8,
+        "reuse_count": 0,
+        "reset_count": 8,
+        "reclaimed_but_never_reused_count": 8,
+        "reclaimed_but_never_reused": [
+          {
+            "logical": 9,
+            "physical": 9,
+            "reset": true,
+            "dag_remaining": true
+          },
+          {
+            "logical": 4,
+            "physical": 8,
+            "reset": true,
+            "dag_remaining": true
+          },
+          {
+            "logical": 8,
+            "physical": 6,
+            "reset": true,
+            "dag_remaining": true
+          },
+          {
+            "logical": 3,
+            "physical": 7,
+            "reset": true,
+            "dag_remaining": true
+          },
+          {
+            "logical": 7,
+            "physical": 5,
+            "reset": true,
+            "dag_remaining": true
+          },
+          {
+            "logical": 2,
+            "physical": 6,
+            "reset": true,
+            "dag_remaining": true
+          },
+          {
+            "logical": 6,
+            "physical": 4,
+            "reset": true,
+            "dag_remaining": true
+          },
+          {
+            "logical": 1,
+            "physical": 5,
+            "reset": true,
+            "dag_remaining": true
+          }
+        ],
+        "inserted_swap_count": 87,
+        "swap_count": 87,
+        "depth": 136,
+        "two_qubit_gate_count": 152,
+        "original_two_qubit_gate_count": 65,
+        "routed_two_qubit_operation_count": 65,
+        "basis_two_qubit_gate_count": 326,
+        "translated_depth": 214,
+        "metric_definitions": {
+          "qiskit_version": "2.6.3",
+          "pre_basis_gates": [
+            "u1",
+            "u2",
+            "u3",
+            "cx",
+            "swap",
+            "measure",
+            "reset"
+          ],
+          "post_basis_gates": [
+            "u1",
+            "u2",
+            "u3",
+            "cx",
+            "measure",
+            "reset"
+          ],
+          "device": {
+            "name": "line10",
+            "num_qubits": 10,
+            "coupling_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                5,
+                4
+              ],
+              [
+                5,
+                6
+              ],
+              [
+                6,
+                5
+              ],
+              [
+                6,
+                7
+              ],
+              [
+                7,
+                6
+              ],
+              [
+                7,
+                8
+              ],
+              [
+                8,
+                7
+              ],
+              [
+                8,
+                9
+              ],
+              [
+                9,
+                8
+              ]
+            ]
+          }
+        },
+        "pre_basis": {
+          "swap_count": 87,
+          "depth": 136,
+          "two_qubit_operation_count": 152,
+          "distinct_physical_qubits_used": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "routed_two_qubit_operation_count": 65
+        },
+        "post_basis": {
+          "basis_gates": [
+            "u1",
+            "u2",
+            "u3",
+            "cx",
+            "measure",
+            "reset"
+          ],
+          "basis_two_qubit_gate_count": 326,
+          "translated_depth": 214,
+          "counts": {
+            "cx": 326,
+            "u3": 77,
+            "reset": 8,
+            "measure": 5
+          }
+        },
+        "mapping_history": [
+          {
+            "event": "map",
+            "logical": 1,
+            "physical": 1,
+            "reason": "critical single-qubit gate",
+            "node_id": 0
+          },
+          {
+            "event": "map",
+            "logical": 5,
+            "physical": 2,
+            "reason": "critical single-qubit gate",
+            "node_id": 1
+          },
+          {
+            "event": "delay",
+            "node_id": 2,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 3,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 2,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 3,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "map",
+            "logical": 0,
+            "physical": 0,
+            "reason": "near mapped partner q1",
+            "node_id": 6
+          },
+          {
+            "event": "delay",
+            "node_id": 2,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 3,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 2,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 3,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 2,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 3,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 2,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 3,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 2,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 3,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 2,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 3,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 2,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 3,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 2,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 3,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "map",
+            "logical": 6,
+            "physical": 3,
+            "reason": "critical single-qubit gate",
+            "node_id": 2
+          },
+          {
+            "event": "delay",
+            "node_id": 3,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 3,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 3,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 3,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "swap",
+            "left": 0,
+            "right": 1,
+            "owner_left_before": 0,
+            "owner_right_before": 1,
+            "reason": "route q0 toward q5",
+            "node_id": 18
+          },
+          {
+            "event": "delay",
+            "node_id": 3,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 3,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 3,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 3,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "map",
+            "logical": 2,
+            "physical": 4,
+            "reason": "near mapped partner q6",
+            "node_id": 22
+          },
+          {
+            "event": "delay",
+            "node_id": 3,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "swap",
+            "left": 4,
+            "right": 3,
+            "owner_left_before": 2,
+            "owner_right_before": 6,
+            "reason": "route q2 toward q1",
+            "node_id": 23
+          },
+          {
+            "event": "swap",
+            "left": 3,
+            "right": 2,
+            "owner_left_before": 2,
+            "owner_right_before": 5,
+            "reason": "route q2 toward q1",
+            "node_id": 23
+          },
+          {
+            "event": "swap",
+            "left": 2,
+            "right": 1,
+            "owner_left_before": 2,
+            "owner_right_before": 0,
+            "reason": "route q2 toward q1",
+            "node_id": 23
+          },
+          {
+            "event": "delay",
+            "node_id": 3,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 3,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "swap",
+            "left": 4,
+            "right": 3,
+            "owner_left_before": 6,
+            "owner_right_before": 5,
+            "reason": "route q6 toward q2",
+            "node_id": 25
+          },
+          {
+            "event": "swap",
+            "left": 3,
+            "right": 2,
+            "owner_left_before": 6,
+            "owner_right_before": 0,
+            "reason": "route q6 toward q2",
+            "node_id": 25
+          },
+          {
+            "event": "delay",
+            "node_id": 3,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 3,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 3,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 3,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 3,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 3,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "map",
+            "logical": 7,
+            "physical": 5,
+            "reason": "critical single-qubit gate",
+            "node_id": 3
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "swap",
+            "left": 0,
+            "right": 1,
+            "owner_left_before": 1,
+            "owner_right_before": 2,
+            "reason": "route q1 toward q6",
+            "node_id": 35
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "map",
+            "logical": 3,
+            "physical": 6,
+            "reason": "near mapped partner q7",
+            "node_id": 39
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "swap",
+            "left": 6,
+            "right": 5,
+            "owner_left_before": 3,
+            "owner_right_before": 7,
+            "reason": "route q3 toward q2",
+            "node_id": 40
+          },
+          {
+            "event": "swap",
+            "left": 5,
+            "right": 4,
+            "owner_left_before": 3,
+            "owner_right_before": 5,
+            "reason": "route q3 toward q2",
+            "node_id": 40
+          },
+          {
+            "event": "swap",
+            "left": 4,
+            "right": 3,
+            "owner_left_before": 3,
+            "owner_right_before": 0,
+            "reason": "route q3 toward q2",
+            "node_id": 40
+          },
+          {
+            "event": "swap",
+            "left": 3,
+            "right": 2,
+            "owner_left_before": 3,
+            "owner_right_before": 6,
+            "reason": "route q3 toward q2",
+            "node_id": 40
+          },
+          {
+            "event": "swap",
+            "left": 2,
+            "right": 1,
+            "owner_left_before": 3,
+            "owner_right_before": 1,
+            "reason": "route q3 toward q2",
+            "node_id": 40
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "swap",
+            "left": 6,
+            "right": 5,
+            "owner_left_before": 7,
+            "owner_right_before": 5,
+            "reason": "route q7 toward q3",
+            "node_id": 42
+          },
+          {
+            "event": "swap",
+            "left": 5,
+            "right": 4,
+            "owner_left_before": 7,
+            "owner_right_before": 0,
+            "reason": "route q7 toward q3",
+            "node_id": 42
+          },
+          {
+            "event": "swap",
+            "left": 4,
+            "right": 3,
+            "owner_left_before": 7,
+            "owner_right_before": 6,
+            "reason": "route q7 toward q3",
+            "node_id": 42
+          },
+          {
+            "event": "swap",
+            "left": 3,
+            "right": 2,
+            "owner_left_before": 7,
+            "owner_right_before": 1,
+            "reason": "route q7 toward q3",
+            "node_id": 42
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "delay",
+            "node_id": 4,
+            "reason": "non-critical frontier gate with unmapped operand"
+          },
+          {
+            "event": "map",
+            "logical": 8,
+            "physical": 7,
+            "reason": "critical single-qubit gate",
+            "node_id": 4
+          },
+          {
+            "event": "swap",
+            "left": 0,
+            "right": 1,
+            "owner_left_before": 2,
+            "owner_right_before": 3,
+            "reason": "route q2 toward q7",
+            "node_id": 52
+          },
+          {
+            "event": "map",
+            "logical": 4,
+            "physical": 8,
+            "reason": "near mapped partner q8",
+            "node_id": 56
+          },
+          {
+            "event": "swap",
+            "left": 8,
+            "right": 7,
+            "owner_left_before": 4,
+            "owner_right_before": 8,
+            "reason": "route q4 toward q3",
+            "node_id": 57
+          },
+          {
+            "event": "swap",
+            "left": 7,
+            "right": 6,
+            "owner_left_before": 4,
+            "owner_right_before": 5,
+            "reason": "route q4 toward q3",
+            "node_id": 57
+          },
+          {
+            "event": "swap",
+            "left": 6,
+            "right": 5,
+            "owner_left_before": 4,
+            "owner_right_before": 0,
+            "reason": "route q4 toward q3",
+            "node_id": 57
+          },
+          {
+            "event": "swap",
+            "left": 5,
+            "right": 4,
+            "owner_left_before": 4,
+            "owner_right_before": 6,
+            "reason": "route q4 toward q3",
+            "node_id": 57
+          },
+          {
+            "event": "swap",
+            "left": 4,
+            "right": 3,
+            "owner_left_before": 4,
+            "owner_right_before": 1,
+            "reason": "route q4 toward q3",
+            "node_id": 57
+          },
+          {
+            "event": "swap",
+            "left": 3,
+            "right": 2,
+            "owner_left_before": 4,
+            "owner_right_before": 7,
+            "reason": "route q4 toward q3",
+            "node_id": 57
+          },
+          {
+            "event": "swap",
+            "left": 2,
+            "right": 1,
+            "owner_left_before": 4,
+            "owner_right_before": 2,
+            "reason": "route q4 toward q3",
+            "node_id": 57
+          },
+          {
+            "event": "swap",
+            "left": 8,
+            "right": 7,
+            "owner_left_before": 8,
+            "owner_right_before": 5,
+            "reason": "route q8 toward q4",
+            "node_id": 59
+          },
+          {
+            "event": "swap",
+            "left": 7,
+            "right": 6,
+            "owner_left_before": 8,
+            "owner_right_before": 0,
+            "reason": "route q8 toward q4",
+            "node_id": 59
+          },
+          {
+            "event": "swap",
+            "left": 6,
+            "right": 5,
+            "owner_left_before": 8,
+            "owner_right_before": 6,
+            "reason": "route q8 toward q4",
+            "node_id": 59
+          },
+          {
+            "event": "swap",
+            "left": 5,
+            "right": 4,
+            "owner_left_before": 8,
+            "owner_right_before": 1,
+            "reason": "route q8 toward q4",
+            "node_id": 59
+          },
+          {
+            "event": "swap",
+            "left": 4,
+            "right": 3,
+            "owner_left_before": 8,
+            "owner_right_before": 7,
+            "reason": "route q8 toward q4",
+            "node_id": 59
+          },
+          {
+            "event": "swap",
+            "left": 3,
+            "right": 2,
+            "owner_left_before": 8,
+            "owner_right_before": 2,
+            "reason": "route q8 toward q4",
+            "node_id": 59
+          },
+          {
+            "event": "swap",
+            "left": 0,
+            "right": 1,
+            "owner_left_before": 3,
+            "owner_right_before": 4,
+            "reason": "route q3 toward q8",
+            "node_id": 69
+          },
+          {
+            "event": "map",
+            "logical": 9,
+            "physical": 9,
+            "reason": "near mapped partner q4",
+            "node_id": 73
+          },
+          {
+            "event": "swap",
+            "left": 0,
+            "right": 1,
+            "owner_left_before": 4,
+            "owner_right_before": 3,
+            "reason": "route q4 toward q9",
+            "node_id": 73
+          },
+          {
+            "event": "swap",
+            "left": 1,
+            "right": 2,
+            "owner_left_before": 4,
+            "owner_right_before": 8,
+            "reason": "route q4 toward q9",
+            "node_id": 73
+          },
+          {
+            "event": "swap",
+            "left": 2,
+            "right": 3,
+            "owner_left_before": 4,
+            "owner_right_before": 2,
+            "reason": "route q4 toward q9",
+            "node_id": 73
+          },
+          {
+            "event": "swap",
+            "left": 3,
+            "right": 4,
+            "owner_left_before": 4,
+            "owner_right_before": 7,
+            "reason": "route q4 toward q9",
+            "node_id": 73
+          },
+          {
+            "event": "swap",
+            "left": 4,
+            "right": 5,
+            "owner_left_before": 4,
+            "owner_right_before": 1,
+            "reason": "route q4 toward q9",
+            "node_id": 73
+          },
+          {
+            "event": "swap",
+            "left": 5,
+            "right": 6,
+            "owner_left_before": 4,
+            "owner_right_before": 6,
+            "reason": "route q4 toward q9",
+            "node_id": 73
+          },
+          {
+            "event": "swap",
+            "left": 6,
+            "right": 7,
+            "owner_left_before": 4,
+            "owner_right_before": 0,
+            "reason": "route q4 toward q9",
+            "node_id": 73
+          },
+          {
+            "event": "swap",
+            "left": 7,
+            "right": 8,
+            "owner_left_before": 4,
+            "owner_right_before": 5,
+            "reason": "route q4 toward q9",
+            "node_id": 73
+          },
+          {
+            "event": "reclaim",
+            "logical": 9,
+            "physical": 9,
+            "reset": true,
+            "dag_remaining": true
+          },
+          {
+            "event": "swap",
+            "left": 1,
+            "right": 2,
+            "owner_left_before": 8,
+            "owner_right_before": 2,
+            "reason": "route q8 toward q4",
+            "node_id": 75
+          },
+          {
+            "event": "swap",
+            "left": 2,
+            "right": 3,
+            "owner_left_before": 8,
+            "owner_right_before": 7,
+            "reason": "route q8 toward q4",
+            "node_id": 75
+          },
+          {
+            "event": "swap",
+            "left": 3,
+            "right": 4,
+            "owner_left_before": 8,
+            "owner_right_before": 1,
+            "reason": "route q8 toward q4",
+            "node_id": 75
+          },
+          {
+            "event": "swap",
+            "left": 4,
+            "right": 5,
+            "owner_left_before": 8,
+            "owner_right_before": 6,
+            "reason": "route q8 toward q4",
+            "node_id": 75
+          },
+          {
+            "event": "swap",
+            "left": 5,
+            "right": 6,
+            "owner_left_before": 8,
+            "owner_right_before": 0,
+            "reason": "route q8 toward q4",
+            "node_id": 75
+          },
+          {
+            "event": "swap",
+            "left": 6,
+            "right": 7,
+            "owner_left_before": 8,
+            "owner_right_before": 5,
+            "reason": "route q8 toward q4",
+            "node_id": 75
+          },
+          {
+            "event": "swap",
+            "left": 0,
+            "right": 1,
+            "owner_left_before": 3,
+            "owner_right_before": 2,
+            "reason": "route q3 toward q4",
+            "node_id": 77
+          },
+          {
+            "event": "swap",
+            "left": 1,
+            "right": 2,
+            "owner_left_before": 3,
+            "owner_right_before": 7,
+            "reason": "route q3 toward q4",
+            "node_id": 77
+          },
+          {
+            "event": "swap",
+            "left": 2,
+            "right": 3,
+            "owner_left_before": 3,
+            "owner_right_before": 1,
+            "reason": "route q3 toward q4",
+            "node_id": 77
+          },
+          {
+            "event": "swap",
+            "left": 3,
+            "right": 4,
+            "owner_left_before": 3,
+            "owner_right_before": 6,
+            "reason": "route q3 toward q4",
+            "node_id": 77
+          },
+          {
+            "event": "swap",
+            "left": 4,
+            "right": 5,
+            "owner_left_before": 3,
+            "owner_right_before": 0,
+            "reason": "route q3 toward q4",
+            "node_id": 77
+          },
+          {
+            "event": "swap",
+            "left": 5,
+            "right": 6,
+            "owner_left_before": 3,
+            "owner_right_before": 5,
+            "reason": "route q3 toward q4",
+            "node_id": 77
+          },
+          {
+            "event": "swap",
+            "left": 6,
+            "right": 7,
+            "owner_left_before": 3,
+            "owner_right_before": 8,
+            "reason": "route q3 toward q4",
+            "node_id": 77
+          },
+          {
+            "event": "swap",
+            "left": 6,
+            "right": 7,
+            "owner_left_before": 8,
+            "owner_right_before": 3,
+            "reason": "route q8 toward q4",
+            "node_id": 79
+          },
+          {
+            "event": "swap",
+            "left": 6,
+            "right": 7,
+            "owner_left_before": 3,
+            "owner_right_before": 8,
+            "reason": "route q3 toward q4",
+            "node_id": 81
+          },
+          {
+            "event": "reclaim",
+            "logical": 4,
+            "physical": 8,
+            "reset": true,
+            "dag_remaining": true
+          },
+          {
+            "event": "reclaim",
+            "logical": 8,
+            "physical": 6,
+            "reset": true,
+            "dag_remaining": true
+          },
+          {
+            "event": "swap",
+            "left": 1,
+            "right": 2,
+            "owner_left_before": 7,
+            "owner_right_before": 1,
+            "reason": "route q7 toward q3",
+            "node_id": 92
+          },
+          {
+            "event": "swap",
+            "left": 2,
+            "right": 3,
+            "owner_left_before": 7,
+            "owner_right_before": 6,
+            "reason": "route q7 toward q3",
+            "node_id": 92
+          },
+          {
+            "event": "swap",
+            "left": 3,
+            "right": 4,
+            "owner_left_before": 7,
+            "owner_right_before": 0,
+            "reason": "route q7 toward q3",
+            "node_id": 92
+          },
+          {
+            "event": "swap",
+            "left": 4,
+            "right": 5,
+            "owner_left_before": 7,
+            "owner_right_before": 5,
+            "reason": "route q7 toward q3",
+            "node_id": 92
+          },
+          {
+            "event": "swap",
+            "left": 5,
+            "right": 6,
+            "owner_left_before": 7,
+            "owner_right_before": null,
+            "reason": "route q7 toward q3",
+            "node_id": 92
+          },
+          {
+            "event": "swap",
+            "left": 0,
+            "right": 1,
+            "owner_left_before": 2,
+            "owner_right_before": 1,
+            "reason": "route q2 toward q3",
+            "node_id": 94
+          },
+          {
+            "event": "swap",
+            "left": 1,
+            "right": 2,
+            "owner_left_before": 2,
+            "owner_right_before": 6,
+            "reason": "route q2 toward q3",
+            "node_id": 94
+          },
+          {
+            "event": "swap",
+            "left": 2,
+            "right": 3,
+            "owner_left_before": 2,
+            "owner_right_before": 0,
+            "reason": "route q2 toward q3",
+            "node_id": 94
+          },
+          {
+            "event": "swap",
+            "left": 3,
+            "right": 4,
+            "owner_left_before": 2,
+            "owner_right_before": 5,
+            "reason": "route q2 toward q3",
+            "node_id": 94
+          },
+          {
+            "event": "swap",
+            "left": 4,
+            "right": 5,
+            "owner_left_before": 2,
+            "owner_right_before": null,
+            "reason": "route q2 toward q3",
+            "node_id": 94
+          },
+          {
+            "event": "swap",
+            "left": 5,
+            "right": 6,
+            "owner_left_before": 2,
+            "owner_right_before": 7,
+            "reason": "route q2 toward q3",
+            "node_id": 94
+          },
+          {
+            "event": "swap",
+            "left": 5,
+            "right": 6,
+            "owner_left_before": 7,
+            "owner_right_before": 2,
+            "reason": "route q7 toward q3",
+            "node_id": 96
+          },
+          {
+            "event": "swap",
+            "left": 5,
+            "right": 6,
+            "owner_left_before": 2,
+            "owner_right_before": 7,
+            "reason": "route q2 toward q3",
+            "node_id": 98
+          },
+          {
+            "event": "reclaim",
+            "logical": 3,
+            "physical": 7,
+            "reset": true,
+            "dag_remaining": true
+          },
+          {
+            "event": "reclaim",
+            "logical": 7,
+            "physical": 5,
+            "reset": true,
+            "dag_remaining": true
+          },
+          {
+            "event": "swap",
+            "left": 1,
+            "right": 2,
+            "owner_left_before": 6,
+            "owner_right_before": 0,
+            "reason": "route q6 toward q2",
+            "node_id": 109
+          },
+          {
+            "event": "swap",
+            "left": 2,
+            "right": 3,
+            "owner_left_before": 6,
+            "owner_right_before": 5,
+            "reason": "route q6 toward q2",
+            "node_id": 109
+          },
+          {
+            "event": "swap",
+            "left": 3,
+            "right": 4,
+            "owner_left_before": 6,
+            "owner_right_before": null,
+            "reason": "route q6 toward q2",
+            "node_id": 109
+          },
+          {
+            "event": "swap",
+            "left": 4,
+            "right": 5,
+            "owner_left_before": 6,
+            "owner_right_before": null,
+            "reason": "route q6 toward q2",
+            "node_id": 109
+          },
+          {
+            "event": "swap",
+            "left": 0,
+            "right": 1,
+            "owner_left_before": 1,
+            "owner_right_before": 0,
+            "reason": "route q1 toward q2",
+            "node_id": 111
+          },
+          {
+            "event": "swap",
+            "left": 1,
+            "right": 2,
+            "owner_left_before": 1,
+            "owner_right_before": 5,
+            "reason": "route q1 toward q2",
+            "node_id": 111
+          },
+          {
+            "event": "swap",
+            "left": 2,
+            "right": 3,
+            "owner_left_before": 1,
+            "owner_right_before": null,
+            "reason": "route q1 toward q2",
+            "node_id": 111
+          },
+          {
+            "event": "swap",
+            "left": 3,
+            "right": 4,
+            "owner_left_before": 1,
+            "owner_right_before": null,
+            "reason": "route q1 toward q2",
+            "node_id": 111
+          },
+          {
+            "event": "swap",
+            "left": 4,
+            "right": 5,
+            "owner_left_before": 1,
+            "owner_right_before": 6,
+            "reason": "route q1 toward q2",
+            "node_id": 111
+          },
+          {
+            "event": "swap",
+            "left": 4,
+            "right": 5,
+            "owner_left_before": 6,
+            "owner_right_before": 1,
+            "reason": "route q6 toward q2",
+            "node_id": 113
+          },
+          {
+            "event": "swap",
+            "left": 4,
+            "right": 5,
+            "owner_left_before": 1,
+            "owner_right_before": 6,
+            "reason": "route q1 toward q2",
+            "node_id": 115
+          },
+          {
+            "event": "reclaim",
+            "logical": 2,
+            "physical": 6,
+            "reset": true,
+            "dag_remaining": true
+          },
+          {
+            "event": "reclaim",
+            "logical": 6,
+            "physical": 4,
+            "reset": true,
+            "dag_remaining": true
+          },
+          {
+            "event": "swap",
+            "left": 1,
+            "right": 2,
+            "owner_left_before": 5,
+            "owner_right_before": null,
+            "reason": "route q5 toward q1",
+            "node_id": 126
+          },
+          {
+            "event": "swap",
+            "left": 2,
+            "right": 3,
+            "owner_left_before": 5,
+            "owner_right_before": null,
+            "reason": "route q5 toward q1",
+            "node_id": 126
+          },
+          {
+            "event": "swap",
+            "left": 3,
+            "right": 4,
+            "owner_left_before": 5,
+            "owner_right_before": null,
+            "reason": "route q5 toward q1",
+            "node_id": 126
+          },
+          {
+            "event": "swap",
+            "left": 0,
+            "right": 1,
+            "owner_left_before": 0,
+            "owner_right_before": null,
+            "reason": "route q0 toward q1",
+            "node_id": 128
+          },
+          {
+            "event": "swap",
+            "left": 1,
+            "right": 2,
+            "owner_left_before": 0,
+            "owner_right_before": null,
+            "reason": "route q0 toward q1",
+            "node_id": 128
+          },
+          {
+            "event": "swap",
+            "left": 2,
+            "right": 3,
+            "owner_left_before": 0,
+            "owner_right_before": null,
+            "reason": "route q0 toward q1",
+            "node_id": 128
+          },
+          {
+            "event": "swap",
+            "left": 3,
+            "right": 4,
+            "owner_left_before": 0,
+            "owner_right_before": 5,
+            "reason": "route q0 toward q1",
+            "node_id": 128
+          },
+          {
+            "event": "swap",
+            "left": 3,
+            "right": 4,
+            "owner_left_before": 5,
+            "owner_right_before": 0,
+            "reason": "route q5 toward q1",
+            "node_id": 130
+          },
+          {
+            "event": "swap",
+            "left": 3,
+            "right": 4,
+            "owner_left_before": 0,
+            "owner_right_before": 5,
+            "reason": "route q0 toward q1",
+            "node_id": 132
+          },
+          {
+            "event": "reclaim",
+            "logical": 1,
+            "physical": 5,
+            "reset": true,
+            "dag_remaining": true
+          }
+        ],
+        "final_logical_to_physical": {
+          "5": 3,
+          "0": 4
+        },
+        "reuse_events": [],
+        "reclaim_events": [
+          {
+            "logical": 9,
+            "physical": 9,
+            "reset": true,
+            "dag_remaining": true
+          },
+          {
+            "logical": 4,
+            "physical": 8,
+            "reset": true,
+            "dag_remaining": true
+          },
+          {
+            "logical": 8,
+            "physical": 6,
+            "reset": true,
+            "dag_remaining": true
+          },
+          {
+            "logical": 3,
+            "physical": 7,
+            "reset": true,
+            "dag_remaining": true
+          },
+          {
+            "logical": 7,
+            "physical": 5,
+            "reset": true,
+            "dag_remaining": true
+          },
+          {
+            "logical": 2,
+            "physical": 6,
+            "reset": true,
+            "dag_remaining": true
+          },
+          {
+            "logical": 6,
+            "physical": 4,
+            "reset": true,
+            "dag_remaining": true
+          },
+          {
+            "logical": 1,
+            "physical": 5,
+            "reset": true,
+            "dag_remaining": true
+          }
+        ],
+        "swap_events": [
+          {
+            "left": 0,
+            "right": 1,
+            "owner_left_before": 0,
+            "owner_right_before": 1,
+            "reason": "route q0 toward q5",
+            "node_id": 18
+          },
+          {
+            "left": 4,
+            "right": 3,
+            "owner_left_before": 2,
+            "owner_right_before": 6,
+            "reason": "route q2 toward q1",
+            "node_id": 23
+          },
+          {
+            "left": 3,
+            "right": 2,
+            "owner_left_before": 2,
+            "owner_right_before": 5,
+            "reason": "route q2 toward q1",
+            "node_id": 23
+          },
+          {
+            "left": 2,
+            "right": 1,
+            "owner_left_before": 2,
+            "owner_right_before": 0,
+            "reason": "route q2 toward q1",
+            "node_id": 23
+          },
+          {
+            "left": 4,
+            "right": 3,
+            "owner_left_before": 6,
+            "owner_right_before": 5,
+            "reason": "route q6 toward q2",
+            "node_id": 25
+          },
+          {
+            "left": 3,
+            "right": 2,
+            "owner_left_before": 6,
+            "owner_right_before": 0,
+            "reason": "route q6 toward q2",
+            "node_id": 25
+          },
+          {
+            "left": 0,
+            "right": 1,
+            "owner_left_before": 1,
+            "owner_right_before": 2,
+            "reason": "route q1 toward q6",
+            "node_id": 35
+          },
+          {
+            "left": 6,
+            "right": 5,
+            "owner_left_before": 3,
+            "owner_right_before": 7,
+            "reason": "route q3 toward q2",
+            "node_id": 40
+          },
+          {
+            "left": 5,
+            "right": 4,
+            "owner_left_before": 3,
+            "owner_right_before": 5,
+            "reason": "route q3 toward q2",
+            "node_id": 40
+          },
+          {
+            "left": 4,
+            "right": 3,
+            "owner_left_before": 3,
+            "owner_right_before": 0,
+            "reason": "route q3 toward q2",
+            "node_id": 40
+          },
+          {
+            "left": 3,
+            "right": 2,
+            "owner_left_before": 3,
+            "owner_right_before": 6,
+            "reason": "route q3 toward q2",
+            "node_id": 40
+          },
+          {
+            "left": 2,
+            "right": 1,
+            "owner_left_before": 3,
+            "owner_right_before": 1,
+            "reason": "route q3 toward q2",
+            "node_id": 40
+          },
+          {
+            "left": 6,
+            "right": 5,
+            "owner_left_before": 7,
+            "owner_right_before": 5,
+            "reason": "route q7 toward q3",
+            "node_id": 42
+          },
+          {
+            "left": 5,
+            "right": 4,
+            "owner_left_before": 7,
+            "owner_right_before": 0,
+            "reason": "route q7 toward q3",
+            "node_id": 42
+          },
+          {
+            "left": 4,
+            "right": 3,
+            "owner_left_before": 7,
+            "owner_right_before": 6,
+            "reason": "route q7 toward q3",
+            "node_id": 42
+          },
+          {
+            "left": 3,
+            "right": 2,
+            "owner_left_before": 7,
+            "owner_right_before": 1,
+            "reason": "route q7 toward q3",
+            "node_id": 42
+          },
+          {
+            "left": 0,
+            "right": 1,
+            "owner_left_before": 2,
+            "owner_right_before": 3,
+            "reason": "route q2 toward q7",
+            "node_id": 52
+          },
+          {
+            "left": 8,
+            "right": 7,
+            "owner_left_before": 4,
+            "owner_right_before": 8,
+            "reason": "route q4 toward q3",
+            "node_id": 57
+          },
+          {
+            "left": 7,
+            "right": 6,
+            "owner_left_before": 4,
+            "owner_right_before": 5,
+            "reason": "route q4 toward q3",
+            "node_id": 57
+          },
+          {
+            "left": 6,
+            "right": 5,
+            "owner_left_before": 4,
+            "owner_right_before": 0,
+            "reason": "route q4 toward q3",
+            "node_id": 57
+          },
+          {
+            "left": 5,
+            "right": 4,
+            "owner_left_before": 4,
+            "owner_right_before": 6,
+            "reason": "route q4 toward q3",
+            "node_id": 57
+          },
+          {
+            "left": 4,
+            "right": 3,
+            "owner_left_before": 4,
+            "owner_right_before": 1,
+            "reason": "route q4 toward q3",
+            "node_id": 57
+          },
+          {
+            "left": 3,
+            "right": 2,
+            "owner_left_before": 4,
+            "owner_right_before": 7,
+            "reason": "route q4 toward q3",
+            "node_id": 57
+          },
+          {
+            "left": 2,
+            "right": 1,
+            "owner_left_before": 4,
+            "owner_right_before": 2,
+            "reason": "route q4 toward q3",
+            "node_id": 57
+          },
+          {
+            "left": 8,
+            "right": 7,
+            "owner_left_before": 8,
+            "owner_right_before": 5,
+            "reason": "route q8 toward q4",
+            "node_id": 59
+          },
+          {
+            "left": 7,
+            "right": 6,
+            "owner_left_before": 8,
+            "owner_right_before": 0,
+            "reason": "route q8 toward q4",
+            "node_id": 59
+          },
+          {
+            "left": 6,
+            "right": 5,
+            "owner_left_before": 8,
+            "owner_right_before": 6,
+            "reason": "route q8 toward q4",
+            "node_id": 59
+          },
+          {
+            "left": 5,
+            "right": 4,
+            "owner_left_before": 8,
+            "owner_right_before": 1,
+            "reason": "route q8 toward q4",
+            "node_id": 59
+          },
+          {
+            "left": 4,
+            "right": 3,
+            "owner_left_before": 8,
+            "owner_right_before": 7,
+            "reason": "route q8 toward q4",
+            "node_id": 59
+          },
+          {
+            "left": 3,
+            "right": 2,
+            "owner_left_before": 8,
+            "owner_right_before": 2,
+            "reason": "route q8 toward q4",
+            "node_id": 59
+          },
+          {
+            "left": 0,
+            "right": 1,
+            "owner_left_before": 3,
+            "owner_right_before": 4,
+            "reason": "route q3 toward q8",
+            "node_id": 69
+          },
+          {
+            "left": 0,
+            "right": 1,
+            "owner_left_before": 4,
+            "owner_right_before": 3,
+            "reason": "route q4 toward q9",
+            "node_id": 73
+          },
+          {
+            "left": 1,
+            "right": 2,
+            "owner_left_before": 4,
+            "owner_right_before": 8,
+            "reason": "route q4 toward q9",
+            "node_id": 73
+          },
+          {
+            "left": 2,
+            "right": 3,
+            "owner_left_before": 4,
+            "owner_right_before": 2,
+            "reason": "route q4 toward q9",
+            "node_id": 73
+          },
+          {
+            "left": 3,
+            "right": 4,
+            "owner_left_before": 4,
+            "owner_right_before": 7,
+            "reason": "route q4 toward q9",
+            "node_id": 73
+          },
+          {
+            "left": 4,
+            "right": 5,
+            "owner_left_before": 4,
+            "owner_right_before": 1,
+            "reason": "route q4 toward q9",
+            "node_id": 73
+          },
+          {
+            "left": 5,
+            "right": 6,
+            "owner_left_before": 4,
+            "owner_right_before": 6,
+            "reason": "route q4 toward q9",
+            "node_id": 73
+          },
+          {
+            "left": 6,
+            "right": 7,
+            "owner_left_before": 4,
+            "owner_right_before": 0,
+            "reason": "route q4 toward q9",
+            "node_id": 73
+          },
+          {
+            "left": 7,
+            "right": 8,
+            "owner_left_before": 4,
+            "owner_right_before": 5,
+            "reason": "route q4 toward q9",
+            "node_id": 73
+          },
+          {
+            "left": 1,
+            "right": 2,
+            "owner_left_before": 8,
+            "owner_right_before": 2,
+            "reason": "route q8 toward q4",
+            "node_id": 75
+          },
+          {
+            "left": 2,
+            "right": 3,
+            "owner_left_before": 8,
+            "owner_right_before": 7,
+            "reason": "route q8 toward q4",
+            "node_id": 75
+          },
+          {
+            "left": 3,
+            "right": 4,
+            "owner_left_before": 8,
+            "owner_right_before": 1,
+            "reason": "route q8 toward q4",
+            "node_id": 75
+          },
+          {
+            "left": 4,
+            "right": 5,
+            "owner_left_before": 8,
+            "owner_right_before": 6,
+            "reason": "route q8 toward q4",
+            "node_id": 75
+          },
+          {
+            "left": 5,
+            "right": 6,
+            "owner_left_before": 8,
+            "owner_right_before": 0,
+            "reason": "route q8 toward q4",
+            "node_id": 75
+          },
+          {
+            "left": 6,
+            "right": 7,
+            "owner_left_before": 8,
+            "owner_right_before": 5,
+            "reason": "route q8 toward q4",
+            "node_id": 75
+          },
+          {
+            "left": 0,
+            "right": 1,
+            "owner_left_before": 3,
+            "owner_right_before": 2,
+            "reason": "route q3 toward q4",
+            "node_id": 77
+          },
+          {
+            "left": 1,
+            "right": 2,
+            "owner_left_before": 3,
+            "owner_right_before": 7,
+            "reason": "route q3 toward q4",
+            "node_id": 77
+          },
+          {
+            "left": 2,
+            "right": 3,
+            "owner_left_before": 3,
+            "owner_right_before": 1,
+            "reason": "route q3 toward q4",
+            "node_id": 77
+          },
+          {
+            "left": 3,
+            "right": 4,
+            "owner_left_before": 3,
+            "owner_right_before": 6,
+            "reason": "route q3 toward q4",
+            "node_id": 77
+          },
+          {
+            "left": 4,
+            "right": 5,
+            "owner_left_before": 3,
+            "owner_right_before": 0,
+            "reason": "route q3 toward q4",
+            "node_id": 77
+          },
+          {
+            "left": 5,
+            "right": 6,
+            "owner_left_before": 3,
+            "owner_right_before": 5,
+            "reason": "route q3 toward q4",
+            "node_id": 77
+          },
+          {
+            "left": 6,
+            "right": 7,
+            "owner_left_before": 3,
+            "owner_right_before": 8,
+            "reason": "route q3 toward q4",
+            "node_id": 77
+          },
+          {
+            "left": 6,
+            "right": 7,
+            "owner_left_before": 8,
+            "owner_right_before": 3,
+            "reason": "route q8 toward q4",
+            "node_id": 79
+          },
+          {
+            "left": 6,
+            "right": 7,
+            "owner_left_before": 3,
+            "owner_right_before": 8,
+            "reason": "route q3 toward q4",
+            "node_id": 81
+          },
+          {
+            "left": 1,
+            "right": 2,
+            "owner_left_before": 7,
+            "owner_right_before": 1,
+            "reason": "route q7 toward q3",
+            "node_id": 92
+          },
+          {
+            "left": 2,
+            "right": 3,
+            "owner_left_before": 7,
+            "owner_right_before": 6,
+            "reason": "route q7 toward q3",
+            "node_id": 92
+          },
+          {
+            "left": 3,
+            "right": 4,
+            "owner_left_before": 7,
+            "owner_right_before": 0,
+            "reason": "route q7 toward q3",
+            "node_id": 92
+          },
+          {
+            "left": 4,
+            "right": 5,
+            "owner_left_before": 7,
+            "owner_right_before": 5,
+            "reason": "route q7 toward q3",
+            "node_id": 92
+          },
+          {
+            "left": 5,
+            "right": 6,
+            "owner_left_before": 7,
+            "owner_right_before": null,
+            "reason": "route q7 toward q3",
+            "node_id": 92
+          },
+          {
+            "left": 0,
+            "right": 1,
+            "owner_left_before": 2,
+            "owner_right_before": 1,
+            "reason": "route q2 toward q3",
+            "node_id": 94
+          },
+          {
+            "left": 1,
+            "right": 2,
+            "owner_left_before": 2,
+            "owner_right_before": 6,
+            "reason": "route q2 toward q3",
+            "node_id": 94
+          },
+          {
+            "left": 2,
+            "right": 3,
+            "owner_left_before": 2,
+            "owner_right_before": 0,
+            "reason": "route q2 toward q3",
+            "node_id": 94
+          },
+          {
+            "left": 3,
+            "right": 4,
+            "owner_left_before": 2,
+            "owner_right_before": 5,
+            "reason": "route q2 toward q3",
+            "node_id": 94
+          },
+          {
+            "left": 4,
+            "right": 5,
+            "owner_left_before": 2,
+            "owner_right_before": null,
+            "reason": "route q2 toward q3",
+            "node_id": 94
+          },
+          {
+            "left": 5,
+            "right": 6,
+            "owner_left_before": 2,
+            "owner_right_before": 7,
+            "reason": "route q2 toward q3",
+            "node_id": 94
+          },
+          {
+            "left": 5,
+            "right": 6,
+            "owner_left_before": 7,
+            "owner_right_before": 2,
+            "reason": "route q7 toward q3",
+            "node_id": 96
+          },
+          {
+            "left": 5,
+            "right": 6,
+            "owner_left_before": 2,
+            "owner_right_before": 7,
+            "reason": "route q2 toward q3",
+            "node_id": 98
+          },
+          {
+            "left": 1,
+            "right": 2,
+            "owner_left_before": 6,
+            "owner_right_before": 0,
+            "reason": "route q6 toward q2",
+            "node_id": 109
+          },
+          {
+            "left": 2,
+            "right": 3,
+            "owner_left_before": 6,
+            "owner_right_before": 5,
+            "reason": "route q6 toward q2",
+            "node_id": 109
+          },
+          {
+            "left": 3,
+            "right": 4,
+            "owner_left_before": 6,
+            "owner_right_before": null,
+            "reason": "route q6 toward q2",
+            "node_id": 109
+          },
+          {
+            "left": 4,
+            "right": 5,
+            "owner_left_before": 6,
+            "owner_right_before": null,
+            "reason": "route q6 toward q2",
+            "node_id": 109
+          },
+          {
+            "left": 0,
+            "right": 1,
+            "owner_left_before": 1,
+            "owner_right_before": 0,
+            "reason": "route q1 toward q2",
+            "node_id": 111
+          },
+          {
+            "left": 1,
+            "right": 2,
+            "owner_left_before": 1,
+            "owner_right_before": 5,
+            "reason": "route q1 toward q2",
+            "node_id": 111
+          },
+          {
+            "left": 2,
+            "right": 3,
+            "owner_left_before": 1,
+            "owner_right_before": null,
+            "reason": "route q1 toward q2",
+            "node_id": 111
+          },
+          {
+            "left": 3,
+            "right": 4,
+            "owner_left_before": 1,
+            "owner_right_before": null,
+            "reason": "route q1 toward q2",
+            "node_id": 111
+          },
+          {
+            "left": 4,
+            "right": 5,
+            "owner_left_before": 1,
+            "owner_right_before": 6,
+            "reason": "route q1 toward q2",
+            "node_id": 111
+          },
+          {
+            "left": 4,
+            "right": 5,
+            "owner_left_before": 6,
+            "owner_right_before": 1,
+            "reason": "route q6 toward q2",
+            "node_id": 113
+          },
+          {
+            "left": 4,
+            "right": 5,
+            "owner_left_before": 1,
+            "owner_right_before": 6,
+            "reason": "route q1 toward q2",
+            "node_id": 115
+          },
+          {
+            "left": 1,
+            "right": 2,
+            "owner_left_before": 5,
+            "owner_right_before": null,
+            "reason": "route q5 toward q1",
+            "node_id": 126
+          },
+          {
+            "left": 2,
+            "right": 3,
+            "owner_left_before": 5,
+            "owner_right_before": null,
+            "reason": "route q5 toward q1",
+            "node_id": 126
+          },
+          {
+            "left": 3,
+            "right": 4,
+            "owner_left_before": 5,
+            "owner_right_before": null,
+            "reason": "route q5 toward q1",
+            "node_id": 126
+          },
+          {
+            "left": 0,
+            "right": 1,
+            "owner_left_before": 0,
+            "owner_right_before": null,
+            "reason": "route q0 toward q1",
+            "node_id": 128
+          },
+          {
+            "left": 1,
+            "right": 2,
+            "owner_left_before": 0,
+            "owner_right_before": null,
+            "reason": "route q0 toward q1",
+            "node_id": 128
+          },
+          {
+            "left": 2,
+            "right": 3,
+            "owner_left_before": 0,
+            "owner_right_before": null,
+            "reason": "route q0 toward q1",
+            "node_id": 128
+          },
+          {
+            "left": 3,
+            "right": 4,
+            "owner_left_before": 0,
+            "owner_right_before": 5,
+            "reason": "route q0 toward q1",
+            "node_id": 128
+          },
+          {
+            "left": 3,
+            "right": 4,
+            "owner_left_before": 5,
+            "owner_right_before": 0,
+            "reason": "route q5 toward q1",
+            "node_id": 130
+          },
+          {
+            "left": 3,
+            "right": 4,
+            "owner_left_before": 0,
+            "owner_right_before": 5,
+            "reason": "route q0 toward q1",
+            "node_id": 132
+          }
+        ],
+        "measurement_events": [
+          {
+            "logical": 9,
+            "physical": 9,
+            "classical_bit": 4,
+            "original_index": 146
+          },
+          {
+            "logical": 8,
+            "physical": 6,
+            "classical_bit": 3,
+            "original_index": 145
+          },
+          {
+            "logical": 7,
+            "physical": 5,
+            "classical_bit": 2,
+            "original_index": 144
+          },
+          {
+            "logical": 6,
+            "physical": 4,
+            "classical_bit": 1,
+            "original_index": 143
+          },
+          {
+            "logical": 5,
+            "physical": 3,
+            "classical_bit": 0,
+            "original_index": 142
+          }
+        ],
+        "scheduled_original_node_ids": [
+          0,
+          1,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          2,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          3,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          4,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141
+        ],
+        "scheduled_input_instruction_indices": [
+          0,
+          1,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          2,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          3,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          4,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141
+        ],
+        "qiskit_sabre_baseline": {
+          "status": "ok",
+          "qiskit_version": "2.6.3",
+          "routing_method": "sabre",
+          "optimization_level": 3,
+          "seed": 200,
+          "logical_qubits": 10,
+          "physical_qubits_available": 10,
+          "pre_basis_gates": [
+            "u1",
+            "u2",
+            "u3",
+            "cx",
+            "swap",
+            "measure",
+            "reset"
+          ],
+          "post_basis_gates": [
+            "u1",
+            "u2",
+            "u3",
+            "cx",
+            "measure",
+            "reset"
+          ],
+          "device": {
+            "name": "line10",
+            "num_qubits": 10,
+            "coupling_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                5,
+                4
+              ],
+              [
+                5,
+                6
+              ],
+              [
+                6,
+                5
+              ],
+              [
+                6,
+                7
+              ],
+              [
+                7,
+                6
+              ],
+              [
+                7,
+                8
+              ],
+              [
+                8,
+                7
+              ],
+              [
+                8,
+                9
+              ],
+              [
+                9,
+                8
+              ]
+            ]
+          },
+          "swap_count": 15,
+          "depth": 116,
+          "two_qubit_gate_count": 80,
+          "physical_qubits_used": 10,
+          "distinct_physical_qubits_used": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "pre_basis": {
+            "swap_count": 15,
+            "depth": 116,
+            "two_qubit_operation_count": 80,
+            "distinct_physical_qubits_used": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          "post_basis": {
+            "basis_gates": [
+              "u1",
+              "u2",
+              "u3",
+              "cx",
+              "measure",
+              "reset"
+            ],
+            "basis_two_qubit_gate_count": 110,
+            "translated_depth": 146,
+            "counts": {
+              "cx": 110,
+              "u3": 61,
+              "u2": 8,
+              "measure": 5
+            }
+          }
+        }
+      },
+      "source_qpy_sha256": "f0ec9f9262e5e440942d0184c6b656e20a034c7380dac9426a135f8daccce647",
+      "routed_qpy_sha256": "44cda6396354db0e4bd3ab53b070f7ee09d0265791ffa5bdcbd01c44c7f0b83f",
+      "local_routed_artifact": "native-routes/qasmbench__adder_n10__485a03faa769.qpy",
+      "native_structure": "passed",
+      "semantic": {
+        "status": "passed",
+        "total_variation_distance": 2.220446049250313e-16,
+        "method": "sr_branch_distribution"
+      },
+      "elapsed_sec": 3.3402158999961102
+    },
+    {
+      "benchmark_id": "qasmbench__bv_n14__fc9f8de911f6",
+      "role": "cohort",
+      "raw_sha256": "c98cf8b70ed55423525f55bebe8293fd69a97a33472d83cbf5d39693b6ed5e14",
+      "dataset_relative_path": "raw/qasmbench/medium/bv_n14/bv_n14.qasm",
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "original_width": 14,
+      "classical_bits": 13,
+      "qasm_version": "2.0",
+      "normalization_semantic": {
+        "status": "passed_compositional",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 41,
+            "expected_comparisons": 41
+          },
+          {
+            "method": "whole_circuit",
+            "status": "skipped",
+            "reason": "Complete compositional verification available",
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "normalized_sha256": "b99e4db2edd18c0b5498d9049ddc1f772035a38ef3b758d64bda43ff0da0f82b",
+      "reference_readout": {
+        "status": "computed",
+        "method": "terminal_distribution",
+        "nonzero_outcomes": 1
+      },
+      "qs_ingress": {
+        "active_width": 14,
+        "full_width": 14,
+        "native_plan": {
+          "schema": "caqr/qs-reuse-plan",
+          "schema_version": 1,
+          "algorithm": "caqr_qs",
+          "logical_qubit_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "inactive_logical_qubit_ids": [],
+          "original_to_compact": {
+            "0": 0,
+            "1": 1,
+            "2": 2,
+            "3": 3,
+            "4": 4,
+            "5": 5,
+            "6": 6,
+            "7": 7,
+            "8": 8,
+            "9": 9,
+            "10": 10,
+            "11": 11,
+            "12": 12,
+            "13": 13
+          },
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ],
+            [
+              8
+            ],
+            [
+              9
+            ],
+            [
+              10
+            ],
+            [
+              11
+            ],
+            [
+              12
+            ],
+            [
+              13
+            ]
+          ],
+          "reuse_edges": [],
+          "selected_pairs": [],
+          "active_width": 14,
+          "requested_target_width": null,
+          "parameters": {
+            "depth_weight": 1,
+            "weight1": 1,
+            "weight2": 1,
+            "width_basis": "declared"
+          },
+          "circuit": {
+            "name": "circuit-2415",
+            "declared_qubits": 14,
+            "classical_bits": 13,
+            "instruction_count": 56
+          },
+          "execution": {
+            "qiskit_version": "2.6.3",
+            "python_version": "3.12.10",
+            "scoring_depth": 17,
+            "executable_depth": 17,
+            "output_wire_ids": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ]
+          }
+        },
+        "source_qpy_sha256": "c51163750eae57a035e374410652773ef5d952387cc808ca58a6d6a4b121c427",
+        "canonical_plan": {
+          "schema_version": 1,
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ],
+            [
+              8
+            ],
+            [
+              9
+            ],
+            [
+              10
+            ],
+            [
+              11
+            ],
+            [
+              12
+            ],
+            [
+              13
+            ]
+          ]
+        },
+        "signature": "765219304d50e8f016530b649fb493b5785fca56ebf361eca076d783e771db18",
+        "elapsed_sec": 2.692644000002474
+      },
+      "hardware": {
+        "physical_qubits": 14,
+        "directed_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            6
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            9
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            11,
+            10
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            12,
+            11
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            13,
+            12
+          ]
+        ]
+      },
+      "status": "failed",
+      "error": "RuntimeError: CaQR command exited 1: UnsupportedCircuitError: Unsupported instruction width at instruction 15: barrier uses 14 qubits",
+      "elapsed_sec": 2.349235100002261
+    },
+    {
+      "benchmark_id": "mqtbench__graphstate_indep_opt0_8__55b1f3bd5dab",
+      "role": "cohort",
+      "raw_sha256": "79c37a1e3c91e371bf821ebd7f30f7854fa7218d15b5c28b0f6fff7ca56891de",
+      "dataset_relative_path": "raw/mqtbench/graphstate_indep_opt0_8.qasm",
+      "includes": [
+        {
+          "name": "stdgates.inc",
+          "provider": "qiskit_qasm3_import",
+          "sha256": null
+        }
+      ],
+      "original_width": 8,
+      "classical_bits": 8,
+      "qasm_version": "3.0",
+      "normalization_semantic": {
+        "status": "passed_exact",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "exact_structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "normalized_sha256": "0fa0058158952868bd79aec2f3b0b6112f1c95fec5bd53b03e1c932debbaa5e7",
+      "reference_readout": {
+        "status": "computed",
+        "method": "branch_distribution",
+        "nonzero_outcomes": 256
+      },
+      "qs_ingress": {
+        "active_width": 8,
+        "full_width": 8,
+        "native_plan": {
+          "schema": "caqr/qs-reuse-plan",
+          "schema_version": 1,
+          "algorithm": "caqr_qs",
+          "logical_qubit_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "inactive_logical_qubit_ids": [],
+          "original_to_compact": {
+            "0": 0,
+            "1": 1,
+            "2": 2,
+            "3": 3,
+            "4": 4,
+            "5": 5,
+            "6": 6,
+            "7": 7
+          },
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ]
+          ],
+          "reuse_edges": [],
+          "selected_pairs": [],
+          "active_width": 8,
+          "requested_target_width": null,
+          "parameters": {
+            "depth_weight": 1,
+            "weight1": 1,
+            "weight2": 1,
+            "width_basis": "declared"
+          },
+          "circuit": {
+            "name": "circuit-3055",
+            "declared_qubits": 8,
+            "classical_bits": 8,
+            "instruction_count": 25
+          },
+          "execution": {
+            "qiskit_version": "2.6.3",
+            "python_version": "3.12.10",
+            "scoring_depth": 6,
+            "executable_depth": 6,
+            "output_wire_ids": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        "source_qpy_sha256": "60aa2305fdab3bd6d3cd6600f6f72ce1115424a034013979b8c66a39967aaeb2",
+        "canonical_plan": {
+          "schema_version": 1,
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ]
+          ]
+        },
+        "signature": "34508b2ee36090eec976986f3c68506a055bbd6fb27d32c05f6aa7a34ba3af01",
+        "elapsed_sec": 2.2486798000027193
+      },
+      "hardware": {
+        "physical_qubits": 8,
+        "directed_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            6
+          ]
+        ]
+      },
+      "status": "failed",
+      "error": "RuntimeError: CaQR command exited 1: UnsupportedCircuitError: Unsupported instruction width at instruction 16: barrier uses 8 qubits",
+      "elapsed_sec": 2.235186199999589
+    },
+    {
+      "benchmark_id": "sparse_qasm3",
+      "role": "control",
+      "raw_sha256": "cd79f13e5c6c5d47ce2b8df9f9afaa5c4b2bb6675c195841413459f4fddde54e",
+      "fixture": "sparse_qasm3",
+      "original_width": 7,
+      "classical_bits": 3,
+      "qasm_version": "3.0",
+      "normalization_semantic": {
+        "status": "passed_exact",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "exact_structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "normalized_sha256": "2efd0282737a60e923130f9186c339885a6949dcde0179454c163fb951e5d311",
+      "reference_readout": {
+        "status": "computed",
+        "method": "branch_distribution",
+        "nonzero_outcomes": 2
+      },
+      "qs_ingress": {
+        "active_width": 2,
+        "full_width": 6,
+        "native_plan": {
+          "schema": "caqr/qs-reuse-plan",
+          "schema_version": 1,
+          "algorithm": "caqr_qs",
+          "logical_qubit_ids": [
+            1,
+            4,
+            6
+          ],
+          "inactive_logical_qubit_ids": [
+            0,
+            2,
+            3,
+            5
+          ],
+          "original_to_compact": {
+            "1": 0,
+            "4": 1,
+            "6": 2
+          },
+          "chains": [
+            [
+              1,
+              6
+            ],
+            [
+              4
+            ]
+          ],
+          "reuse_edges": [
+            [
+              1,
+              6
+            ]
+          ],
+          "selected_pairs": [
+            [
+              1,
+              6
+            ]
+          ],
+          "active_width": 2,
+          "requested_target_width": null,
+          "parameters": {
+            "depth_weight": 1,
+            "weight1": 1,
+            "weight2": 1,
+            "width_basis": "declared"
+          },
+          "circuit": {
+            "name": "circuit-3067",
+            "declared_qubits": 7,
+            "classical_bits": 3,
+            "instruction_count": 6
+          },
+          "execution": {
+            "qiskit_version": "2.6.3",
+            "python_version": "3.12.10",
+            "scoring_depth": 6,
+            "executable_depth": 6,
+            "output_wire_ids": [
+              1,
+              4
+            ]
+          }
+        },
+        "source_qpy_sha256": "7e5710c1b676cb6ce042425674f04c50b558d7067de8a818dbfdd102657cb643",
+        "canonical_plan": {
+          "schema_version": 1,
+          "chains": [
+            [
+              1,
+              6
+            ],
+            [
+              4
+            ]
+          ]
+        },
+        "signature": "54535308a2ddb4dde8e991b721ab92539d5eead93a817ff2e3117c7061f4e040",
+        "elapsed_sec": 2.727659299998777
+      },
+      "hardware": {
+        "physical_qubits": 6,
+        "directed_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            4
+          ]
+        ]
+      },
+      "status": "ok",
+      "native_report": {
+        "schema_version": 1,
+        "mode": "sr",
+        "logical_qubits": 7,
+        "original_logical_width": 7,
+        "physical_qubits_available": 6,
+        "physical_qubits_used": 2,
+        "distinct_physical_qubits_used": [
+          1,
+          2
+        ],
+        "reclaim_count": 2,
+        "reuse_count": 1,
+        "reset_count": 2,
+        "reclaimed_but_never_reused_count": 1,
+        "reclaimed_but_never_reused": [
+          {
+            "logical": 4,
+            "physical": 2,
+            "reset": true,
+            "dag_remaining": true
+          }
+        ],
+        "inserted_swap_count": 0,
+        "swap_count": 0,
+        "depth": 6,
+        "two_qubit_gate_count": 1,
+        "original_two_qubit_gate_count": 1,
+        "routed_two_qubit_operation_count": 1,
+        "basis_two_qubit_gate_count": 1,
+        "translated_depth": 6,
+        "metric_definitions": {
+          "qiskit_version": "2.6.3",
+          "pre_basis_gates": [
+            "u1",
+            "u2",
+            "u3",
+            "cx",
+            "swap",
+            "measure",
+            "reset"
+          ],
+          "post_basis_gates": [
+            "u1",
+            "u2",
+            "u3",
+            "cx",
+            "measure",
+            "reset"
+          ],
+          "device": {
+            "name": "line6",
+            "num_qubits": 6,
+            "coupling_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                5,
+                4
+              ]
+            ]
+          }
+        },
+        "pre_basis": {
+          "swap_count": 0,
+          "depth": 6,
+          "two_qubit_operation_count": 1,
+          "distinct_physical_qubits_used": [
+            1,
+            2
+          ],
+          "routed_two_qubit_operation_count": 1
+        },
+        "post_basis": {
+          "basis_gates": [
+            "u1",
+            "u2",
+            "u3",
+            "cx",
+            "measure",
+            "reset"
+          ],
+          "basis_two_qubit_gate_count": 1,
+          "translated_depth": 6,
+          "counts": {
+            "measure": 3,
+            "reset": 2,
+            "u2": 1,
+            "cx": 1,
+            "u3": 1
+          }
+        },
+        "mapping_history": [
+          {
+            "event": "map",
+            "logical": 1,
+            "physical": 1,
+            "reason": "critical single-qubit gate",
+            "node_id": 0
+          },
+          {
+            "event": "map",
+            "logical": 4,
+            "physical": 2,
+            "reason": "near mapped partner q1",
+            "node_id": 1
+          },
+          {
+            "event": "reclaim",
+            "logical": 1,
+            "physical": 1,
+            "reset": true,
+            "dag_remaining": true
+          },
+          {
+            "event": "reclaim",
+            "logical": 4,
+            "physical": 2,
+            "reset": true,
+            "dag_remaining": true
+          },
+          {
+            "event": "map",
+            "logical": 6,
+            "physical": 1,
+            "reason": "critical single-qubit gate",
+            "node_id": 2
+          }
+        ],
+        "final_logical_to_physical": {
+          "6": 1
+        },
+        "reuse_events": [
+          {
+            "physical": 1,
+            "previous_logical": 1,
+            "new_logical": 6,
+            "node_id": 2
+          }
+        ],
+        "reclaim_events": [
+          {
+            "logical": 1,
+            "physical": 1,
+            "reset": true,
+            "dag_remaining": true
+          },
+          {
+            "logical": 4,
+            "physical": 2,
+            "reset": true,
+            "dag_remaining": true
+          }
+        ],
+        "swap_events": [],
+        "measurement_events": [
+          {
+            "logical": 1,
+            "physical": 1,
+            "classical_bit": 0,
+            "original_index": 5
+          },
+          {
+            "logical": 4,
+            "physical": 2,
+            "classical_bit": 1,
+            "original_index": 4
+          },
+          {
+            "logical": 6,
+            "physical": 1,
+            "classical_bit": 2,
+            "original_index": 3
+          }
+        ],
+        "scheduled_original_node_ids": [
+          0,
+          1,
+          2
+        ],
+        "scheduled_input_instruction_indices": [
+          0,
+          1,
+          2
+        ],
+        "qiskit_sabre_baseline": {
+          "status": "failed",
+          "error": "'Number of qubits (7) in circuit-3067 is greater than maximum (6) in the coupling_map'",
+          "qiskit_version": "2.6.3",
+          "routing_method": "sabre",
+          "optimization_level": 3,
+          "seed": 200,
+          "logical_qubits": 7,
+          "physical_qubits_available": 6,
+          "pre_basis_gates": [
+            "u1",
+            "u2",
+            "u3",
+            "cx",
+            "swap",
+            "measure",
+            "reset"
+          ],
+          "post_basis_gates": [
+            "u1",
+            "u2",
+            "u3",
+            "cx",
+            "measure",
+            "reset"
+          ],
+          "device": {
+            "name": "line6",
+            "num_qubits": 6,
+            "coupling_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                5,
+                4
+              ]
+            ]
+          }
+        }
+      },
+      "source_qpy_sha256": "7e5710c1b676cb6ce042425674f04c50b558d7067de8a818dbfdd102657cb643",
+      "routed_qpy_sha256": "96009c97d715440defbb2c6c4b8e1fb23b2f05081bf2e6e4af694709b160f487",
+      "local_routed_artifact": "native-routes/sparse_qasm3.qpy",
+      "native_structure": "passed",
+      "semantic": {
+        "status": "passed",
+        "total_variation_distance": 1.1102230246251565e-16,
+        "method": "sr_branch_distribution"
+      },
+      "elapsed_sec": 2.9233133000016096
+    },
+    {
+      "benchmark_id": "measurement_only",
+      "role": "control",
+      "raw_sha256": "19ce53398169e5379aed332bc66e3e18b682f3d2a025f2a05e030bc1b9f32c05",
+      "fixture": "measurement_only",
+      "original_width": 3,
+      "classical_bits": 2,
+      "qasm_version": "3.0",
+      "normalization_semantic": {
+        "status": "passed_exact",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "exact_structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "normalized_sha256": "af17ccee21e3e4abc1b989b4dcc6390f63ec71fe9a6d658667831ffea82e91e7",
+      "reference_readout": {
+        "status": "computed",
+        "method": "branch_distribution",
+        "nonzero_outcomes": 2
+      },
+      "status": "not_applicable",
+      "reason": "No matched QS budget after ingress rejection"
+    },
+    {
+      "benchmark_id": "unmeasured",
+      "role": "control",
+      "raw_sha256": "8513ec648e00268b26915504536c8e5279ca92a39e4670e8b7b8d0d6be2377c8",
+      "fixture": "unmeasured",
+      "original_width": 3,
+      "classical_bits": 0,
+      "qasm_version": "2.0",
+      "normalization_semantic": {
+        "status": "passed_exact",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "exact_structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "normalized_sha256": "3cf6ed0fbcf6dad7cea37e6d61a2dad2220f217c2424169ec27479f3b2272138",
+      "reference_readout": {
+        "status": "unverified",
+        "reason": "Source has no measured outputs"
+      },
+      "qs_ingress": {
+        "active_width": 2,
+        "full_width": 2,
+        "native_plan": {
+          "schema": "caqr/qs-reuse-plan",
+          "schema_version": 1,
+          "algorithm": "caqr_qs",
+          "logical_qubit_ids": [
+            0,
+            1,
+            2
+          ],
+          "inactive_logical_qubit_ids": [],
+          "original_to_compact": {
+            "0": 0,
+            "1": 1,
+            "2": 2
+          },
+          "chains": [
+            [
+              0,
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "reuse_edges": [
+            [
+              0,
+              2
+            ]
+          ],
+          "selected_pairs": [
+            [
+              0,
+              2
+            ]
+          ],
+          "active_width": 2,
+          "requested_target_width": null,
+          "parameters": {
+            "depth_weight": 1,
+            "weight1": 1,
+            "weight2": 1,
+            "width_basis": "declared"
+          },
+          "circuit": {
+            "name": "circuit-3081",
+            "declared_qubits": 3,
+            "classical_bits": 0,
+            "instruction_count": 3
+          },
+          "execution": {
+            "qiskit_version": "2.6.3",
+            "python_version": "3.12.10",
+            "scoring_depth": 5,
+            "executable_depth": 4,
+            "output_wire_ids": [
+              0,
+              1
+            ]
+          }
+        },
+        "source_qpy_sha256": "b896604b7f1591344b511392ef1d9b1df74840b0388fede3fca1bb2d1fe7c484",
+        "canonical_plan": {
+          "schema_version": 1,
+          "chains": [
+            [
+              0,
+              2
+            ],
+            [
+              1
+            ]
+          ]
+        },
+        "signature": "bb8bfd012cead4feda132268c59b45440da98e238ce0cb1e182e708cdaa52495",
+        "elapsed_sec": 2.4686380999992252
+      },
+      "hardware": {
+        "physical_qubits": 2,
+        "directed_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "status": "unverified",
+      "native_report": {
+        "schema_version": 1,
+        "mode": "sr",
+        "logical_qubits": 3,
+        "original_logical_width": 3,
+        "physical_qubits_available": 2,
+        "physical_qubits_used": 2,
+        "distinct_physical_qubits_used": [
+          0,
+          1
+        ],
+        "reclaim_count": 2,
+        "reuse_count": 1,
+        "reset_count": 2,
+        "reclaimed_but_never_reused_count": 1,
+        "reclaimed_but_never_reused": [
+          {
+            "logical": 1,
+            "physical": 1,
+            "reset": true,
+            "dag_remaining": true
+          }
+        ],
+        "inserted_swap_count": 0,
+        "swap_count": 0,
+        "depth": 4,
+        "two_qubit_gate_count": 1,
+        "original_two_qubit_gate_count": 1,
+        "routed_two_qubit_operation_count": 1,
+        "basis_two_qubit_gate_count": 1,
+        "translated_depth": 4,
+        "metric_definitions": {
+          "qiskit_version": "2.6.3",
+          "pre_basis_gates": [
+            "u1",
+            "u2",
+            "u3",
+            "cx",
+            "swap",
+            "measure",
+            "reset"
+          ],
+          "post_basis_gates": [
+            "u1",
+            "u2",
+            "u3",
+            "cx",
+            "measure",
+            "reset"
+          ],
+          "device": {
+            "name": "line2",
+            "num_qubits": 2,
+            "coupling_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          }
+        },
+        "pre_basis": {
+          "swap_count": 0,
+          "depth": 4,
+          "two_qubit_operation_count": 1,
+          "distinct_physical_qubits_used": [
+            0,
+            1
+          ],
+          "routed_two_qubit_operation_count": 1
+        },
+        "post_basis": {
+          "basis_gates": [
+            "u1",
+            "u2",
+            "u3",
+            "cx",
+            "measure",
+            "reset"
+          ],
+          "basis_two_qubit_gate_count": 1,
+          "translated_depth": 4,
+          "counts": {
+            "reset": 2,
+            "u2": 1,
+            "cx": 1,
+            "u3": 1
+          }
+        },
+        "mapping_history": [
+          {
+            "event": "map",
+            "logical": 0,
+            "physical": 0,
+            "reason": "critical single-qubit gate",
+            "node_id": 0
+          },
+          {
+            "event": "map",
+            "logical": 1,
+            "physical": 1,
+            "reason": "near mapped partner q0",
+            "node_id": 1
+          },
+          {
+            "event": "reclaim",
+            "logical": 0,
+            "physical": 0,
+            "reset": true,
+            "dag_remaining": true
+          },
+          {
+            "event": "reclaim",
+            "logical": 1,
+            "physical": 1,
+            "reset": true,
+            "dag_remaining": true
+          },
+          {
+            "event": "map",
+            "logical": 2,
+            "physical": 0,
+            "reason": "critical single-qubit gate",
+            "node_id": 2
+          }
+        ],
+        "final_logical_to_physical": {
+          "2": 0
+        },
+        "reuse_events": [
+          {
+            "physical": 0,
+            "previous_logical": 0,
+            "new_logical": 2,
+            "node_id": 2
+          }
+        ],
+        "reclaim_events": [
+          {
+            "logical": 0,
+            "physical": 0,
+            "reset": true,
+            "dag_remaining": true
+          },
+          {
+            "logical": 1,
+            "physical": 1,
+            "reset": true,
+            "dag_remaining": true
+          }
+        ],
+        "swap_events": [],
+        "measurement_events": [],
+        "scheduled_original_node_ids": [
+          0,
+          1,
+          2
+        ],
+        "scheduled_input_instruction_indices": [
+          0,
+          1,
+          2
+        ],
+        "qiskit_sabre_baseline": {
+          "status": "failed",
+          "error": "'Number of qubits (3) in circuit-3081 is greater than maximum (2) in the coupling_map'",
+          "qiskit_version": "2.6.3",
+          "routing_method": "sabre",
+          "optimization_level": 3,
+          "seed": 200,
+          "logical_qubits": 3,
+          "physical_qubits_available": 2,
+          "pre_basis_gates": [
+            "u1",
+            "u2",
+            "u3",
+            "cx",
+            "swap",
+            "measure",
+            "reset"
+          ],
+          "post_basis_gates": [
+            "u1",
+            "u2",
+            "u3",
+            "cx",
+            "measure",
+            "reset"
+          ],
+          "device": {
+            "name": "line2",
+            "num_qubits": 2,
+            "coupling_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          }
+        }
+      },
+      "source_qpy_sha256": "b896604b7f1591344b511392ef1d9b1df74840b0388fede3fca1bb2d1fe7c484",
+      "routed_qpy_sha256": "4e00e8b16084c76822240dcdc18ce7d70a06383314e0dfe643ef053be037aa21",
+      "local_routed_artifact": "native-routes/unmeasured.qpy",
+      "native_structure": "passed",
+      "semantic": {
+        "status": "unverified",
+        "reason": "Source has no measured outputs"
+      },
+      "elapsed_sec": 2.4326178999981494
+    },
+    {
+      "benchmark_id": "sr_routing_with_reuse",
+      "role": "control",
+      "raw_sha256": "c0f8fc98ceabcadc2c890e70423257de38c384c4f6e940318ecc7174b001adb5",
+      "fixture": "sr_routing_with_reuse",
+      "original_width": 4,
+      "classical_bits": 4,
+      "qasm_version": "2.0",
+      "normalization_semantic": {
+        "status": "passed_exact",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "exact_structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "normalized_sha256": "b82c83a3c0a561a183b46f0ad64c2041e90029d9ec53ebbcba02ad37eea3363f",
+      "reference_readout": {
+        "status": "computed",
+        "method": "branch_distribution",
+        "nonzero_outcomes": 16
+      },
+      "hardware": {
+        "physical_qubits": 3,
+        "directed_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "status": "ok",
+      "native_report": {
+        "schema_version": 1,
+        "mode": "sr",
+        "logical_qubits": 4,
+        "original_logical_width": 4,
+        "physical_qubits_available": 3,
+        "physical_qubits_used": 3,
+        "distinct_physical_qubits_used": [
+          0,
+          1,
+          2
+        ],
+        "reclaim_count": 2,
+        "reuse_count": 1,
+        "reset_count": 2,
+        "reclaimed_but_never_reused_count": 1,
+        "reclaimed_but_never_reused": [
+          {
+            "logical": 2,
+            "physical": 2,
+            "reset": true,
+            "dag_remaining": true
+          }
+        ],
+        "inserted_swap_count": 1,
+        "swap_count": 1,
+        "depth": 10,
+        "two_qubit_gate_count": 5,
+        "original_two_qubit_gate_count": 4,
+        "routed_two_qubit_operation_count": 4,
+        "basis_two_qubit_gate_count": 7,
+        "translated_depth": 12,
+        "metric_definitions": {
+          "qiskit_version": "2.6.3",
+          "pre_basis_gates": [
+            "u1",
+            "u2",
+            "u3",
+            "cx",
+            "swap",
+            "measure",
+            "reset"
+          ],
+          "post_basis_gates": [
+            "u1",
+            "u2",
+            "u3",
+            "cx",
+            "measure",
+            "reset"
+          ],
+          "device": {
+            "name": "line3",
+            "num_qubits": 3,
+            "coupling_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                1
+              ]
+            ]
+          }
+        },
+        "pre_basis": {
+          "swap_count": 1,
+          "depth": 10,
+          "two_qubit_operation_count": 5,
+          "distinct_physical_qubits_used": [
+            0,
+            1,
+            2
+          ],
+          "routed_two_qubit_operation_count": 4
+        },
+        "post_basis": {
+          "basis_gates": [
+            "u1",
+            "u2",
+            "u3",
+            "cx",
+            "measure",
+            "reset"
+          ],
+          "basis_two_qubit_gate_count": 7,
+          "translated_depth": 12,
+          "counts": {
+            "cx": 7,
+            "measure": 4,
+            "u2": 3,
+            "reset": 2,
+            "u3": 1
+          }
+        },
+        "mapping_history": [
+          {
+            "event": "map",
+            "logical": 0,
+            "physical": 1,
+            "reason": "critical single-qubit gate",
+            "node_id": 0
+          },
+          {
+            "event": "map",
+            "logical": 1,
+            "physical": 0,
+            "reason": "critical single-qubit gate",
+            "node_id": 1
+          },
+          {
+            "event": "map",
+            "logical": 2,
+            "physical": 2,
+            "reason": "critical single-qubit gate",
+            "node_id": 4
+          },
+          {
+            "event": "swap",
+            "left": 0,
+            "right": 1,
+            "owner_left_before": 1,
+            "owner_right_before": 0,
+            "reason": "route q1 toward q2",
+            "node_id": 5
+          },
+          {
+            "event": "reclaim",
+            "logical": 1,
+            "physical": 1,
+            "reset": true,
+            "dag_remaining": true
+          },
+          {
+            "event": "reclaim",
+            "logical": 2,
+            "physical": 2,
+            "reset": true,
+            "dag_remaining": true
+          },
+          {
+            "event": "map",
+            "logical": 3,
+            "physical": 1,
+            "reason": "critical single-qubit gate",
+            "node_id": 6
+          }
+        ],
+        "final_logical_to_physical": {
+          "0": 0,
+          "3": 1
+        },
+        "reuse_events": [
+          {
+            "physical": 1,
+            "previous_logical": 1,
+            "new_logical": 3,
+            "node_id": 6
+          }
+        ],
+        "reclaim_events": [
+          {
+            "logical": 1,
+            "physical": 1,
+            "reset": true,
+            "dag_remaining": true
+          },
+          {
+            "logical": 2,
+            "physical": 2,
+            "reset": true,
+            "dag_remaining": true
+          }
+        ],
+        "swap_events": [
+          {
+            "left": 0,
+            "right": 1,
+            "owner_left_before": 1,
+            "owner_right_before": 0,
+            "reason": "route q1 toward q2",
+            "node_id": 5
+          }
+        ],
+        "measurement_events": [
+          {
+            "logical": 1,
+            "physical": 1,
+            "classical_bit": 1,
+            "original_index": 9
+          },
+          {
+            "logical": 2,
+            "physical": 2,
+            "classical_bit": 2,
+            "original_index": 10
+          },
+          {
+            "logical": 0,
+            "physical": 0,
+            "classical_bit": 0,
+            "original_index": 8
+          },
+          {
+            "logical": 3,
+            "physical": 1,
+            "classical_bit": 3,
+            "original_index": 11
+          }
+        ],
+        "scheduled_original_node_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "scheduled_input_instruction_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "qiskit_sabre_baseline": {
+          "status": "failed",
+          "error": "'Number of qubits (4) in circuit-3093 is greater than maximum (3) in the coupling_map'",
+          "qiskit_version": "2.6.3",
+          "routing_method": "sabre",
+          "optimization_level": 3,
+          "seed": 200,
+          "logical_qubits": 4,
+          "physical_qubits_available": 3,
+          "pre_basis_gates": [
+            "u1",
+            "u2",
+            "u3",
+            "cx",
+            "swap",
+            "measure",
+            "reset"
+          ],
+          "post_basis_gates": [
+            "u1",
+            "u2",
+            "u3",
+            "cx",
+            "measure",
+            "reset"
+          ],
+          "device": {
+            "name": "line3",
+            "num_qubits": 3,
+            "coupling_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                1
+              ]
+            ]
+          }
+        }
+      },
+      "source_qpy_sha256": "847af7922e22e6a0a3e85c96d54354646c17557bd25894f63b68149888bb937d",
+      "routed_qpy_sha256": "3b3d1da0be110730a179e5208cc633ba127dc37800b842fa304be3faa45f6ca3",
+      "local_routed_artifact": "native-routes/sr_routing_with_reuse.qpy",
+      "native_structure": "passed",
+      "semantic": {
+        "status": "passed",
+        "total_variation_distance": 6.938893903907228e-17,
+        "method": "sr_branch_distribution"
+      },
+      "elapsed_sec": 3.1154229000021587
+    }
+  ]
+}

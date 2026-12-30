@@ -17,7 +17,7 @@ import json
 from pathlib import Path
 
 from route_qasm_pair import add_router_args,create_router,prepare_out_dir,save_routes,print_result
-from qubit_reuse_repair.adapters import GENERATOR_ADAPTERS, QRMapAdapter
+from qubit_reuse_repair.adapters import CaQRAdapter, GENERATOR_ADAPTERS, QRMapAdapter
 
 
 def main():
@@ -25,9 +25,12 @@ def main():
     p.add_argument('qasm',type=Path)
     p.add_argument('original_plan',type=Path,nargs='?',help='Explicit ASTER chains JSON')
     p.add_argument('--generator',choices=tuple(GENERATOR_ADAPTERS),
-                   help='Generate with QR-Map or select the adapter for an explicit plan')
+                   help='Generate with QR-Map or QS-CaQR, or select an explicit-chain adapter')
     p.add_argument('--qr-map-root',type=Path,help='Pinned QR-Map checkout')
     p.add_argument('--qr-map-python',type=Path,help='QR-Map worker Python')
+    p.add_argument('--caqr-root',type=Path,help='Pinned local modern CaQR checkout')
+    p.add_argument('--caqr-target-width',type=int,help='Optional QS-CaQR target width')
+    p.add_argument('--caqr-width-basis',choices=('declared','active'),help='QS-CaQR target-width convention')
     p.add_argument('--policy',choices=('structural_beam','random_uniform'),default='structural_beam')
     p.add_argument('--search-seed',type=int,default=2026)
     p.add_argument('--budget',type=int,default=120)
@@ -42,7 +45,23 @@ def main():
     if not args.qasm.is_file():
         p.error('Source QASM must exist')
     generator = None
-    if args.generator == QRMapAdapter.name:
+    if args.generator != CaQRAdapter.name and any(
+        value is not None for value in (args.caqr_root, args.caqr_target_width, args.caqr_width_basis)
+    ):
+        p.error('CaQR arguments require --generator QS-CaQR')
+    if args.generator == CaQRAdapter.name:
+        from qubit_reuse_repair.circuits import load_qasm, normalize_circuit
+
+        if args.original_plan or args.caqr_root is None or args.qr_map_root or args.qr_map_python:
+            p.error('QS-CaQR requires --caqr-root in place of original_plan or QR-Map arguments')
+        circuit = normalize_circuit(load_qasm(args.qasm, include_dirs=(args.qasm.parent,)).circuit).circuit
+        adapter = CaQRAdapter(args.caqr_root)
+        initial = adapter.generate(circuit, target_qubits=args.caqr_target_width,
+                                   width_basis=args.caqr_width_basis or 'declared')
+        plan = initial.plan
+        generator = {'provenance': adapter.provenance, 'native_plan': initial.native_record(),
+                     'source_qpy_sha256': initial.source_qpy_sha256, 'full_width': initial.full_width}
+    elif args.generator == QRMapAdapter.name:
         from qubit_reuse_repair.circuits import normalize_circuit
 
         if args.original_plan or not (args.qr_map_root and args.qr_map_python):

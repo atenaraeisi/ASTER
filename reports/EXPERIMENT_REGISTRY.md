@@ -52,6 +52,7 @@ This is an evidence ledger, not the paper's results section. It preserves succes
 | [EXP-034](#exp-034) | Core and final evaluation (T-07–T-22) | Planned |
 | [EXP-035](#exp-035) | QR-Map integration and matched fixed-width pilot | Artifact-backed / exploratory |
 | [EXP-036](#exp-036) | QR-Map final audit at optimization levels 2 and 3 | Artifact-backed / verified integration |
+| [EXP-037](#exp-037) | Modern QS-CaQR integration and native SR pilot | Artifact-backed / local evaluation |
 
 ## Historical, infrastructure and planned records
 <a id="exp-001"></a>
@@ -796,6 +797,26 @@ Do not sum routing observations across Exp 8 and 7B as independent experiments: 
 9. **Conclusion:** GO for the model-free QR-Map integration. Modern Ridge and reset-lowered-feature parity require the separate compatibility work.
 10. **Evidence:** [Level 2 JSON](qr-map-pilot-qiskit263-opt2.json), [level 3 JSON](qr-map-pilot-qiskit263-opt3.json), [historical level 1 JSON](qr-map-pilot.json), [integration report](../docs/QR_MAP_INTEGRATION.md).
 11. **Follow-up:** Keep larger-cohort topology, seed and optimizer-level choices under DEC-008, DEC-012 and DEC-019.
+
+<a id="exp-037"></a>
+
+### EXP-037 — Modern QS-CaQR integration and native SR pilot
+
+**Status** Artifact-backed local integration audit
+
+1. **Objective.** Validate modern independent QS-CaQR plan ingress and compare fixed-width ASTER evaluation before and after repair. Assess native SR-CaQR separately.
+2. **Date.** 2026-12-31.
+3. **Git provenance.** ASTER base `4987cf19c32b3e7b76b0c78755c33e6fa8b15949`, protocol `b22432d85356eeae7c47e49e820d7868a29d5e76`, readout audit `0a9b7a0b23be405060f5e1319cd9b65ee1db7446`, external CaQR `3f9c19db1995ea139627ffc8328a5e1168b15c62`.
+4. **Environment.** Shared CPython 3.12.10 and Qiskit 2.6.3. The verified worker environment had no GidNET. [Dependency pins](../requirements-caqr-pilot.txt)
+5. **Benchmarks and seeds.** Fixed six-case EXP-036 cohort plus sparse-ID, measurement-only, unmeasured and native routing controls. Common route seed 200 and structural search seed 2026.
+6. **Methodology.** Compare initial and repaired QS plans with matched common ASTER materialization and SABRE on a bidirectional line at levels 2 and 3 separately. Run SR once per eligible case at the matched budget, preserving its native route and placement.
+7. **Numerical results.** All eight eligible QS cases preserved full width and tied on SWAPs and depth at each level. All seven measured cases passed exact readout at both levels. Native SR completed three of six cohort runs and three additional controls. Bell exceeded native placement resources, and BV14 and graph state hit the wide-barrier limit.
+8. **Validity limits.** Single seed and fixed engineering cohort. The measurement-only input was explicitly rejected and the unmeasured control has unverified quantum output. The full suite reproduced the same 16 legacy ASTER `c_if` failures as main. No public reproducibility claim while access to the pinned CaQR revision is restricted.
+9. **Conclusion.** GO for model-free QS integration on the supported domain. NO-GO for SR as a complete matched comparator. Use supported SR outputs as separate native diagnostics.
+10. **Evidence.** [Level 2](caqr-pilot/qs-opt2.json), [level 3](caqr-pilot/qs-opt3.json), [native SR](caqr-pilot/native-sr.json), [regressions](caqr-pilot/regressions.json), [integration report](../docs/CAQR_INTEGRATION.md).
+11. **Follow-up.** Resolve upstream licensing before sharing the external reference. Establish a wider controlled evaluation under DEC-008 and DEC-012 before drawing performance conclusions.
+
+---
 
 ## Recovery and review queue (open)
 
