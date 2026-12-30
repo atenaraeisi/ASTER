@@ -25,6 +25,7 @@ Companion: [Experiment Registry](../reports/EXPERIMENT_REGISTRY.md). This is an 
 | DEC-015 | Optional components / oracle | Conditional |
 | DEC-016 | Final freeze, robustness and claims | Accepted direction |
 | DEC-017 | Data stewardship and registry sign-off | Accepted direction; review open |
+| DEC-018 | QR-Map initial plans and native placement | Implemented for the exploratory pilot |
 
 ## DEC-001 — Fixed-width post-generation repair, not width optimization
 - **Date / status:** Historical project scope; reaffirmed December 2026. Accepted direction.
@@ -168,6 +169,13 @@ Companion: [Experiment Registry](../reports/EXPERIMENT_REGISTRY.md). This is an 
 - **Alternatives:** Keep results only in chats/local ZIPs or a paper draft. Rejected as non-reproducible.
 - **Assumptions / risk:** Historical artifacts may remain missing; access to raw data and exact version must be restored by owners. Never invent missing fields.
 - **Go/No-Go / revisit:** Each new claim requires evidence-backed registry ID and stated limits. Both maintainers review the missing-data queue and sign decisions below. No automatic claim of completion of later tasks.
+
+## DEC-018 — QR-Map initial plans and native placement
+
+- **Date / status:** 2026-12-30. Implemented and exercised in EXP-035.
+- **Decision:** Use the pinned standalone QR-Map CLI as an optional initial plan generator under DEC-003 and DEC-009. Retain the native slot and route metadata in the import record. Compare repair with the common ASTER materializer and router on the same initial full-width budget in both arms. Record native QR-Map separately.
+- **Evidence:** Every pilot row reached routing at its initial full reuse width. Five passed exact classical readout checks. The Bernstein–Vazirani reference exceeded the audit branch limit. [EXP-035](../reports/EXPERIMENT_REGISTRY.md#exp-035)
+- **Scope / revisit:** This pilot uses a single matched route seed and model-free structural search. DEC-008 and DEC-012 govern a larger controlled evaluation and any placement-aware or equal-time comparison.
 
 ## Gate review form (copy for each gate; do not fill retrospectively)
 

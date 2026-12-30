@@ -49,4 +49,5 @@ pytest -q
 
 - Extended Persian notes, phase logs, and quickstarts are archived under `docs/`.
 - External benchmark runner instructions are in `docs/EXTERNAL_BENCHMARKS_README.md`.
+- QR-Map setup, generator usage, and pilot validation are in [QR-Map integration](docs/QR_MAP_INTEGRATION.md).
 - Baseline campaign summaries are stored in `reports/v1_baseline/`.

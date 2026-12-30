@@ -53,6 +53,8 @@ def prepare_out_dir(path, overwrite):
 
 def save_routes(result, outdir, *, report):
     """Save exactly the actual routed circuits used to make the decision."""
+    from qiskit import qasm2
+
     paths = {}
     for role, observation in [('original',result.original_route),
                               ('candidate',result.repaired_route),
@@ -60,12 +62,12 @@ def save_routes(result, outdir, *, report):
         if observation is None:
             continue
         path = outdir / f'{role}_routed.qasm'
-        path.write_text(observation.circuit.qasm(), encoding='utf-8')
+        qasm2.dump(observation.circuit, path)
         paths[role] = str(path)
     control = result.original_best_of_two
     if control is not None:
         path=outdir/'control_original_second_routed.qasm'
-        path.write_text(control.second_original.circuit.qasm(),encoding='utf-8')
+        qasm2.dump(control.second_original.circuit, path)
         paths['control_original_second']=str(path)
     report['routed_qasm_paths']=paths
     (outdir/'routing_report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False),encoding='utf-8')

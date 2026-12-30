@@ -50,6 +50,7 @@ This is an evidence ledger, not the paper's results section. It preserves succes
 | [EXP-032](#exp-032) | T-03B — historical CaQR_162 overlap audit | Artifact-backed / held |
 | [EXP-033](#exp-033) | Modern foundational validation (T-04/T-05/T-06 + G_w) | Planned |
 | [EXP-034](#exp-034) | Core and final evaluation (T-07–T-22) | Planned |
+| [EXP-035](#exp-035) | QR-Map integration and matched fixed-width pilot | Artifact-backed / exploratory |
 
 ## Historical, infrastructure and planned records
 <a id="exp-001"></a>
@@ -754,6 +755,26 @@ Do not sum routing observations across Exp 8 and 7B as independent experiments: 
 9. **Defensible conclusion:** Only report confirmed mechanisms and results; negative result path remains available.
 10. **Raw data and evidence:** Pending T-05B/T-17 manifests and data; see decisions.
 11. **Follow-up experiments:** T-12 gate then conditional P-04–P-08, final frozen evaluation.
+
+---
+
+<a id="exp-035"></a>
+
+### EXP-035 — QR-Map integration and matched fixed-width pilot
+
+**Status:** Artifact-backed exploratory pilot
+
+1. **Objective:** Validate standalone QR-Map plan ingress and exercise ASTER repair on matched fixed-width common routes.
+2. **Date:** 2026-12-30.
+3. **Git commit / provenance:** Runner and evidence in the QR-Map integration commit, based on ASTER main `51fa7ba9beeb593cd7bf33222671cbe0337146be`. QR-Map checkout `0f3df5be9b26e4704079538ffff089027fcc29f3`. The data record contains the manifest, circuit, and schema digests.
+4. **Environment / Qiskit:** ASTER CPython 3.12.10 / Qiskit 2.5.2. QR-Map CPython 3.12.7 / Qiskit 2.6.3. Exact dependency versions appear in the evidence.
+5. **Benchmarks and seeds:** All five T-03B QASM2 pilot cases plus its MQT graph-state control. Cohort fixed before measuring repair. Common route seed 200, repair seed 2026, native route seed 200.
+6. **Methodology:** Compare common ASTER materialization and SABRE at level 1 on a bidirectional line with the same per-case budget, seed and placement policy in each arm. Record the frozen proposal and guarded selection. Run native QR-Map basic routing at level 0 as a diagnostic.
+7. **Numerical results:** All six preserved initial full width. The graph-state case went from 3 to 0 SWAPs and depth 17 to 10 at width 5. The other five had zero deltas. Five passed exact readout and one exceeded the branch limit.
+8. **Validity limitations:** Single-seed engineering pilot. Exact audit covers the original classical marginal under ideal all-zero initialization. Native placement and optimizer settings differ from the common arms.
+9. **Conclusion:** The adapter supports validated fixed-width repair with the modern common stack on the tested static circuits.
+10. **Evidence:** [Pilot JSON](qr-map-pilot.json), [runner and cohort](../scripts/run_qr_map_pilot.py), [integration report and commands](../docs/QR_MAP_INTEGRATION.md).
+11. **Follow-up:** Any larger campaign uses the cohort, seed and equal-cost rules in DEC-008 and DEC-012.
 
 ## Recovery and review queue (open)
 

@@ -17,12 +17,17 @@ import json
 from pathlib import Path
 
 from route_qasm_pair import add_router_args,create_router,prepare_out_dir,save_routes,print_result
+from qubit_reuse_repair.adapters import GENERATOR_ADAPTERS, QRMapAdapter
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('qasm',type=Path)
-    p.add_argument('original_plan',type=Path)
+    p.add_argument('original_plan',type=Path,nargs='?',help='Explicit ASTER chains JSON')
+    p.add_argument('--generator',choices=tuple(GENERATOR_ADAPTERS),
+                   help='Generate with QR-Map or select the adapter for an explicit plan')
+    p.add_argument('--qr-map-root',type=Path,help='Pinned QR-Map checkout')
+    p.add_argument('--qr-map-python',type=Path,help='QR-Map worker Python')
     p.add_argument('--policy',choices=('structural_beam','random_uniform'),default='structural_beam')
     p.add_argument('--search-seed',type=int,default=2026)
     p.add_argument('--budget',type=int,default=120)
@@ -34,10 +39,26 @@ def main():
     args=p.parse_args()
     from qiskit import QuantumCircuit
     from qubit_reuse_repair import (ReusePlan,RepairConfig,SearchLimits,repair_and_route)
-    if not args.qasm.is_file() or not args.original_plan.is_file():
-        p.error('Source QASM and original plan JSON must exist')
-    circuit=QuantumCircuit.from_qasm_file(str(args.qasm))
-    plan=ReusePlan.from_json(args.original_plan.read_text(encoding='utf-8-sig'))
+    if not args.qasm.is_file():
+        p.error('Source QASM must exist')
+    generator = None
+    if args.generator == QRMapAdapter.name:
+        from qubit_reuse_repair.circuits import normalize_circuit
+
+        if args.original_plan or not (args.qr_map_root and args.qr_map_python):
+            p.error('QR-Map requires --qr-map-root and --qr-map-python in place of original_plan')
+        circuit = normalize_circuit(QuantumCircuit.from_qasm_file(str(args.qasm))).circuit
+        adapter = GENERATOR_ADAPTERS[args.generator](args.qr_map_root, args.qr_map_python)
+        initial = adapter.generate(circuit)
+        plan = initial.plan
+        generator = {'provenance': adapter.provenance, 'native_plan': initial.native_record()}
+    else:
+        if not args.original_plan or not args.original_plan.is_file() or args.qr_map_root or args.qr_map_python:
+            p.error('An explicit original plan JSON must exist for this mode')
+        circuit=QuantumCircuit.from_qasm_file(str(args.qasm))
+        plan=ReusePlan.from_json(args.original_plan.read_text(encoding='utf-8-sig'))
+        if args.generator:
+            plan = GENERATOR_ADAPTERS[args.generator]().to_common(circuit, plan)
     # All legal moves preserve active width and inactive declared qubits.
     inactive=circuit.num_qubits-len(plan.qubits)
     backend,cmap=create_router(args,plan.active_width+inactive)
@@ -66,6 +87,8 @@ def main():
         'is_independent_model_validation':False,
         'warning':'model-free pilot, not trained Ridge; do not report as ML gain',
     }
+    if generator is not None:
+        report['initial_generator'] = generator
     save_routes(outcome.physical,args.out_dir,report=report)
 
 
