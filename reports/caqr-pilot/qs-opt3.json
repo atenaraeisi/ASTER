@@ -1,0 +1,3232 @@
+{
+  "schema": "aster/qs-caqr-pilot-v1",
+  "experiment": "EXP-037",
+  "cohort": [
+    "qasmbench__deutsch_n2__6e8b9b278d17",
+    "qasmbench__bell_n4__9cd82db3c7f1",
+    "qasmbench__wstate_n3__301fb3f3ce83",
+    "qasmbench__adder_n10__485a03faa769",
+    "qasmbench__bv_n14__fc9f8de911f6",
+    "mqtbench__graphstate_indep_opt0_8__55b1f3bd5dab"
+  ],
+  "controls": [
+    "sparse_qasm3",
+    "measurement_only",
+    "unmeasured",
+    "sr_routing_with_reuse"
+  ],
+  "manifest_sha256": "10e7570ad835c9d05a866b67d96d668e0ec53cea34e8dad2cc4d838b5064a565",
+  "generator": {
+    "commit": "3f9c19db1995ea139627ffc8328a5e1168b15c62",
+    "python": "3.12.10",
+    "qiskit": "2.6.3",
+    "source_import_verified": true,
+    "shared_interpreter": true,
+    "gidnet_available": false,
+    "dependencies": {
+      "qiskit": "2.6.3",
+      "qiskit-qasm3-import": "0.6.0",
+      "openqasm3": "1.0.2",
+      "antlr4-python3-runtime": "4.13.2",
+      "networkx": "3.3",
+      "numpy": "2.6.0",
+      "scipy": "1.18.1",
+      "rustworkx": "0.18.1",
+      "dill": "0.4.1",
+      "stevedore": "5.10.0",
+      "typing-extensions": "4.16.0"
+    }
+  },
+  "aster_dependencies": {
+    "qubit-reuse-repair": "0.7.0",
+    "qiskit": "2.6.3",
+    "qiskit-qasm3-import": "0.6.0",
+    "openqasm3": "1.0.2",
+    "antlr4-python3-runtime": "4.13.2",
+    "networkx": "3.3",
+    "numpy": "2.6.0",
+    "scipy": "1.18.1",
+    "rustworkx": "0.18.1",
+    "dill": "0.4.1",
+    "stevedore": "5.10.0",
+    "typing-extensions": "4.16.0"
+  },
+  "semantic_protocol": {
+    "input": "ideal all-zero; compare original classical outputs",
+    "tvd_threshold": 1e-09,
+    "branch_limit": 256,
+    "qubit_limit": 14,
+    "bv": "terminal statevector for reset-free outputs; density audit at dynamic width <= 4",
+    "extended_sr_branch_limit": 4096,
+    "extended_sr_qubit_limit": 10
+  },
+  "protocol": {
+    "router": {
+      "layout_method": "sabre",
+      "routing_method": "sabre",
+      "optimization_level": 3,
+      "metric_definitions": {
+        "swap_count": "int(transpiled_circuit.count_ops().get('swap', 0))",
+        "routed_depth": "int(transpiled_circuit.depth())"
+      }
+    },
+    "topology": "bidirectional line",
+    "physical_budget": "max(2, initial full width)",
+    "evaluation_seed": 200,
+    "sabre_trials": "Qiskit defaults; all-threads disabled",
+    "materializer": "StaticPlanMaterializer",
+    "repair": {
+      "objective": "swap_count",
+      "search_policy": "structural_beam",
+      "model": "none",
+      "max_depth": 3,
+      "budget": 120,
+      "beam_width": 5,
+      "final_selection": "route_guarded",
+      "search_seed": 2026
+    },
+    "search_limits": {
+      "per_parent_keep": 40,
+      "max_attempts_per_operator": 180,
+      "raw_attempt_budget": 2400,
+      "operators": [
+        "suffix_swap",
+        "chain_transfer"
+      ]
+    },
+    "qs_width_basis": "declared",
+    "qs_target": null,
+    "qs_weights": [
+      1,
+      1,
+      1
+    ]
+  },
+  "cases": [
+    {
+      "benchmark_id": "qasmbench__deutsch_n2__6e8b9b278d17",
+      "role": "cohort",
+      "raw_sha256": "56a7b3389495fb497df1a331abb7d4f64ac57d397aaa1c1169d0ac33a10889cd",
+      "dataset_relative_path": "raw/qasmbench/small/deutsch_n2/deutsch_n2.qasm",
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\small\\qelib1.inc",
+          "sha256": "d5daa23fa05f73acd0a140ea0e0db587d80ecc47038776f133aeb20a926ae0e0"
+        }
+      ],
+      "original_width": 2,
+      "classical_bits": 2,
+      "qasm_version": "2.0",
+      "normalization_semantic": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 5,
+            "expected_comparisons": 5
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "normalized_sha256": "50cd0fabdfa40f628aba7d3420a1159439b91ec57a95554e795659337fe13c48",
+      "reference_readout": {
+        "status": "computed",
+        "method": "branch_distribution",
+        "nonzero_outcomes": 2
+      },
+      "qs_ingress": {
+        "active_width": 2,
+        "full_width": 2,
+        "native_plan": {
+          "schema": "caqr/qs-reuse-plan",
+          "schema_version": 1,
+          "algorithm": "caqr_qs",
+          "logical_qubit_ids": [
+            0,
+            1
+          ],
+          "inactive_logical_qubit_ids": [],
+          "original_to_compact": {
+            "0": 0,
+            "1": 1
+          },
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "reuse_edges": [],
+          "selected_pairs": [],
+          "active_width": 2,
+          "requested_target_width": null,
+          "parameters": {
+            "depth_weight": 1,
+            "weight1": 1,
+            "weight2": 1,
+            "width_basis": "declared"
+          },
+          "circuit": {
+            "name": "circuit-41",
+            "declared_qubits": 2,
+            "classical_bits": 2,
+            "instruction_count": 7
+          },
+          "execution": {
+            "qiskit_version": "2.6.3",
+            "python_version": "3.12.10",
+            "scoring_depth": 5,
+            "executable_depth": 5,
+            "output_wire_ids": [
+              0,
+              1
+            ]
+          }
+        },
+        "source_qpy_sha256": "6d31c55672a42ab46069e18676201ecbb7c2ca43e69c35c96cdd9f6e44978099",
+        "canonical_plan": {
+          "schema_version": 1,
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ]
+        },
+        "signature": "57361b63331982d3b2000f0840884dc9f5c3e41fcc6ec2e32c9daf4721696adf",
+        "elapsed_sec": 2.013464399999066
+      },
+      "hardware": {
+        "physical_qubits": 2,
+        "directed_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "status": "ok",
+      "initial_validity": {
+        "legal": true,
+        "is_valid": true,
+        "reason": "ok_static",
+        "active_width": 2,
+        "full_width": 2,
+        "num_reuse_boundaries": 0,
+        "boundaries": [],
+        "static_validity_only": true,
+        "inactive_qubits": []
+      },
+      "proposal_validity": {
+        "legal": true,
+        "is_valid": true,
+        "reason": "ok_static",
+        "active_width": 2,
+        "full_width": 2,
+        "num_reuse_boundaries": 0,
+        "boundaries": [],
+        "static_validity_only": true,
+        "inactive_qubits": []
+      },
+      "repair": {
+        "stop": "no_new_candidates",
+        "scored": 0,
+        "changed": false,
+        "proposal": {
+          "schema_version": 1,
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ]
+        },
+        "proposal_signature": "57361b63331982d3b2000f0840884dc9f5c3e41fcc6ec2e32c9daf4721696adf",
+        "proposal_edges": [],
+        "guard_selection": "original_unchanged"
+      },
+      "pipeline_timing": {
+        "search_time_sec": 0.002966000000014901,
+        "materialization_time_sec": 0.0038513999970746227,
+        "physical_selection_time_sec": 0.018677799998840783
+      },
+      "common_initial": {
+        "width": 2,
+        "routed_physical_width": 2,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            0,
+            1
+          ],
+          "final_virtual_to_physical": [
+            0,
+            1
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 0.0,
+          "method": "branch_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 1.1102230246251565e-16,
+          "method": "branch_distribution"
+        },
+        "seed": 200,
+        "swap_count": 0,
+        "routed_depth": 4,
+        "routing_time_sec": 0.018326400000660215,
+        "operation_counts": {
+          "cx": 1,
+          "measure": 2,
+          "u": 2,
+          "u2": 1
+        }
+      },
+      "common_repair_proposal": {
+        "width": 2,
+        "routed_physical_width": 2,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            0,
+            1
+          ],
+          "final_virtual_to_physical": [
+            0,
+            1
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 0.0,
+          "method": "branch_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 1.1102230246251565e-16,
+          "method": "branch_distribution"
+        },
+        "seed": 200,
+        "swap_count": 0,
+        "routed_depth": 4,
+        "routing_time_sec": 0.018326400000660215,
+        "operation_counts": {
+          "cx": 1,
+          "measure": 2,
+          "u": 2,
+          "u2": 1
+        }
+      },
+      "common_guard_selected": {
+        "plan_signature": "57361b63331982d3b2000f0840884dc9f5c3e41fcc6ec2e32c9daf4721696adf",
+        "full_width": 2,
+        "seed": 200,
+        "swap_count": 0,
+        "routed_depth": 4,
+        "routing_time_sec": 0.018326400000660215,
+        "operation_counts": {
+          "cx": 1,
+          "measure": 2,
+          "u": 2,
+          "u2": 1
+        }
+      },
+      "proposed_gain": {
+        "swap_count": 0,
+        "routed_depth": 0
+      },
+      "guarded_gain": {
+        "swap_count": 0,
+        "routed_depth": 0
+      },
+      "elapsed_sec": 0.0354116000016802
+    },
+    {
+      "benchmark_id": "qasmbench__bell_n4__9cd82db3c7f1",
+      "role": "cohort",
+      "raw_sha256": "1f3a1115385d87f6a444189776e521d6bba1d300f96454e85cb58bb3e297bf81",
+      "dataset_relative_path": "raw/qasmbench/small/bell_n4/bell_n4.qasm",
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\small\\qelib1.inc",
+          "sha256": "d5daa23fa05f73acd0a140ea0e0db587d80ecc47038776f133aeb20a926ae0e0"
+        }
+      ],
+      "original_width": 4,
+      "classical_bits": 4,
+      "qasm_version": "2.0",
+      "normalization_semantic": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 33,
+            "expected_comparisons": 33
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "normalized_sha256": "7a279887bdbe24e3f79adf526323fe759a043a62e8ecd094055b280177757ba2",
+      "reference_readout": {
+        "status": "computed",
+        "method": "branch_distribution",
+        "nonzero_outcomes": 16
+      },
+      "qs_ingress": {
+        "active_width": 3,
+        "full_width": 3,
+        "native_plan": {
+          "schema": "caqr/qs-reuse-plan",
+          "schema_version": 1,
+          "algorithm": "caqr_qs",
+          "logical_qubit_ids": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "inactive_logical_qubit_ids": [],
+          "original_to_compact": {
+            "0": 0,
+            "1": 1,
+            "2": 2,
+            "3": 3
+          },
+          "chains": [
+            [
+              0,
+              3
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "reuse_edges": [
+            [
+              0,
+              3
+            ]
+          ],
+          "selected_pairs": [
+            [
+              0,
+              3
+            ]
+          ],
+          "active_width": 3,
+          "requested_target_width": null,
+          "parameters": {
+            "depth_weight": 1,
+            "weight1": 1,
+            "weight2": 1,
+            "width_basis": "declared"
+          },
+          "circuit": {
+            "name": "circuit-152",
+            "declared_qubits": 4,
+            "classical_bits": 4,
+            "instruction_count": 37
+          },
+          "execution": {
+            "qiskit_version": "2.6.3",
+            "python_version": "3.12.10",
+            "scoring_depth": 28,
+            "executable_depth": 27,
+            "output_wire_ids": [
+              0,
+              1,
+              2
+            ]
+          }
+        },
+        "source_qpy_sha256": "4c39463b7acce44ce5d07487c4148fb6d1bfd1eb2a4eb51e26c9e7c837563d91",
+        "canonical_plan": {
+          "schema_version": 1,
+          "chains": [
+            [
+              0,
+              3
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ]
+        },
+        "signature": "177c54c7940fefc80021aaa3b9638a812406b60ff36347c6020c472f255a228a",
+        "elapsed_sec": 2.43227840000327
+      },
+      "hardware": {
+        "physical_qubits": 3,
+        "directed_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "status": "ok",
+      "initial_validity": {
+        "legal": true,
+        "is_valid": true,
+        "reason": "ok_static",
+        "active_width": 3,
+        "full_width": 3,
+        "num_reuse_boundaries": 1,
+        "boundaries": [
+          [
+            0,
+            3
+          ]
+        ],
+        "static_validity_only": true,
+        "inactive_qubits": []
+      },
+      "proposal_validity": {
+        "legal": true,
+        "is_valid": true,
+        "reason": "ok_static",
+        "active_width": 3,
+        "full_width": 3,
+        "num_reuse_boundaries": 1,
+        "boundaries": [
+          [
+            0,
+            3
+          ]
+        ],
+        "static_validity_only": true,
+        "inactive_qubits": []
+      },
+      "repair": {
+        "stop": "no_new_candidates",
+        "scored": 3,
+        "changed": false,
+        "proposal": {
+          "schema_version": 1,
+          "chains": [
+            [
+              0,
+              3
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ]
+        },
+        "proposal_signature": "177c54c7940fefc80021aaa3b9638a812406b60ff36347c6020c472f255a228a",
+        "proposal_edges": [
+          [
+            0,
+            3
+          ]
+        ],
+        "guard_selection": "original_unchanged"
+      },
+      "pipeline_timing": {
+        "search_time_sec": 0.020114300001296215,
+        "materialization_time_sec": 0.011835000004793983,
+        "physical_selection_time_sec": 0.018491399998310953
+      },
+      "common_initial": {
+        "width": 3,
+        "routed_physical_width": 3,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            1,
+            2,
+            0
+          ],
+          "final_virtual_to_physical": [
+            1,
+            2,
+            0
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 2.3071822230491534e-16,
+          "method": "branch_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 1.0130785099704553e-15,
+          "method": "branch_distribution"
+        },
+        "seed": 200,
+        "swap_count": 0,
+        "routed_depth": 7,
+        "routing_time_sec": 0.018026999998255633,
+        "operation_counts": {
+          "cx": 1,
+          "measure": 4,
+          "reset": 1,
+          "u": 1,
+          "u3": 1,
+          "unitary": 2
+        }
+      },
+      "common_repair_proposal": {
+        "width": 3,
+        "routed_physical_width": 3,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            1,
+            2,
+            0
+          ],
+          "final_virtual_to_physical": [
+            1,
+            2,
+            0
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 2.3071822230491534e-16,
+          "method": "branch_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 1.0130785099704553e-15,
+          "method": "branch_distribution"
+        },
+        "seed": 200,
+        "swap_count": 0,
+        "routed_depth": 7,
+        "routing_time_sec": 0.018026999998255633,
+        "operation_counts": {
+          "cx": 1,
+          "measure": 4,
+          "reset": 1,
+          "u": 1,
+          "u3": 1,
+          "unitary": 2
+        }
+      },
+      "common_guard_selected": {
+        "plan_signature": "177c54c7940fefc80021aaa3b9638a812406b60ff36347c6020c472f255a228a",
+        "full_width": 3,
+        "seed": 200,
+        "swap_count": 0,
+        "routed_depth": 7,
+        "routing_time_sec": 0.018026999998255633,
+        "operation_counts": {
+          "cx": 1,
+          "measure": 4,
+          "reset": 1,
+          "u": 1,
+          "u3": 1,
+          "unitary": 2
+        }
+      },
+      "proposed_gain": {
+        "swap_count": 0,
+        "routed_depth": 0
+      },
+      "guarded_gain": {
+        "swap_count": 0,
+        "routed_depth": 0
+      },
+      "elapsed_sec": 0.0843451000037021
+    },
+    {
+      "benchmark_id": "qasmbench__wstate_n3__301fb3f3ce83",
+      "role": "cohort",
+      "raw_sha256": "9077432a88fea0f3da2c3b24558333c1a329261b20836ba82b253418d8c7b0dd",
+      "dataset_relative_path": "raw/qasmbench/small/wstate_n3/wstate_n3.qasm",
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\small\\qelib1.inc",
+          "sha256": "d5daa23fa05f73acd0a140ea0e0db587d80ecc47038776f133aeb20a926ae0e0"
+        }
+      ],
+      "original_width": 3,
+      "classical_bits": 3,
+      "qasm_version": "2.0",
+      "normalization_semantic": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 6,
+            "expected_comparisons": 6
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 2.9893669801409083e-16,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "normalized_sha256": "0c71994c4f2e457fad16fb5582f171db97177460916bc0b225faf1acab13671d",
+      "reference_readout": {
+        "status": "computed",
+        "method": "branch_distribution",
+        "nonzero_outcomes": 3
+      },
+      "qs_ingress": {
+        "active_width": 3,
+        "full_width": 3,
+        "native_plan": {
+          "schema": "caqr/qs-reuse-plan",
+          "schema_version": 1,
+          "algorithm": "caqr_qs",
+          "logical_qubit_ids": [
+            0,
+            1,
+            2
+          ],
+          "inactive_logical_qubit_ids": [],
+          "original_to_compact": {
+            "0": 0,
+            "1": 1,
+            "2": 2
+          },
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "reuse_edges": [],
+          "selected_pairs": [],
+          "active_width": 3,
+          "requested_target_width": null,
+          "parameters": {
+            "depth_weight": 1,
+            "weight1": 1,
+            "weight2": 1,
+            "width_basis": "declared"
+          },
+          "circuit": {
+            "name": "circuit-724",
+            "declared_qubits": 3,
+            "classical_bits": 3,
+            "instruction_count": 33
+          },
+          "execution": {
+            "qiskit_version": "2.6.3",
+            "python_version": "3.12.10",
+            "scoring_depth": 23,
+            "executable_depth": 23,
+            "output_wire_ids": [
+              0,
+              1,
+              2
+            ]
+          }
+        },
+        "source_qpy_sha256": "0e833616a7513da425573a9bc4aef6854b433d2429049e9fd168e8a023c070e6",
+        "canonical_plan": {
+          "schema_version": 1,
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ]
+        },
+        "signature": "1f40aff81e6bc99080eeb68eb2c35024a6cc3dab63f6c911a63c9b743598cf0d",
+        "elapsed_sec": 2.36333050000394
+      },
+      "hardware": {
+        "physical_qubits": 3,
+        "directed_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "status": "ok",
+      "initial_validity": {
+        "legal": true,
+        "is_valid": true,
+        "reason": "ok_static",
+        "active_width": 3,
+        "full_width": 3,
+        "num_reuse_boundaries": 0,
+        "boundaries": [],
+        "static_validity_only": true,
+        "inactive_qubits": []
+      },
+      "proposal_validity": {
+        "legal": true,
+        "is_valid": true,
+        "reason": "ok_static",
+        "active_width": 3,
+        "full_width": 3,
+        "num_reuse_boundaries": 0,
+        "boundaries": [],
+        "static_validity_only": true,
+        "inactive_qubits": []
+      },
+      "repair": {
+        "stop": "no_new_candidates",
+        "scored": 0,
+        "changed": false,
+        "proposal": {
+          "schema_version": 1,
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ]
+        },
+        "proposal_signature": "1f40aff81e6bc99080eeb68eb2c35024a6cc3dab63f6c911a63c9b743598cf0d",
+        "proposal_edges": [],
+        "guard_selection": "original_unchanged"
+      },
+      "pipeline_timing": {
+        "search_time_sec": 0.003111199999693781,
+        "materialization_time_sec": 0.003940000002330635,
+        "physical_selection_time_sec": 0.007823599997209385
+      },
+      "common_initial": {
+        "width": 3,
+        "routed_physical_width": 3,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            1,
+            2,
+            0
+          ],
+          "final_virtual_to_physical": [
+            1,
+            2,
+            0
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 1.6653345369377348e-16,
+          "method": "branch_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 2.220446049250313e-16,
+          "method": "branch_distribution"
+        },
+        "seed": 200,
+        "swap_count": 2,
+        "routed_depth": 13,
+        "routing_time_sec": 0.007593399997858796,
+        "operation_counts": {
+          "cx": 4,
+          "measure": 3,
+          "swap": 2,
+          "u": 5,
+          "u2": 1,
+          "unitary": 2
+        }
+      },
+      "common_repair_proposal": {
+        "width": 3,
+        "routed_physical_width": 3,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            1,
+            2,
+            0
+          ],
+          "final_virtual_to_physical": [
+            1,
+            2,
+            0
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 1.6653345369377348e-16,
+          "method": "branch_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 2.220446049250313e-16,
+          "method": "branch_distribution"
+        },
+        "seed": 200,
+        "swap_count": 2,
+        "routed_depth": 13,
+        "routing_time_sec": 0.007593399997858796,
+        "operation_counts": {
+          "cx": 4,
+          "measure": 3,
+          "swap": 2,
+          "u": 5,
+          "u2": 1,
+          "unitary": 2
+        }
+      },
+      "common_guard_selected": {
+        "plan_signature": "1f40aff81e6bc99080eeb68eb2c35024a6cc3dab63f6c911a63c9b743598cf0d",
+        "full_width": 3,
+        "seed": 200,
+        "swap_count": 2,
+        "routed_depth": 13,
+        "routing_time_sec": 0.007593399997858796,
+        "operation_counts": {
+          "cx": 4,
+          "measure": 3,
+          "swap": 2,
+          "u": 5,
+          "u2": 1,
+          "unitary": 2
+        }
+      },
+      "proposed_gain": {
+        "swap_count": 0,
+        "routed_depth": 0
+      },
+      "guarded_gain": {
+        "swap_count": 0,
+        "routed_depth": 0
+      },
+      "elapsed_sec": 0.025845800002571195
+    },
+    {
+      "benchmark_id": "qasmbench__adder_n10__485a03faa769",
+      "role": "cohort",
+      "raw_sha256": "89af975627593648e7aca6ac6cb936d2c872093c1eedcaa1b2ab4fa14b602624",
+      "dataset_relative_path": "raw/qasmbench/small/adder_n10/adder_n10.qasm",
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\small\\qelib1.inc",
+          "sha256": "d5daa23fa05f73acd0a140ea0e0db587d80ecc47038776f133aeb20a926ae0e0"
+        }
+      ],
+      "original_width": 10,
+      "classical_bits": 5,
+      "qasm_version": "2.0",
+      "normalization_semantic": {
+        "status": "passed_compositional",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 14,
+            "expected_comparisons": 14
+          },
+          {
+            "method": "whole_circuit",
+            "status": "skipped",
+            "reason": "Complete compositional verification available",
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "normalized_sha256": "75e7dd5b4d2521d15ce2674bafc5339d268339f0ce2f0d25967a20f470afffe0",
+      "reference_readout": {
+        "status": "computed",
+        "method": "branch_distribution",
+        "nonzero_outcomes": 1
+      },
+      "qs_ingress": {
+        "active_width": 10,
+        "full_width": 10,
+        "native_plan": {
+          "schema": "caqr/qs-reuse-plan",
+          "schema_version": 1,
+          "algorithm": "caqr_qs",
+          "logical_qubit_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "inactive_logical_qubit_ids": [],
+          "original_to_compact": {
+            "0": 0,
+            "1": 1,
+            "2": 2,
+            "3": 3,
+            "4": 4,
+            "5": 5,
+            "6": 6,
+            "7": 7,
+            "8": 8,
+            "9": 9
+          },
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ],
+            [
+              8
+            ],
+            [
+              9
+            ]
+          ],
+          "reuse_edges": [],
+          "selected_pairs": [],
+          "active_width": 10,
+          "requested_target_width": null,
+          "parameters": {
+            "depth_weight": 1,
+            "weight1": 1,
+            "weight2": 1,
+            "width_basis": "declared"
+          },
+          "circuit": {
+            "name": "circuit-1142",
+            "declared_qubits": 10,
+            "classical_bits": 5,
+            "instruction_count": 147
+          },
+          "execution": {
+            "qiskit_version": "2.6.3",
+            "python_version": "3.12.10",
+            "scoring_depth": 100,
+            "executable_depth": 100,
+            "output_wire_ids": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        "source_qpy_sha256": "f0ec9f9262e5e440942d0184c6b656e20a034c7380dac9426a135f8daccce647",
+        "canonical_plan": {
+          "schema_version": 1,
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ],
+            [
+              8
+            ],
+            [
+              9
+            ]
+          ]
+        },
+        "signature": "b4cee96465376f6d71a217789116600343cd9248dd821c85885a0fb0104fcb68",
+        "elapsed_sec": 2.663777299996582
+      },
+      "hardware": {
+        "physical_qubits": 10,
+        "directed_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            6
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            8
+          ]
+        ]
+      },
+      "status": "ok",
+      "initial_validity": {
+        "legal": true,
+        "is_valid": true,
+        "reason": "ok_static",
+        "active_width": 10,
+        "full_width": 10,
+        "num_reuse_boundaries": 0,
+        "boundaries": [],
+        "static_validity_only": true,
+        "inactive_qubits": []
+      },
+      "proposal_validity": {
+        "legal": true,
+        "is_valid": true,
+        "reason": "ok_static",
+        "active_width": 10,
+        "full_width": 10,
+        "num_reuse_boundaries": 0,
+        "boundaries": [],
+        "static_validity_only": true,
+        "inactive_qubits": []
+      },
+      "repair": {
+        "stop": "no_new_candidates",
+        "scored": 0,
+        "changed": false,
+        "proposal": {
+          "schema_version": 1,
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ],
+            [
+              8
+            ],
+            [
+              9
+            ]
+          ]
+        },
+        "proposal_signature": "b4cee96465376f6d71a217789116600343cd9248dd821c85885a0fb0104fcb68",
+        "proposal_edges": [],
+        "guard_selection": "original_unchanged"
+      },
+      "pipeline_timing": {
+        "search_time_sec": 0.02482669999881182,
+        "materialization_time_sec": 0.04433240000071237,
+        "physical_selection_time_sec": 0.029149099995265715
+      },
+      "common_initial": {
+        "width": 10,
+        "routed_physical_width": 10,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            9,
+            8,
+            6,
+            4,
+            2,
+            7,
+            5,
+            3,
+            1,
+            0
+          ],
+          "final_virtual_to_physical": [
+            8,
+            9,
+            6,
+            4,
+            2,
+            7,
+            5,
+            3,
+            1,
+            0
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 9.47783341898569e-33,
+          "method": "branch_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 2.220446049250313e-15,
+          "method": "branch_distribution"
+        },
+        "seed": 200,
+        "swap_count": 15,
+        "routed_depth": 116,
+        "routing_time_sec": 0.026848899993638042,
+        "operation_counts": {
+          "cx": 65,
+          "measure": 5,
+          "swap": 15,
+          "u": 61,
+          "u2": 8
+        }
+      },
+      "common_repair_proposal": {
+        "width": 10,
+        "routed_physical_width": 10,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            9,
+            8,
+            6,
+            4,
+            2,
+            7,
+            5,
+            3,
+            1,
+            0
+          ],
+          "final_virtual_to_physical": [
+            8,
+            9,
+            6,
+            4,
+            2,
+            7,
+            5,
+            3,
+            1,
+            0
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 9.47783341898569e-33,
+          "method": "branch_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 2.220446049250313e-15,
+          "method": "branch_distribution"
+        },
+        "seed": 200,
+        "swap_count": 15,
+        "routed_depth": 116,
+        "routing_time_sec": 0.026848899993638042,
+        "operation_counts": {
+          "cx": 65,
+          "measure": 5,
+          "swap": 15,
+          "u": 61,
+          "u2": 8
+        }
+      },
+      "common_guard_selected": {
+        "plan_signature": "b4cee96465376f6d71a217789116600343cd9248dd821c85885a0fb0104fcb68",
+        "full_width": 10,
+        "seed": 200,
+        "swap_count": 15,
+        "routed_depth": 116,
+        "routing_time_sec": 0.026848899993638042,
+        "operation_counts": {
+          "cx": 65,
+          "measure": 5,
+          "swap": 15,
+          "u": 61,
+          "u2": 8
+        }
+      },
+      "proposed_gain": {
+        "swap_count": 0,
+        "routed_depth": 0
+      },
+      "guarded_gain": {
+        "swap_count": 0,
+        "routed_depth": 0
+      },
+      "elapsed_sec": 0.2520959999965271
+    },
+    {
+      "benchmark_id": "qasmbench__bv_n14__fc9f8de911f6",
+      "role": "cohort",
+      "raw_sha256": "c98cf8b70ed55423525f55bebe8293fd69a97a33472d83cbf5d39693b6ed5e14",
+      "dataset_relative_path": "raw/qasmbench/medium/bv_n14/bv_n14.qasm",
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "C:\\Users\\ASUS\\Documents\\Quantum computing\\qubit-reuse-repair\\results\\t03_dataset_v2\\raw\\qasmbench\\qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "original_width": 14,
+      "classical_bits": 13,
+      "qasm_version": "2.0",
+      "normalization_semantic": {
+        "status": "passed_compositional",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 41,
+            "expected_comparisons": 41
+          },
+          {
+            "method": "whole_circuit",
+            "status": "skipped",
+            "reason": "Complete compositional verification available",
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "normalized_sha256": "b99e4db2edd18c0b5498d9049ddc1f772035a38ef3b758d64bda43ff0da0f82b",
+      "reference_readout": {
+        "status": "computed",
+        "method": "terminal_distribution",
+        "nonzero_outcomes": 1
+      },
+      "qs_ingress": {
+        "active_width": 14,
+        "full_width": 14,
+        "native_plan": {
+          "schema": "caqr/qs-reuse-plan",
+          "schema_version": 1,
+          "algorithm": "caqr_qs",
+          "logical_qubit_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "inactive_logical_qubit_ids": [],
+          "original_to_compact": {
+            "0": 0,
+            "1": 1,
+            "2": 2,
+            "3": 3,
+            "4": 4,
+            "5": 5,
+            "6": 6,
+            "7": 7,
+            "8": 8,
+            "9": 9,
+            "10": 10,
+            "11": 11,
+            "12": 12,
+            "13": 13
+          },
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ],
+            [
+              8
+            ],
+            [
+              9
+            ],
+            [
+              10
+            ],
+            [
+              11
+            ],
+            [
+              12
+            ],
+            [
+              13
+            ]
+          ],
+          "reuse_edges": [],
+          "selected_pairs": [],
+          "active_width": 14,
+          "requested_target_width": null,
+          "parameters": {
+            "depth_weight": 1,
+            "weight1": 1,
+            "weight2": 1,
+            "width_basis": "declared"
+          },
+          "circuit": {
+            "name": "circuit-2415",
+            "declared_qubits": 14,
+            "classical_bits": 13,
+            "instruction_count": 56
+          },
+          "execution": {
+            "qiskit_version": "2.6.3",
+            "python_version": "3.12.10",
+            "scoring_depth": 17,
+            "executable_depth": 17,
+            "output_wire_ids": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ]
+          }
+        },
+        "source_qpy_sha256": "c51163750eae57a035e374410652773ef5d952387cc808ca58a6d6a4b121c427",
+        "canonical_plan": {
+          "schema_version": 1,
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ],
+            [
+              8
+            ],
+            [
+              9
+            ],
+            [
+              10
+            ],
+            [
+              11
+            ],
+            [
+              12
+            ],
+            [
+              13
+            ]
+          ]
+        },
+        "signature": "765219304d50e8f016530b649fb493b5785fca56ebf361eca076d783e771db18",
+        "elapsed_sec": 2.692644000002474
+      },
+      "hardware": {
+        "physical_qubits": 14,
+        "directed_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            6
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            9
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            11,
+            10
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            12,
+            11
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            13,
+            12
+          ]
+        ]
+      },
+      "status": "ok",
+      "initial_validity": {
+        "legal": true,
+        "is_valid": true,
+        "reason": "ok_static",
+        "active_width": 14,
+        "full_width": 14,
+        "num_reuse_boundaries": 0,
+        "boundaries": [],
+        "static_validity_only": true,
+        "inactive_qubits": []
+      },
+      "proposal_validity": {
+        "legal": true,
+        "is_valid": true,
+        "reason": "ok_static",
+        "active_width": 14,
+        "full_width": 14,
+        "num_reuse_boundaries": 0,
+        "boundaries": [],
+        "static_validity_only": true,
+        "inactive_qubits": []
+      },
+      "repair": {
+        "stop": "no_new_candidates",
+        "scored": 0,
+        "changed": false,
+        "proposal": {
+          "schema_version": 1,
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ],
+            [
+              8
+            ],
+            [
+              9
+            ],
+            [
+              10
+            ],
+            [
+              11
+            ],
+            [
+              12
+            ],
+            [
+              13
+            ]
+          ]
+        },
+        "proposal_signature": "765219304d50e8f016530b649fb493b5785fca56ebf361eca076d783e771db18",
+        "proposal_edges": [],
+        "guard_selection": "original_unchanged"
+      },
+      "pipeline_timing": {
+        "search_time_sec": 0.010068600000522565,
+        "materialization_time_sec": 0.007690099999308586,
+        "physical_selection_time_sec": 0.014157800003886223
+      },
+      "common_initial": {
+        "width": 14,
+        "routed_physical_width": 14,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            1,
+            0,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            2
+          ],
+          "final_virtual_to_physical": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            13,
+            12,
+            11
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 0.0,
+          "method": "bv_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 1.351835403073798e-32,
+          "method": "bv_distribution"
+        },
+        "seed": 200,
+        "swap_count": 11,
+        "routed_depth": 38,
+        "routing_time_sec": 0.013661999997566454,
+        "operation_counts": {
+          "cx": 13,
+          "measure": 13,
+          "swap": 11,
+          "u": 26,
+          "u2": 1
+        }
+      },
+      "common_repair_proposal": {
+        "width": 14,
+        "routed_physical_width": 14,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            1,
+            0,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            2
+          ],
+          "final_virtual_to_physical": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            13,
+            12,
+            11
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 0.0,
+          "method": "bv_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 1.351835403073798e-32,
+          "method": "bv_distribution"
+        },
+        "seed": 200,
+        "swap_count": 11,
+        "routed_depth": 38,
+        "routing_time_sec": 0.013661999997566454,
+        "operation_counts": {
+          "cx": 13,
+          "measure": 13,
+          "swap": 11,
+          "u": 26,
+          "u2": 1
+        }
+      },
+      "common_guard_selected": {
+        "plan_signature": "765219304d50e8f016530b649fb493b5785fca56ebf361eca076d783e771db18",
+        "full_width": 14,
+        "seed": 200,
+        "swap_count": 11,
+        "routed_depth": 38,
+        "routing_time_sec": 0.013661999997566454,
+        "operation_counts": {
+          "cx": 13,
+          "measure": 13,
+          "swap": 11,
+          "u": 26,
+          "u2": 1
+        }
+      },
+      "proposed_gain": {
+        "swap_count": 0,
+        "routed_depth": 0
+      },
+      "guarded_gain": {
+        "swap_count": 0,
+        "routed_depth": 0
+      },
+      "elapsed_sec": 0.17531510000117123
+    },
+    {
+      "benchmark_id": "mqtbench__graphstate_indep_opt0_8__55b1f3bd5dab",
+      "role": "cohort",
+      "raw_sha256": "79c37a1e3c91e371bf821ebd7f30f7854fa7218d15b5c28b0f6fff7ca56891de",
+      "dataset_relative_path": "raw/mqtbench/graphstate_indep_opt0_8.qasm",
+      "includes": [
+        {
+          "name": "stdgates.inc",
+          "provider": "qiskit_qasm3_import",
+          "sha256": null
+        }
+      ],
+      "original_width": 8,
+      "classical_bits": 8,
+      "qasm_version": "3.0",
+      "normalization_semantic": {
+        "status": "passed_exact",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "exact_structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "normalized_sha256": "0fa0058158952868bd79aec2f3b0b6112f1c95fec5bd53b03e1c932debbaa5e7",
+      "reference_readout": {
+        "status": "computed",
+        "method": "branch_distribution",
+        "nonzero_outcomes": 256
+      },
+      "qs_ingress": {
+        "active_width": 8,
+        "full_width": 8,
+        "native_plan": {
+          "schema": "caqr/qs-reuse-plan",
+          "schema_version": 1,
+          "algorithm": "caqr_qs",
+          "logical_qubit_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "inactive_logical_qubit_ids": [],
+          "original_to_compact": {
+            "0": 0,
+            "1": 1,
+            "2": 2,
+            "3": 3,
+            "4": 4,
+            "5": 5,
+            "6": 6,
+            "7": 7
+          },
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ]
+          ],
+          "reuse_edges": [],
+          "selected_pairs": [],
+          "active_width": 8,
+          "requested_target_width": null,
+          "parameters": {
+            "depth_weight": 1,
+            "weight1": 1,
+            "weight2": 1,
+            "width_basis": "declared"
+          },
+          "circuit": {
+            "name": "circuit-3055",
+            "declared_qubits": 8,
+            "classical_bits": 8,
+            "instruction_count": 25
+          },
+          "execution": {
+            "qiskit_version": "2.6.3",
+            "python_version": "3.12.10",
+            "scoring_depth": 6,
+            "executable_depth": 6,
+            "output_wire_ids": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        "source_qpy_sha256": "60aa2305fdab3bd6d3cd6600f6f72ce1115424a034013979b8c66a39967aaeb2",
+        "canonical_plan": {
+          "schema_version": 1,
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ]
+          ]
+        },
+        "signature": "34508b2ee36090eec976986f3c68506a055bbd6fb27d32c05f6aa7a34ba3af01",
+        "elapsed_sec": 2.2486798000027193
+      },
+      "hardware": {
+        "physical_qubits": 8,
+        "directed_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            6
+          ]
+        ]
+      },
+      "status": "ok",
+      "initial_validity": {
+        "legal": true,
+        "is_valid": true,
+        "reason": "ok_static",
+        "active_width": 8,
+        "full_width": 8,
+        "num_reuse_boundaries": 0,
+        "boundaries": [],
+        "static_validity_only": true,
+        "inactive_qubits": []
+      },
+      "proposal_validity": {
+        "legal": true,
+        "is_valid": true,
+        "reason": "ok_static",
+        "active_width": 8,
+        "full_width": 8,
+        "num_reuse_boundaries": 0,
+        "boundaries": [],
+        "static_validity_only": true,
+        "inactive_qubits": []
+      },
+      "repair": {
+        "stop": "no_new_candidates",
+        "scored": 0,
+        "changed": false,
+        "proposal": {
+          "schema_version": 1,
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ]
+          ]
+        },
+        "proposal_signature": "34508b2ee36090eec976986f3c68506a055bbd6fb27d32c05f6aa7a34ba3af01",
+        "proposal_edges": [],
+        "guard_selection": "original_unchanged"
+      },
+      "pipeline_timing": {
+        "search_time_sec": 0.006697400000120979,
+        "materialization_time_sec": 0.008635700003651436,
+        "physical_selection_time_sec": 0.02154109999537468
+      },
+      "common_initial": {
+        "width": 8,
+        "routed_physical_width": 8,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            5,
+            6,
+            4,
+            2,
+            1,
+            3,
+            7,
+            0
+          ],
+          "final_virtual_to_physical": [
+            5,
+            6,
+            4,
+            2,
+            1,
+            3,
+            7,
+            0
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 0.0,
+          "method": "branch_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 1.1102230246251565e-16,
+          "method": "branch_distribution"
+        },
+        "seed": 200,
+        "swap_count": 0,
+        "routed_depth": 5,
+        "routing_time_sec": 0.02102490000106627,
+        "operation_counts": {
+          "cz": 6,
+          "h": 8,
+          "measure": 8
+        }
+      },
+      "common_repair_proposal": {
+        "width": 8,
+        "routed_physical_width": 8,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            5,
+            6,
+            4,
+            2,
+            1,
+            3,
+            7,
+            0
+          ],
+          "final_virtual_to_physical": [
+            5,
+            6,
+            4,
+            2,
+            1,
+            3,
+            7,
+            0
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 0.0,
+          "method": "branch_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 1.1102230246251565e-16,
+          "method": "branch_distribution"
+        },
+        "seed": 200,
+        "swap_count": 0,
+        "routed_depth": 5,
+        "routing_time_sec": 0.02102490000106627,
+        "operation_counts": {
+          "cz": 6,
+          "h": 8,
+          "measure": 8
+        }
+      },
+      "common_guard_selected": {
+        "plan_signature": "34508b2ee36090eec976986f3c68506a055bbd6fb27d32c05f6aa7a34ba3af01",
+        "full_width": 8,
+        "seed": 200,
+        "swap_count": 0,
+        "routed_depth": 5,
+        "routing_time_sec": 0.02102490000106627,
+        "operation_counts": {
+          "cz": 6,
+          "h": 8,
+          "measure": 8
+        }
+      },
+      "proposed_gain": {
+        "swap_count": 0,
+        "routed_depth": 0
+      },
+      "guarded_gain": {
+        "swap_count": 0,
+        "routed_depth": 0
+      },
+      "elapsed_sec": 0.1919701000006171
+    },
+    {
+      "benchmark_id": "sparse_qasm3",
+      "role": "control",
+      "raw_sha256": "cd79f13e5c6c5d47ce2b8df9f9afaa5c4b2bb6675c195841413459f4fddde54e",
+      "fixture": "sparse_qasm3",
+      "original_width": 7,
+      "classical_bits": 3,
+      "qasm_version": "3.0",
+      "normalization_semantic": {
+        "status": "passed_exact",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "exact_structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "normalized_sha256": "2efd0282737a60e923130f9186c339885a6949dcde0179454c163fb951e5d311",
+      "reference_readout": {
+        "status": "computed",
+        "method": "branch_distribution",
+        "nonzero_outcomes": 2
+      },
+      "qs_ingress": {
+        "active_width": 2,
+        "full_width": 6,
+        "native_plan": {
+          "schema": "caqr/qs-reuse-plan",
+          "schema_version": 1,
+          "algorithm": "caqr_qs",
+          "logical_qubit_ids": [
+            1,
+            4,
+            6
+          ],
+          "inactive_logical_qubit_ids": [
+            0,
+            2,
+            3,
+            5
+          ],
+          "original_to_compact": {
+            "1": 0,
+            "4": 1,
+            "6": 2
+          },
+          "chains": [
+            [
+              1,
+              6
+            ],
+            [
+              4
+            ]
+          ],
+          "reuse_edges": [
+            [
+              1,
+              6
+            ]
+          ],
+          "selected_pairs": [
+            [
+              1,
+              6
+            ]
+          ],
+          "active_width": 2,
+          "requested_target_width": null,
+          "parameters": {
+            "depth_weight": 1,
+            "weight1": 1,
+            "weight2": 1,
+            "width_basis": "declared"
+          },
+          "circuit": {
+            "name": "circuit-3067",
+            "declared_qubits": 7,
+            "classical_bits": 3,
+            "instruction_count": 6
+          },
+          "execution": {
+            "qiskit_version": "2.6.3",
+            "python_version": "3.12.10",
+            "scoring_depth": 6,
+            "executable_depth": 6,
+            "output_wire_ids": [
+              1,
+              4
+            ]
+          }
+        },
+        "source_qpy_sha256": "7e5710c1b676cb6ce042425674f04c50b558d7067de8a818dbfdd102657cb643",
+        "canonical_plan": {
+          "schema_version": 1,
+          "chains": [
+            [
+              1,
+              6
+            ],
+            [
+              4
+            ]
+          ]
+        },
+        "signature": "54535308a2ddb4dde8e991b721ab92539d5eead93a817ff2e3117c7061f4e040",
+        "elapsed_sec": 2.727659299998777
+      },
+      "hardware": {
+        "physical_qubits": 6,
+        "directed_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            4
+          ]
+        ]
+      },
+      "status": "ok",
+      "initial_validity": {
+        "legal": true,
+        "is_valid": true,
+        "reason": "ok_static",
+        "active_width": 2,
+        "full_width": 6,
+        "num_reuse_boundaries": 1,
+        "boundaries": [
+          [
+            1,
+            6
+          ]
+        ],
+        "static_validity_only": true,
+        "inactive_qubits": [
+          0,
+          2,
+          3,
+          5
+        ]
+      },
+      "proposal_validity": {
+        "legal": true,
+        "is_valid": true,
+        "reason": "ok_static",
+        "active_width": 2,
+        "full_width": 6,
+        "num_reuse_boundaries": 1,
+        "boundaries": [
+          [
+            1,
+            6
+          ]
+        ],
+        "static_validity_only": true,
+        "inactive_qubits": [
+          0,
+          2,
+          3,
+          5
+        ]
+      },
+      "repair": {
+        "stop": "no_new_candidates",
+        "scored": 3,
+        "changed": false,
+        "proposal": {
+          "schema_version": 1,
+          "chains": [
+            [
+              1,
+              6
+            ],
+            [
+              4
+            ]
+          ]
+        },
+        "proposal_signature": "54535308a2ddb4dde8e991b721ab92539d5eead93a817ff2e3117c7061f4e040",
+        "proposal_edges": [
+          [
+            1,
+            6
+          ]
+        ],
+        "guard_selection": "original_unchanged"
+      },
+      "pipeline_timing": {
+        "search_time_sec": 0.010851999999431428,
+        "materialization_time_sec": 0.004251899998052977,
+        "physical_selection_time_sec": 0.020198500002152286
+      },
+      "common_initial": {
+        "width": 6,
+        "routed_physical_width": 6,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            1,
+            2,
+            0,
+            4,
+            3,
+            5
+          ],
+          "final_virtual_to_physical": [
+            1,
+            2,
+            0,
+            4,
+            3,
+            5
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 1.1102230246251565e-16,
+          "method": "branch_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 1.1102230246251565e-16,
+          "method": "branch_distribution"
+        },
+        "seed": 200,
+        "swap_count": 0,
+        "routed_depth": 6,
+        "routing_time_sec": 0.019683799997437745,
+        "operation_counts": {
+          "cx": 1,
+          "h": 1,
+          "measure": 3,
+          "reset": 1,
+          "x": 1
+        }
+      },
+      "common_repair_proposal": {
+        "width": 6,
+        "routed_physical_width": 6,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            1,
+            2,
+            0,
+            4,
+            3,
+            5
+          ],
+          "final_virtual_to_physical": [
+            1,
+            2,
+            0,
+            4,
+            3,
+            5
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 1.1102230246251565e-16,
+          "method": "branch_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 1.1102230246251565e-16,
+          "method": "branch_distribution"
+        },
+        "seed": 200,
+        "swap_count": 0,
+        "routed_depth": 6,
+        "routing_time_sec": 0.019683799997437745,
+        "operation_counts": {
+          "cx": 1,
+          "h": 1,
+          "measure": 3,
+          "reset": 1,
+          "x": 1
+        }
+      },
+      "common_guard_selected": {
+        "plan_signature": "54535308a2ddb4dde8e991b721ab92539d5eead93a817ff2e3117c7061f4e040",
+        "full_width": 6,
+        "seed": 200,
+        "swap_count": 0,
+        "routed_depth": 6,
+        "routing_time_sec": 0.019683799997437745,
+        "operation_counts": {
+          "cx": 1,
+          "h": 1,
+          "measure": 3,
+          "reset": 1,
+          "x": 1
+        }
+      },
+      "proposed_gain": {
+        "swap_count": 0,
+        "routed_depth": 0
+      },
+      "guarded_gain": {
+        "swap_count": 0,
+        "routed_depth": 0
+      },
+      "elapsed_sec": 0.048255000001518056
+    },
+    {
+      "benchmark_id": "measurement_only",
+      "role": "control",
+      "raw_sha256": "19ce53398169e5379aed332bc66e3e18b682f3d2a025f2a05e030bc1b9f32c05",
+      "fixture": "measurement_only",
+      "original_width": 3,
+      "classical_bits": 2,
+      "qasm_version": "3.0",
+      "normalization_semantic": {
+        "status": "passed_exact",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "exact_structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "normalized_sha256": "af17ccee21e3e4abc1b989b4dcc6390f63ec71fe9a6d658667831ffea82e91e7",
+      "reference_readout": {
+        "status": "computed",
+        "method": "branch_distribution",
+        "nonzero_outcomes": 2
+      },
+      "status": "rejected",
+      "reason": "CaQR counts measurement-only or barrier-only logical IDs [2] as active; ASTER counts gate-active IDs",
+      "extra_logical_ids": [
+        2
+      ]
+    },
+    {
+      "benchmark_id": "unmeasured",
+      "role": "control",
+      "raw_sha256": "8513ec648e00268b26915504536c8e5279ca92a39e4670e8b7b8d0d6be2377c8",
+      "fixture": "unmeasured",
+      "original_width": 3,
+      "classical_bits": 0,
+      "qasm_version": "2.0",
+      "normalization_semantic": {
+        "status": "passed_exact",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "exact_structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "normalized_sha256": "3cf6ed0fbcf6dad7cea37e6d61a2dad2220f217c2424169ec27479f3b2272138",
+      "reference_readout": {
+        "status": "unverified",
+        "reason": "Source has no measured outputs"
+      },
+      "qs_ingress": {
+        "active_width": 2,
+        "full_width": 2,
+        "native_plan": {
+          "schema": "caqr/qs-reuse-plan",
+          "schema_version": 1,
+          "algorithm": "caqr_qs",
+          "logical_qubit_ids": [
+            0,
+            1,
+            2
+          ],
+          "inactive_logical_qubit_ids": [],
+          "original_to_compact": {
+            "0": 0,
+            "1": 1,
+            "2": 2
+          },
+          "chains": [
+            [
+              0,
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "reuse_edges": [
+            [
+              0,
+              2
+            ]
+          ],
+          "selected_pairs": [
+            [
+              0,
+              2
+            ]
+          ],
+          "active_width": 2,
+          "requested_target_width": null,
+          "parameters": {
+            "depth_weight": 1,
+            "weight1": 1,
+            "weight2": 1,
+            "width_basis": "declared"
+          },
+          "circuit": {
+            "name": "circuit-3081",
+            "declared_qubits": 3,
+            "classical_bits": 0,
+            "instruction_count": 3
+          },
+          "execution": {
+            "qiskit_version": "2.6.3",
+            "python_version": "3.12.10",
+            "scoring_depth": 5,
+            "executable_depth": 4,
+            "output_wire_ids": [
+              0,
+              1
+            ]
+          }
+        },
+        "source_qpy_sha256": "b896604b7f1591344b511392ef1d9b1df74840b0388fede3fca1bb2d1fe7c484",
+        "canonical_plan": {
+          "schema_version": 1,
+          "chains": [
+            [
+              0,
+              2
+            ],
+            [
+              1
+            ]
+          ]
+        },
+        "signature": "bb8bfd012cead4feda132268c59b45440da98e238ce0cb1e182e708cdaa52495",
+        "elapsed_sec": 2.4686380999992252
+      },
+      "hardware": {
+        "physical_qubits": 2,
+        "directed_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "status": "unverified",
+      "initial_validity": {
+        "legal": true,
+        "is_valid": true,
+        "reason": "ok_static",
+        "active_width": 2,
+        "full_width": 2,
+        "num_reuse_boundaries": 1,
+        "boundaries": [
+          [
+            0,
+            2
+          ]
+        ],
+        "static_validity_only": true,
+        "inactive_qubits": []
+      },
+      "proposal_validity": {
+        "legal": true,
+        "is_valid": true,
+        "reason": "ok_static",
+        "active_width": 2,
+        "full_width": 2,
+        "num_reuse_boundaries": 1,
+        "boundaries": [
+          [
+            0,
+            2
+          ]
+        ],
+        "static_validity_only": true,
+        "inactive_qubits": []
+      },
+      "repair": {
+        "stop": "no_new_candidates",
+        "scored": 3,
+        "changed": false,
+        "proposal": {
+          "schema_version": 1,
+          "chains": [
+            [
+              0,
+              2
+            ],
+            [
+              1
+            ]
+          ]
+        },
+        "proposal_signature": "bb8bfd012cead4feda132268c59b45440da98e238ce0cb1e182e708cdaa52495",
+        "proposal_edges": [
+          [
+            0,
+            2
+          ]
+        ],
+        "guard_selection": "original_unchanged"
+      },
+      "pipeline_timing": {
+        "search_time_sec": 0.006407100001524668,
+        "materialization_time_sec": 0.002679999997781124,
+        "physical_selection_time_sec": 0.0208582999985083
+      },
+      "common_initial": {
+        "width": 2,
+        "routed_physical_width": 2,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            0,
+            1
+          ],
+          "final_virtual_to_physical": [
+            0,
+            1
+          ]
+        },
+        "materialized_semantic": {
+          "status": "unverified",
+          "reason": "No reference readout distribution"
+        },
+        "routed_semantic": {
+          "status": "unverified",
+          "reason": "No reference readout distribution"
+        },
+        "seed": 200,
+        "swap_count": 0,
+        "routed_depth": 4,
+        "routing_time_sec": 0.02040389999456238,
+        "operation_counts": {
+          "cx": 1,
+          "h": 1,
+          "reset": 1,
+          "x": 1
+        }
+      },
+      "common_repair_proposal": {
+        "width": 2,
+        "routed_physical_width": 2,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            0,
+            1
+          ],
+          "final_virtual_to_physical": [
+            0,
+            1
+          ]
+        },
+        "materialized_semantic": {
+          "status": "unverified",
+          "reason": "No reference readout distribution"
+        },
+        "routed_semantic": {
+          "status": "unverified",
+          "reason": "No reference readout distribution"
+        },
+        "seed": 200,
+        "swap_count": 0,
+        "routed_depth": 4,
+        "routing_time_sec": 0.02040389999456238,
+        "operation_counts": {
+          "cx": 1,
+          "h": 1,
+          "reset": 1,
+          "x": 1
+        }
+      },
+      "common_guard_selected": {
+        "plan_signature": "bb8bfd012cead4feda132268c59b45440da98e238ce0cb1e182e708cdaa52495",
+        "full_width": 2,
+        "seed": 200,
+        "swap_count": 0,
+        "routed_depth": 4,
+        "routing_time_sec": 0.02040389999456238,
+        "operation_counts": {
+          "cx": 1,
+          "h": 1,
+          "reset": 1,
+          "x": 1
+        }
+      },
+      "proposed_gain": {
+        "swap_count": 0,
+        "routed_depth": 0
+      },
+      "guarded_gain": {
+        "swap_count": 0,
+        "routed_depth": 0
+      },
+      "readout_limitation": "Source has no measured outputs",
+      "elapsed_sec": 0.03403059999982361
+    },
+    {
+      "benchmark_id": "sr_routing_with_reuse",
+      "role": "control",
+      "raw_sha256": "c0f8fc98ceabcadc2c890e70423257de38c384c4f6e940318ecc7174b001adb5",
+      "fixture": "sr_routing_with_reuse",
+      "original_width": 4,
+      "classical_bits": 4,
+      "qasm_version": "2.0",
+      "normalization_semantic": {
+        "status": "passed_exact",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "exact_structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "normalized_sha256": "b82c83a3c0a561a183b46f0ad64c2041e90029d9ec53ebbcba02ad37eea3363f",
+      "reference_readout": {
+        "status": "computed",
+        "method": "branch_distribution",
+        "nonzero_outcomes": 16
+      },
+      "hardware": {
+        "physical_qubits": 3,
+        "directed_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "status": "not_applicable",
+      "reason": "Native SR control"
+    }
+  ]
+}

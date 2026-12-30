@@ -1,0 +1,132 @@
+{
+  "schema": "aster/caqr-integration-regressions-v1",
+  "python": "3.12.10",
+  "qiskit": "2.6.3",
+  "main_commit": "4987cf19c32b3e7b76b0c78755c33e6fa8b15949",
+  "feature_protocol_commit": "b22432d85356eeae7c47e49e820d7868a29d5e76",
+  "readout_audit_commit": "0a9b7a0b23be405060f5e1319cd9b65ee1db7446",
+  "caqr_commit": "3f9c19db1995ea139627ffc8328a5e1168b15c62",
+  "pip_check": "passed",
+  "focused_caqr_passes": 14,
+  "advanced_example_cli": "passed",
+  "baseline": {
+    "passed": 201,
+    "failures": {
+      "tests.test_fast_pilot_qiskit_optional::test_train_only_model_end_to_end_smoke": "AttributeError: 'InstructionSet' object has no attribute 'c_if'",
+      "tests.test_materializer_delta_ridge_qiskit_optional::test_end_to_end_feature_extract_and_score_without_routing": "AttributeError: 'InstructionSet' object has no attribute 'c_if'",
+      "tests.test_materializer_qiskit_optional::test_reset_lowering_preserves_small_circuit_output_distribution": "AttributeError: 'InstructionSet' object has no attribute 'c_if'",
+      "tests.test_materializer_qiskit_optional::test_shared_depth_metrics_use_the_canonical_reset_lowering": "AttributeError: 'InstructionSet' object has no attribute 'c_if'",
+      "tests.test_reset_semantic_regressions::test_reset_edge_cases[no_prior_measure-1]": "AttributeError: 'InstructionSet' object has no attribute 'c_if'",
+      "tests.test_reset_semantic_regressions::test_reset_edge_cases[overwritten-1]": "AttributeError: 'InstructionSet' object has no attribute 'c_if'",
+      "tests.test_reset_semantic_regressions::test_reset_edge_cases[remeasure_stale_owner-0]": "AttributeError: 'InstructionSet' object has no attribute 'c_if'",
+      "tests.test_reset_semantic_regressions::test_reset_edge_cases[gate_between-1]": "AttributeError: 'InstructionSet' object has no attribute 'c_if'",
+      "tests.test_reset_semantic_regressions::test_reset_edge_cases[consecutive-2]": "AttributeError: 'InstructionSet' object has no attribute 'c_if'",
+      "tests.test_reset_semantic_regressions::test_reset_edge_cases[barrier-0]": "AttributeError: 'InstructionSet' object has no attribute 'c_if'",
+      "tests.test_reset_semantic_regressions::test_reset_edge_cases[aux_collision-1]": "AttributeError: 'InstructionSet' object has no attribute 'c_if'",
+      "tests.test_reset_semantic_regressions::test_reset_edge_cases[loose_bits-1]": "AttributeError: 'InstructionSet' object has no attribute 'c_if'",
+      "tests.test_reset_semantic_regressions::test_reset_edge_cases[conditional_gate-1]": "AttributeError: 'InstructionSet' object has no attribute 'c_if'",
+      "tests.test_reset_semantic_regressions::test_exhaustive_small_plans_and_repaired_neighbors[False]": "AttributeError: 'InstructionSet' object has no attribute 'c_if'",
+      "tests.test_reset_semantic_regressions::test_exhaustive_small_plans_and_repaired_neighbors[True]": "AttributeError: 'InstructionSet' object has no attribute 'c_if'",
+      "tests.test_reset_semantic_regressions::test_reuse_of_unmeasured_entangled_ancilla_preserves_classical_readout": "AttributeError: 'InstructionSet' object has no attribute 'c_if'"
+    },
+    "skipped": {
+      "tests.test_t03b_qasm::test_canonical_gate_registry_cross_environment": "Set ASTER_T03B_PEER_PYTHON to another installed Qiskit environment"
+    },
+    "tests": 218,
+    "errors": 0
+  },
+  "integration": {
+    "passed": 215,
+    "failures": {
+      "tests.test_fast_pilot_qiskit_optional::test_train_only_model_end_to_end_smoke": "AttributeError: 'InstructionSet' object has no attribute 'c_if'",
+      "tests.test_materializer_delta_ridge_qiskit_optional::test_end_to_end_feature_extract_and_score_without_routing": "AttributeError: 'InstructionSet' object has no attribute 'c_if'",
+      "tests.test_materializer_qiskit_optional::test_reset_lowering_preserves_small_circuit_output_distribution": "AttributeError: 'InstructionSet' object has no attribute 'c_if'",
+      "tests.test_materializer_qiskit_optional::test_shared_depth_metrics_use_the_canonical_reset_lowering": "AttributeError: 'InstructionSet' object has no attribute 'c_if'",
+      "tests.test_reset_semantic_regressions::test_reset_edge_cases[no_prior_measure-1]": "AttributeError: 'InstructionSet' object has no attribute 'c_if'",
+      "tests.test_reset_semantic_regressions::test_reset_edge_cases[overwritten-1]": "AttributeError: 'InstructionSet' object has no attribute 'c_if'",
+      "tests.test_reset_semantic_regressions::test_reset_edge_cases[remeasure_stale_owner-0]": "AttributeError: 'InstructionSet' object has no attribute 'c_if'",
+      "tests.test_reset_semantic_regressions::test_reset_edge_cases[gate_between-1]": "AttributeError: 'InstructionSet' object has no attribute 'c_if'",
+      "tests.test_reset_semantic_regressions::test_reset_edge_cases[consecutive-2]": "AttributeError: 'InstructionSet' object has no attribute 'c_if'",
+      "tests.test_reset_semantic_regressions::test_reset_edge_cases[barrier-0]": "AttributeError: 'InstructionSet' object has no attribute 'c_if'",
+      "tests.test_reset_semantic_regressions::test_reset_edge_cases[aux_collision-1]": "AttributeError: 'InstructionSet' object has no attribute 'c_if'",
+      "tests.test_reset_semantic_regressions::test_reset_edge_cases[loose_bits-1]": "AttributeError: 'InstructionSet' object has no attribute 'c_if'",
+      "tests.test_reset_semantic_regressions::test_reset_edge_cases[conditional_gate-1]": "AttributeError: 'InstructionSet' object has no attribute 'c_if'",
+      "tests.test_reset_semantic_regressions::test_exhaustive_small_plans_and_repaired_neighbors[False]": "AttributeError: 'InstructionSet' object has no attribute 'c_if'",
+      "tests.test_reset_semantic_regressions::test_exhaustive_small_plans_and_repaired_neighbors[True]": "AttributeError: 'InstructionSet' object has no attribute 'c_if'",
+      "tests.test_reset_semantic_regressions::test_reuse_of_unmeasured_entangled_ancilla_preserves_classical_readout": "AttributeError: 'InstructionSet' object has no attribute 'c_if'"
+    },
+    "skipped": {
+      "tests.test_t03b_qasm::test_canonical_gate_registry_cross_environment": "Set ASTER_T03B_PEER_PYTHON to another installed Qiskit environment"
+    },
+    "tests": 232,
+    "errors": 0
+  },
+  "identical_full_suite_failures": true,
+  "pilot_reexecution": {
+    "qs-opt2.json": {
+      "structural_and_route_metrics_reproduced": true,
+      "case_count": 10,
+      "final_status_counts": {
+        "not_applicable": 1,
+        "ok": 7,
+        "rejected": 1,
+        "unverified": 1
+      }
+    },
+    "qs-opt3.json": {
+      "structural_and_route_metrics_reproduced": true,
+      "case_count": 10,
+      "final_status_counts": {
+        "not_applicable": 1,
+        "ok": 7,
+        "rejected": 1,
+        "unverified": 1
+      }
+    },
+    "native-sr.json": {
+      "structural_and_route_metrics_reproduced": true,
+      "case_count": 10,
+      "final_status_counts": {
+        "failed": 3,
+        "not_applicable": 1,
+        "ok": 5,
+        "unverified": 1
+      }
+    }
+  },
+  "initial_readout_resource_limits": {
+    "qs-opt2.json": [
+      {
+        "benchmark_id": "qasmbench__bv_n14__fc9f8de911f6",
+        "initial_status": "unverified",
+        "final_status": "ok",
+        "initial_semantic": {
+          "status": "unverified",
+          "reason": "Exact audit branch limit exceeded"
+        }
+      }
+    ],
+    "qs-opt3.json": [
+      {
+        "benchmark_id": "qasmbench__bv_n14__fc9f8de911f6",
+        "initial_status": "unverified",
+        "final_status": "ok",
+        "initial_semantic": {
+          "status": "unverified",
+          "reason": "Exact audit branch limit exceeded"
+        }
+      }
+    ],
+    "native-sr.json": [
+      {
+        "benchmark_id": "qasmbench__adder_n10__485a03faa769",
+        "initial_status": "unverified",
+        "final_status": "ok",
+        "initial_semantic": {
+          "status": "unverified",
+          "reason": "Exact audit branch limit exceeded"
+        }
+      }
+    ]
+  }
+}

@@ -185,6 +185,13 @@ Companion: [Experiment Registry](../reports/EXPERIMENT_REGISTRY.md). This is an 
 - **Evidence:** Every case preserved full reuse width and passed an exact classical readout comparison. The wide Bernstein–Vazirani source was audited by a terminal statevector marginal and its narrow variants by a density-matrix calculation. [EXP-036](../reports/EXPERIMENT_REGISTRY.md#exp-036)
 - **Scope / revisit:** GO for model-free integration. Reset-lowered depth and Ridge features still need modern compatibility before use on Qiskit 2.6.3. Primary optimization level selection and population-level repair claims remain subject to DEC-008 and DEC-012.
 
+## DEC-020 — Modern CaQR ingress and native SR comparison
+
+- **Date and status** 2026-12-31. Implemented and exercised locally in EXP-037.
+- **Decision** Use pinned QS-CaQR as an independent optional initial-plan generator through the common model-free evaluation path. Apply ASTER dependency and fixed-width checks to original logical IDs. Reject measurement-only and barrier-only active-set mismatches explicitly. Retain native SR as a hardware-aware comparison with its own physical trace.
+- **Evidence** The eight eligible QS cases preserved width and tied at optimization levels 2 and 3. The seven measured cases passed exact classical readout at both levels. Native SR completed three of six cohort cases with exact readout and preserved its failed placement and unsupported-barrier rows. [EXP-037](../reports/EXPERIMENT_REGISTRY.md#exp-037)
+- **Go/No-Go and revisit** GO for model-free QS ingress on matching active IDs. NO-GO for SR as a complete matched-budget comparator on this cohort. Native SR remains a diagnostic for supported cases. Upstream licensing and authorized access to the pinned checkout are required for wider reproducibility. ASTER's legacy reset-lowered feature failures remain tracked separately.
+
 ## Gate review form (copy for each gate; do not fill retrospectively)
 
 - Gate / date / decision ID / protocol commit:
