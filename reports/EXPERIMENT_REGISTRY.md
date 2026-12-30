@@ -52,6 +52,7 @@ This is an evidence ledger, not the paper's results section. It preserves succes
 | [EXP-034](#exp-034) | Core and final evaluation (T-07–T-22) | Planned |
 | [EXP-035](#exp-035) | QR-Map integration and matched fixed-width pilot | Artifact-backed / exploratory |
 | [EXP-036](#exp-036) | QR-Map final audit at optimization levels 2 and 3 | Artifact-backed / verified integration |
+| [EXP-038](#exp-038) | Modern DQCC MRV fixed-width integration | Artifact-backed / pilot |
 
 ## Historical, infrastructure and planned records
 <a id="exp-001"></a>
@@ -796,6 +797,26 @@ Do not sum routing observations across Exp 8 and 7B as independent experiments: 
 9. **Conclusion:** GO for the model-free QR-Map integration. Modern Ridge and reset-lowered-feature parity require the separate compatibility work.
 10. **Evidence:** [Level 2 JSON](qr-map-pilot-qiskit263-opt2.json), [level 3 JSON](qr-map-pilot-qiskit263-opt3.json), [historical level 1 JSON](qr-map-pilot.json), [integration report](../docs/QR_MAP_INTEGRATION.md).
 11. **Follow-up:** Keep larger-cohort topology, seed and optimizer-level choices under DEC-008, DEC-012 and DEC-019.
+
+---
+
+<a id="exp-038"></a>
+
+### EXP-038 — Modern DQCC MRV fixed-width integration
+
+**Status:** Artifact-backed integration pilot.
+
+1. **Objective:** Verify standalone DQCC's deterministic default MRV selection and its use as the initial plan in ASTER's fixed-width evaluator.
+2. **Date:** 2026-12-31.
+3. **Git provenance:** ASTER runner and adapter `cea776ad0c4b79b64c1a10912b58efdcc65ad225` on base `4987cf1`. DQCC `88e39cf39ec6169fdacebb38faf076c9166209a0`, reproduced from a clean GitHub checkout. The reports retain hashes for each circuit and the DQCC configuration.
+4. **Environment:** One CPython 3.12.10 environment with Qiskit 2.6.3 and pinned DQCC, QASM3 and ASTER dependencies. [Dependency lock](../requirements-dqcc-pilot.txt)
+5. **Benchmarks and seeds:** Six EXP-035/036 cases, four EXP-037 controls and two ingress rejection probes. Search seed 2026 and routing seed 200. The DQCC selection uses deterministic root and terminal MRV.
+6. **Methodology:** Capture the reference's selected edges before native construction. Independently validate coverage and dependencies, then evaluate the exact same initial plan and its ASTER repair at levels 2 and 3 on identical per-case line budgets. Report native readout, common readout and quantum output marginals separately.
+7. **Results:** Nine paired cases per level preserved both reuse widths and passed all applicable semantic checks. Three cases were unsupported, including a native-only measurement reuse plan with passing readout. Every SWAP count tied. Graph-state proposal depth improved 18 → 14 at width 5 in both runs. The SWAP guard kept all initial plans. All seven historical native fixtures matched the adapter, including the diamond width of 5 against the paper's optimum of 4.
+8. **Limits:** One topology and matched seed on a fixed pilot. Quantum evidence covers the unmeasured output marginal from the zero state. EXP-019/024/025 aggregate claims remain pending raw data recovery. The 16 pre-existing Qiskit 2.6.3 `c_if` regression failures are outside the model-free path.
+9. **Conclusion:** GO for the supported model-free integration. NO-GO for a routing-gain claim from this pilot.
+10. **Evidence:** [Level 2](dqcc-pilot-opt2.json), [level 3](dqcc-pilot-opt3.json), [reference fixtures](dqcc-mrv-reference.json), [integration report and commands](../docs/DQCC_INTEGRATION.md).
+11. **Follow-up:** Use the frozen cohort and equal-budget rules in DEC-008 and DEC-012 for any population-level comparison. [DEC-021](../docs/RESEARCH_DECISIONS.md#dec-021--dqcc-mrv-integration)
 
 ## Recovery and review queue (open)
 
