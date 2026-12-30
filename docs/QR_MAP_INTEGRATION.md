@@ -2,6 +2,8 @@
 
 ASTER can generate a plan with QR-Map, check it against the logical circuit, and run the existing fixed-width repair and routing pipeline. QR-Map runs from its standalone checkout through the supported `python -m qr_map` CLI. The QR-Map adapter is available through the Python API and the `--generator QR-Map` option in `examples/repair_and_route_qasm.py`.
 
+For the consolidated setup, point both ASTER and the QR-Map worker at the Python executable in the [shared modern environment](MODERN_REUSE_GENERATORS.md). The separate environments below reproduce the historical audit.
+
 ## Final integration audit (EXP-036)
 
 **Recommendation: GO for the QR-Map adapter and model-free evaluation.** At Qiskit 2.6.3, both optimization levels ran all six predetermined cases end to end. All kept their initial full reuse width and passed exact ideal classical readout checks. The full modern test suite has the same 16 pre-existing failures as `main`. Those failures block modern use of reset-lowered depth features and their Ridge consumers. The common model-free evaluator materializes actual `reset` instructions and runs the structural scorer, SABRE and routing guard directly.

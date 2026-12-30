@@ -2,6 +2,8 @@
 
 **Recommendation.** GO for DQCC as a model-free initial-plan generator in the supported static domain. NO-GO for an ASTER routing-gain claim from EXP-038. The SWAP guard retained the initial plan on every row at both optimization levels. One repair proposal reduced routed depth by four layers while keeping the same SWAP count.
 
+The [shared modern environment](MODERN_REUSE_GENERATORS.md) also runs this pilot alongside QR-Map and QS-CaQR.
+
 ## Reference and fidelity
 
 The adapter calls `quantum.circuit.Circuit.reduce(method="minimum_remaining_values")` in DQCC commit `88e39cf39ec6169fdacebb38faf076c9166209a0`. The user-supplied paper is Fang et al., *Dynamic Quantum Circuit Compilation*, arXiv:2310.11021v2, 51 pages including Appendices A–F. The reviewed PDF SHA-256 is `c850d16938c54c35909083ebdeb5c16f89118007ac70cd060ad9f7ea3dc4d580`. The worker checks the pinned checkout and imports `quantum.circuit` from it in a fresh process using the evaluator's Python executable. Bytecode writing is disabled. The adapter and its outputs contain no vendored DQCC implementation. [DQCC repository](https://github.com/zhangmunannoe/Dynamic-Quantum-Circuit-Compilation/tree/88e39cf39ec6169fdacebb38faf076c9166209a0) · [Paper](https://arxiv.org/abs/2310.11021v2)

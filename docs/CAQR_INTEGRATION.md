@@ -2,6 +2,8 @@
 
 EXP-037 integrates the pinned modern QS-CaQR as an initial plan generator and evaluates SR-CaQR as a separate native compiler. This is a local, single-seed engineering pilot.
 
+The [shared modern environment](MODERN_REUSE_GENERATORS.md) also runs this pilot alongside QR-Map and DQCC/MRV.
+
 | Scope | Decision | Evidence |
 | --- | --- | --- |
 | QS-CaQR with ASTER | **GO** for model-free repair of supported static inputs | All six cohort cases and two eligible controls reached both common arms at the initial full width. All seven measured cases passed exact readout at both levels. Every comparison tied on the reported routing metrics. |

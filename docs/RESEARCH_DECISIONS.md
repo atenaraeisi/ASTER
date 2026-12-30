@@ -199,6 +199,13 @@ Companion: [Experiment Registry](../reports/EXPERIMENT_REGISTRY.md). This is an 
 - **Evidence:** Nine eligible rows passed the applicable exact semantic audits and preserved their fixed widths at both levels. The seven historical fixtures matched pinned native MRV. Every paired SWAP count tied. One proposal reduced depth while the SWAP guard retained the initial plan. [EXP-038](../reports/EXPERIMENT_REGISTRY.md#exp-038)
 - **Scope / revisit:** GO for the supported model-free generator. NO-GO for a routing-gain claim from the pilot. Wider claims require the controlled study governed by DEC-008 and DEC-012. [Integration report](DQCC_INTEGRATION.md)
 
+## DEC-022 — Consolidated modern generator scope
+
+- **Date and status** 2026-12-31. Verified in EXP-039 on the merged local branch.
+- **Decision** Use QR-Map, QS-CaQR, and DQCC/MRV in one pinned Python 3.12.10 and Qiskit 2.6.3 model-free stack. Retain the original experiment IDs, each adapter's semantic and licensing boundaries, and the existing physical evaluation settings. Keep native SR as a subset diagnostic under DEC-020.
+- **Evidence** The original pilot outcomes reproduced at levels 2 and 3. All 66 generator tests passed. The full suite reproduced main's 16 legacy `c_if` failures. The adapted DeCross exporter and router passed 49 tests in a separate historical-branch replay. [EXP-039](../reports/EXPERIMENT_REGISTRY.md#exp-039)
+- **Scope and revisit** GO for local model-free integration. NO-GO for reset-lowered Ridge in the consolidated stack, DeCross registry admission on the historical compatibility tests alone, and population-level gain claims from these pilots. Keep the compatibility fixes and the DeCross evaluator in their historical branch pending individual review. [Shared setup](MODERN_REUSE_GENERATORS.md)
+
 ## Gate review form (copy for each gate; do not fill retrospectively)
 
 - Gate / date / decision ID / protocol commit:

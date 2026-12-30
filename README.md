@@ -24,6 +24,8 @@ ASTER/
 
 ## Setup
 
+For QR-Map, QS-CaQR, and DQCC/MRV on one Python 3.12.10 and Qiskit 2.6.3 environment, use the [modern generator setup](docs/MODERN_REUSE_GENERATORS.md). It lists the external checkout pins, the shared dependency lock, and the model-free verification commands.
+
 Create and activate a virtual environment, then install the package in editable mode:
 
 ```bash
@@ -50,4 +52,5 @@ pytest -q
 - Extended Persian notes, phase logs, and quickstarts are archived under `docs/`.
 - External benchmark runner instructions are in `docs/EXTERNAL_BENCHMARKS_README.md`.
 - QR-Map setup, generator usage, and pilot validation are in [QR-Map integration](docs/QR_MAP_INTEGRATION.md).
+- The generator-specific protocols and retained outcomes are in [CaQR integration](docs/CAQR_INTEGRATION.md) and [DQCC integration](docs/DQCC_INTEGRATION.md).
 - Baseline campaign summaries are stored in `reports/v1_baseline/`.

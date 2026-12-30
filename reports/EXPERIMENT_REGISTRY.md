@@ -54,6 +54,7 @@ This is an evidence ledger, not the paper's results section. It preserves succes
 | [EXP-036](#exp-036) | QR-Map final audit at optimization levels 2 and 3 | Artifact-backed / verified integration |
 | [EXP-037](#exp-037) | Modern QS-CaQR integration and native SR pilot | Artifact-backed / local evaluation |
 | [EXP-038](#exp-038) | Modern DQCC MRV fixed-width integration | Artifact-backed / pilot |
+| [EXP-039](#exp-039) | Consolidated modern generator verification | Artifact-backed / integration replay |
 
 ## Historical, infrastructure and planned records
 <a id="exp-001"></a>
@@ -836,6 +837,26 @@ Do not sum routing observations across Exp 8 and 7B as independent experiments: 
 9. **Conclusion:** GO for the supported model-free integration. NO-GO for a routing-gain claim from this pilot.
 10. **Evidence:** [Level 2](dqcc-pilot-opt2.json), [level 3](dqcc-pilot-opt3.json), [reference fixtures](dqcc-mrv-reference.json), [integration report and commands](../docs/DQCC_INTEGRATION.md).
 11. **Follow-up:** Use the frozen cohort and equal-budget rules in DEC-008 and DEC-012 for any population-level comparison. [DEC-021](../docs/RESEARCH_DECISIONS.md#dec-021--dqcc-mrv-integration)
+
+---
+
+<a id="exp-039"></a>
+
+### EXP-039 — Consolidated modern generator verification
+
+**Status** Artifact-backed replay of EXP-036, EXP-037, and EXP-038 under one environment. The earlier reports and decisions keep their original IDs and inputs.
+
+1. **Objective** Verify that merging the local QS-CaQR and DQCC/MRV integrations preserves QR-Map and the matched model-free evaluator. Determine the status of the adapted DeCross generator.
+2. **Date** 2026-12-31.
+3. **Git provenance** Consolidation code `37690b237f89dd9d2f112480a9f9dee47979c503`, based on `4987cf19c32b3e7b76b0c78755c33e6fa8b15949`. The audit stores the external pins and both merged feature tips. DeCross was replayed separately from `c36888a3398a68bdd0eceb342ad3e38bf005acc0`.
+4. **Environment** One Windows x64 CPython 3.12.10 and Qiskit 2.6.3 environment, with no GidNET, community plugin installation, or legacy Terra package. Both native worker paths and the QR-Map CLI used the shared interpreter. [Lock](../requirements-dqcc-pilot.txt)
+5. **Benchmarks and seeds** The original fixed cohorts and controls, search seed 2026 and route seed 200. Native runs use the settings of their original reports. Levels 2 and 3 were replayed independently.
+6. **Methodology** Replay all three pilots, native SR and the DQCC fixtures. Compare complete case records and protocol fields with historical evidence after excluding timings and the two listed QR-Map provenance differences. Compare full pytest failure IDs with clean main under the shared dependency set. Independently replay the historical DeCross tests and default export.
+7. **Results** Historical outcomes reproduced. The three generator-specific groups passed all 66 tests. Consolidation reported 233 passes, 16 failures and one skip. Main reported 201 passes, the same 16 failures and one skip. DeCross passed 49 focused tests and routed its default probe using its branch's own evaluator.
+8. **Limits** The 16 failures affect legacy conditional lowering and its reset-lowered feature callers. The pilot evidence remains single-seed with the original unsupported, unverified, failed and zero-gain rows. DeCross's historical route metrics and support contract differ from the common pilot.
+9. **Conclusion** GO for local model-free use of the three supported adapters. NO-GO for modern reset-lowered Ridge features, DeCross common registration on this evidence, and broad gain claims.
+10. **Evidence** [Verification record](modern-reuse-generators-validation.json), [setup and replay](../docs/MODERN_REUSE_GENERATORS.md), [decision](../docs/RESEARCH_DECISIONS.md#dec-022--consolidated-modern-generator-scope).
+11. **Follow-up** Keep the reset-lowering migration and any DeCross qualification separate from the frozen replay. DEC-008 and DEC-012 govern a wider gain comparison.
 
 ## Recovery and review queue (open)
 
