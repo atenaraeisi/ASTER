@@ -192,6 +192,13 @@ Companion: [Experiment Registry](../reports/EXPERIMENT_REGISTRY.md). This is an 
 - **Evidence** The eight eligible QS cases preserved width and tied at optimization levels 2 and 3. The seven measured cases passed exact classical readout at both levels. Native SR completed three of six cohort cases with exact readout and preserved its failed placement and unsupported-barrier rows. [EXP-037](../reports/EXPERIMENT_REGISTRY.md#exp-037)
 - **Go/No-Go and revisit** GO for model-free QS ingress on matching active IDs. NO-GO for SR as a complete matched-budget comparator on this cohort. Native SR remains a diagnostic for supported cases. Upstream licensing and authorized access to the pinned checkout are required for wider reproducibility. ASTER's legacy reset-lowered feature failures remain tracked separately.
 
+## DEC-021 — DQCC MRV integration
+
+- **Date / status:** 2026-12-31. Implemented and exercised in EXP-038.
+- **Decision:** Use the original default MRV from DQCC `88e39cf39ec6169fdacebb38faf076c9166209a0` in the same Python 3.12.10 and Qiskit 2.6.3 environment as ASTER. Record actual ordered edges before the native schedule and preserve wire identities and widths. Use the existing strict terminal-measurement policy for the common initial and repair arms. Retain native-only results when the selected plan touches a measurement-only wire and falls outside ASTER's gate-active plan domain.
+- **Evidence:** Nine eligible rows passed the applicable exact semantic audits and preserved their fixed widths at both levels. The seven historical fixtures matched pinned native MRV. Every paired SWAP count tied. One proposal reduced depth while the SWAP guard retained the initial plan. [EXP-038](../reports/EXPERIMENT_REGISTRY.md#exp-038)
+- **Scope / revisit:** GO for the supported model-free generator. NO-GO for a routing-gain claim from the pilot. Wider claims require the controlled study governed by DEC-008 and DEC-012. [Integration report](DQCC_INTEGRATION.md)
+
 ## Gate review form (copy for each gate; do not fill retrospectively)
 
 - Gate / date / decision ID / protocol commit:

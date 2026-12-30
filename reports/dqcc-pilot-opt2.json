@@ -1,0 +1,4121 @@
+{
+  "schema": "aster/dqcc-pilot-v1",
+  "experiment": "EXP-038",
+  "cohort": [
+    "qasmbench__deutsch_n2__6e8b9b278d17",
+    "qasmbench__bell_n4__9cd82db3c7f1",
+    "qasmbench__wstate_n3__301fb3f3ce83",
+    "qasmbench__adder_n10__485a03faa769",
+    "qasmbench__bv_n14__fc9f8de911f6",
+    "mqtbench__graphstate_indep_opt0_8__55b1f3bd5dab",
+    "sparse_qasm3",
+    "measurement_only",
+    "unmeasured",
+    "sr_routing_with_reuse",
+    "unsupported_gate",
+    "unsupported_mid_wire_measurement"
+  ],
+  "manifest_sha256": "10e7570ad835c9d05a866b67d96d668e0ec53cea34e8dad2cc4d838b5064a565",
+  "generator": {
+    "repository": "https://github.com/zhangmunannoe/Dynamic-Quantum-Circuit-Compilation.git",
+    "commit": "88e39cf39ec6169fdacebb38faf076c9166209a0",
+    "configuration": {
+      "method": "minimum_remaining_values",
+      "strategy": "reference_default",
+      "strategy_order": [
+        "root",
+        "terminal"
+      ],
+      "strategy_tie": "root",
+      "candidate_tie": "first_native_index",
+      "additional_non_reusable_qubits": null,
+      "draw": false
+    },
+    "python": "3.12.10",
+    "dependencies": {
+      "qiskit": "2.6.3",
+      "qiskit-qasm3-import": "0.6.0",
+      "openqasm3": "1.0.2",
+      "antlr4-python3-runtime": "4.13.2",
+      "numpy": "2.6.0",
+      "scipy": "1.18.1",
+      "pandas": "3.0.5",
+      "networkx": "3.3",
+      "matplotlib": "3.11.1",
+      "dill": "0.4.1",
+      "rustworkx": "0.18.1",
+      "stevedore": "5.10.0",
+      "typing-extensions": "4.16.0"
+    }
+  },
+  "aster_package": "0.7.0",
+  "common_protocol": {
+    "router": {
+      "layout_method": "sabre",
+      "routing_method": "sabre",
+      "optimization_level": 2,
+      "metric_definitions": {
+        "swap_count": "int(transpiled_circuit.count_ops().get('swap', 0))",
+        "routed_depth": "int(transpiled_circuit.depth())"
+      }
+    },
+    "topology": "bidirectional line",
+    "physical_budget": "max(2, initial full reuse width)",
+    "routing_seed": 200,
+    "supplied_initial_layout": null,
+    "supplied_basis_gates": null,
+    "sabre_trials": "Qiskit defaults",
+    "search": {
+      "objective": "swap_count",
+      "search_policy": "structural_beam",
+      "model": "none",
+      "max_depth": 3,
+      "budget": 120,
+      "beam_width": 5,
+      "final_selection": "route_guarded",
+      "search_seed": 2026
+    },
+    "limits": {
+      "per_parent_keep": 40,
+      "max_attempts_per_operator": 180,
+      "raw_attempt_budget": 2400,
+      "operators": [
+        "suffix_swap",
+        "chain_transfer"
+      ]
+    },
+    "require_terminal_measurement": true
+  },
+  "semantic_protocol": {
+    "input": "all_zero",
+    "atol": 1e-09,
+    "max_qubits": 14,
+    "max_branches": 256,
+    "max_dynamic_classical_qubits": 4,
+    "max_mixed_qubits": 8,
+    "max_quantum_outputs": 8
+  },
+  "cases": [
+    {
+      "benchmark_id": "qasmbench__deutsch_n2__6e8b9b278d17",
+      "status": "ok",
+      "raw_sha256": "56a7b3389495fb497df1a331abb7d4f64ac57d397aaa1c1169d0ac33a10889cd",
+      "dataset_relative_path": "raw/qasmbench/small/deutsch_n2/deutsch_n2.qasm",
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "raw/qasmbench/small/qelib1.inc",
+          "sha256": "d5daa23fa05f73acd0a140ea0e0db587d80ecc47038776f133aeb20a926ae0e0"
+        }
+      ],
+      "family": "deutsch",
+      "normalized_sha256": "50cd0fabdfa40f628aba7d3420a1159439b91ec57a95554e795659337fe13c48",
+      "normalization_semantic": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 5,
+            "expected_comparisons": 5
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "dqcc_plan": {
+        "aster": {
+          "active_width": 2,
+          "full_width": 2,
+          "plan": {
+            "chains": [
+              [
+                0
+              ],
+              [
+                1
+              ]
+            ],
+            "schema_version": 1
+          },
+          "signature": "57361b63331982d3b2000f0840884dc9f5c3e41fcc6ec2e32c9daf4721696adf",
+          "status": "ok"
+        },
+        "generator": {
+          "commit": "88e39cf39ec6169fdacebb38faf076c9166209a0",
+          "configuration": {
+            "additional_non_reusable_qubits": null,
+            "candidate_tie": "first_native_index",
+            "draw": false,
+            "method": "minimum_remaining_values",
+            "strategy": "reference_default",
+            "strategy_order": [
+              "root",
+              "terminal"
+            ],
+            "strategy_tie": "root"
+          },
+          "dependencies": {
+            "antlr4-python3-runtime": "4.13.2",
+            "dill": "0.4.1",
+            "matplotlib": "3.11.1",
+            "networkx": "3.3",
+            "numpy": "2.6.0",
+            "openqasm3": "1.0.2",
+            "pandas": "3.0.5",
+            "qiskit": "2.6.3",
+            "qiskit-qasm3-import": "0.6.0",
+            "rustworkx": "0.18.1",
+            "scipy": "1.18.1",
+            "stevedore": "5.10.0",
+            "typing-extensions": "4.16.0"
+          },
+          "python": "3.12.10",
+          "repository": "https://github.com/zhangmunannoe/Dynamic-Quantum-Circuit-Compilation.git"
+        },
+        "native": {
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "full_width": 2,
+          "gate_active_width": 2,
+          "input_sha256": "8561299256bcbf821c622817aefb473c3019c8853252d30aad333ac35c152bec",
+          "logical_to_slot": [
+            0,
+            1
+          ],
+          "occupied_width": 2,
+          "selected_reuse_edges": []
+        },
+        "schema": "aster/dqcc-reuse-plan",
+        "schema_version": 1,
+        "source": {
+          "active_qubits": [
+            0,
+            1
+          ],
+          "classical_width": 2,
+          "declared_width": 2,
+          "inactive_qubits": [],
+          "measurement_only_qubits": [],
+          "measurements": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "native_index_to_logical": [
+            0,
+            1
+          ],
+          "normalized_sha256": "50cd0fabdfa40f628aba7d3420a1159439b91ec57a95554e795659337fe13c48",
+          "omitted_barrier_indices": []
+        }
+      },
+      "reference_parity": {
+        "direct_history_equal": true,
+        "root_edges": [],
+        "terminal_edges": [],
+        "winning_strategy": "root"
+      },
+      "generation_sec": 11.181411800003843,
+      "selected_classical_bits": [
+        0,
+        1
+      ],
+      "unmeasured_logical_qubits": [],
+      "reference_readout": {
+        "status": "computed",
+        "nonzero_outcomes": 2
+      },
+      "native_dqcc": {
+        "width": 2,
+        "operation_counts": {
+          "u": 4,
+          "reset": 2,
+          "measure": 2,
+          "cx": 1
+        },
+        "readout": {
+          "status": "passed",
+          "total_variation_distance": 5.551115123125784e-17,
+          "method": "readout_distribution"
+        },
+        "quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        }
+      },
+      "common_hardware": {
+        "physical_qubits": 2,
+        "directed_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "common_initial": {
+        "width": 2,
+        "routed_physical_width": 2,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            0,
+            1
+          ],
+          "final_virtual_to_physical": [
+            0,
+            1
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 0.0,
+          "method": "readout_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 1.1102230246251565e-16,
+          "method": "readout_distribution"
+        },
+        "seed": 200,
+        "swap_count": 0,
+        "routed_depth": 4,
+        "routing_time_sec": 0.08783690000564093,
+        "operation_counts": {
+          "cx": 1,
+          "measure": 2,
+          "u": 2,
+          "u2": 1
+        },
+        "active_width": 2,
+        "materialized_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        },
+        "routed_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        }
+      },
+      "common_repair_proposal": {
+        "width": 2,
+        "routed_physical_width": 2,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            0,
+            1
+          ],
+          "final_virtual_to_physical": [
+            0,
+            1
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 0.0,
+          "method": "readout_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 1.1102230246251565e-16,
+          "method": "readout_distribution"
+        },
+        "seed": 200,
+        "swap_count": 0,
+        "routed_depth": 4,
+        "routing_time_sec": 0.08783690000564093,
+        "operation_counts": {
+          "cx": 1,
+          "measure": 2,
+          "u": 2,
+          "u2": 1
+        },
+        "active_width": 2,
+        "materialized_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        },
+        "routed_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        }
+      },
+      "proposed_gain": {
+        "swap_count": 0,
+        "routed_depth": 0
+      },
+      "repair": {
+        "scored": 0,
+        "changed": false,
+        "stop": "no_new_candidates",
+        "selected_source": "original_unchanged",
+        "selected_signature": "57361b63331982d3b2000f0840884dc9f5c3e41fcc6ec2e32c9daf4721696adf",
+        "selected_metrics": {
+          "seed": 200,
+          "swap_count": 0,
+          "routed_depth": 4,
+          "routing_time_sec": 0.08783690000564093,
+          "operation_counts": {
+            "cx": 1,
+            "measure": 2,
+            "u": 2,
+            "u2": 1
+          }
+        },
+        "proposal": {
+          "schema_version": 1,
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ]
+        },
+        "proposal_signature": "57361b63331982d3b2000f0840884dc9f5c3e41fcc6ec2e32c9daf4721696adf",
+        "search_time_sec": 0.0035168000031262636,
+        "materialization_time_sec": 0.0027944000030402094,
+        "physical_selection_time_sec": 0.0884513999990304
+      }
+    },
+    {
+      "benchmark_id": "qasmbench__bell_n4__9cd82db3c7f1",
+      "status": "ok",
+      "raw_sha256": "1f3a1115385d87f6a444189776e521d6bba1d300f96454e85cb58bb3e297bf81",
+      "dataset_relative_path": "raw/qasmbench/small/bell_n4/bell_n4.qasm",
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "raw/qasmbench/small/qelib1.inc",
+          "sha256": "d5daa23fa05f73acd0a140ea0e0db587d80ecc47038776f133aeb20a926ae0e0"
+        }
+      ],
+      "family": "bell",
+      "normalized_sha256": "7a279887bdbe24e3f79adf526323fe759a043a62e8ecd094055b280177757ba2",
+      "normalization_semantic": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 33,
+            "expected_comparisons": 33
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "dqcc_plan": {
+        "aster": {
+          "active_width": 3,
+          "full_width": 3,
+          "plan": {
+            "chains": [
+              [
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3
+              ]
+            ],
+            "schema_version": 1
+          },
+          "signature": "354c028ac0abf012edc189c341ab9279fb8be1ae5ae75f6eb876cf88274d1360",
+          "status": "ok"
+        },
+        "generator": {
+          "commit": "88e39cf39ec6169fdacebb38faf076c9166209a0",
+          "configuration": {
+            "additional_non_reusable_qubits": null,
+            "candidate_tie": "first_native_index",
+            "draw": false,
+            "method": "minimum_remaining_values",
+            "strategy": "reference_default",
+            "strategy_order": [
+              "root",
+              "terminal"
+            ],
+            "strategy_tie": "root"
+          },
+          "dependencies": {
+            "antlr4-python3-runtime": "4.13.2",
+            "dill": "0.4.1",
+            "matplotlib": "3.11.1",
+            "networkx": "3.3",
+            "numpy": "2.6.0",
+            "openqasm3": "1.0.2",
+            "pandas": "3.0.5",
+            "qiskit": "2.6.3",
+            "qiskit-qasm3-import": "0.6.0",
+            "rustworkx": "0.18.1",
+            "scipy": "1.18.1",
+            "stevedore": "5.10.0",
+            "typing-extensions": "4.16.0"
+          },
+          "python": "3.12.10",
+          "repository": "https://github.com/zhangmunannoe/Dynamic-Quantum-Circuit-Compilation.git"
+        },
+        "native": {
+          "chains": [
+            [
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3
+            ]
+          ],
+          "full_width": 3,
+          "gate_active_width": 3,
+          "input_sha256": "09824248d58ecb2764a7c5bd5b7ba6cc152e516181e39a7ed8bf9a34dd0c2b1c",
+          "logical_to_slot": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "occupied_width": 3,
+          "selected_reuse_edges": [
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "schema": "aster/dqcc-reuse-plan",
+        "schema_version": 1,
+        "source": {
+          "active_qubits": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "classical_width": 4,
+          "declared_width": 4,
+          "inactive_qubits": [],
+          "measurement_only_qubits": [],
+          "measurements": [
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "native_index_to_logical": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "normalized_sha256": "7a279887bdbe24e3f79adf526323fe759a043a62e8ecd094055b280177757ba2",
+          "omitted_barrier_indices": []
+        }
+      },
+      "reference_parity": {
+        "direct_history_equal": true,
+        "root_edges": [
+          [
+            2,
+            1
+          ]
+        ],
+        "terminal_edges": [
+          [
+            0,
+            3
+          ]
+        ],
+        "winning_strategy": "root"
+      },
+      "generation_sec": 10.75766869999643,
+      "selected_classical_bits": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "unmeasured_logical_qubits": [],
+      "reference_readout": {
+        "status": "computed",
+        "nonzero_outcomes": 16
+      },
+      "native_dqcc": {
+        "width": 3,
+        "operation_counts": {
+          "u": 26,
+          "cx": 7,
+          "reset": 4,
+          "measure": 4
+        },
+        "readout": {
+          "status": "passed",
+          "total_variation_distance": 1.2836953722228372e-16,
+          "method": "readout_distribution"
+        },
+        "quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        }
+      },
+      "common_hardware": {
+        "physical_qubits": 3,
+        "directed_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "common_initial": {
+        "width": 3,
+        "routed_physical_width": 3,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            0,
+            1,
+            2
+          ],
+          "final_virtual_to_physical": [
+            0,
+            1,
+            2
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 2.393918396847994e-16,
+          "method": "readout_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 1.2108369862318114e-15,
+          "method": "readout_distribution"
+        },
+        "seed": 200,
+        "swap_count": 0,
+        "routed_depth": 8,
+        "routing_time_sec": 0.021947699999145698,
+        "operation_counts": {
+          "cx": 1,
+          "measure": 4,
+          "reset": 1,
+          "u": 1,
+          "u3": 1,
+          "unitary": 2
+        },
+        "active_width": 3,
+        "materialized_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        },
+        "routed_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        }
+      },
+      "common_repair_proposal": {
+        "width": 3,
+        "routed_physical_width": 3,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            0,
+            1,
+            2
+          ],
+          "final_virtual_to_physical": [
+            0,
+            1,
+            2
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 2.393918396847994e-16,
+          "method": "readout_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 1.2108369862318114e-15,
+          "method": "readout_distribution"
+        },
+        "seed": 200,
+        "swap_count": 0,
+        "routed_depth": 8,
+        "routing_time_sec": 0.021947699999145698,
+        "operation_counts": {
+          "cx": 1,
+          "measure": 4,
+          "reset": 1,
+          "u": 1,
+          "u3": 1,
+          "unitary": 2
+        },
+        "active_width": 3,
+        "materialized_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        },
+        "routed_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        }
+      },
+      "proposed_gain": {
+        "swap_count": 0,
+        "routed_depth": 0
+      },
+      "repair": {
+        "scored": 3,
+        "changed": false,
+        "stop": "no_new_candidates",
+        "selected_source": "original_unchanged",
+        "selected_signature": "354c028ac0abf012edc189c341ab9279fb8be1ae5ae75f6eb876cf88274d1360",
+        "selected_metrics": {
+          "seed": 200,
+          "swap_count": 0,
+          "routed_depth": 8,
+          "routing_time_sec": 0.021947699999145698,
+          "operation_counts": {
+            "cx": 1,
+            "measure": 4,
+            "reset": 1,
+            "u": 1,
+            "u3": 1,
+            "unitary": 2
+          }
+        },
+        "proposal": {
+          "schema_version": 1,
+          "chains": [
+            [
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3
+            ]
+          ]
+        },
+        "proposal_signature": "354c028ac0abf012edc189c341ab9279fb8be1ae5ae75f6eb876cf88274d1360",
+        "search_time_sec": 0.022644200005743187,
+        "materialization_time_sec": 0.0077489999966928735,
+        "physical_selection_time_sec": 0.022562999998626765
+      }
+    },
+    {
+      "benchmark_id": "qasmbench__wstate_n3__301fb3f3ce83",
+      "status": "ok",
+      "raw_sha256": "9077432a88fea0f3da2c3b24558333c1a329261b20836ba82b253418d8c7b0dd",
+      "dataset_relative_path": "raw/qasmbench/small/wstate_n3/wstate_n3.qasm",
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "raw/qasmbench/small/qelib1.inc",
+          "sha256": "d5daa23fa05f73acd0a140ea0e0db587d80ecc47038776f133aeb20a926ae0e0"
+        }
+      ],
+      "family": "wstate",
+      "normalized_sha256": "0c71994c4f2e457fad16fb5582f171db97177460916bc0b225faf1acab13671d",
+      "normalization_semantic": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 6,
+            "expected_comparisons": 6
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 2.9893669801409083e-16,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "dqcc_plan": {
+        "aster": {
+          "active_width": 3,
+          "full_width": 3,
+          "plan": {
+            "chains": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ],
+            "schema_version": 1
+          },
+          "signature": "1f40aff81e6bc99080eeb68eb2c35024a6cc3dab63f6c911a63c9b743598cf0d",
+          "status": "ok"
+        },
+        "generator": {
+          "commit": "88e39cf39ec6169fdacebb38faf076c9166209a0",
+          "configuration": {
+            "additional_non_reusable_qubits": null,
+            "candidate_tie": "first_native_index",
+            "draw": false,
+            "method": "minimum_remaining_values",
+            "strategy": "reference_default",
+            "strategy_order": [
+              "root",
+              "terminal"
+            ],
+            "strategy_tie": "root"
+          },
+          "dependencies": {
+            "antlr4-python3-runtime": "4.13.2",
+            "dill": "0.4.1",
+            "matplotlib": "3.11.1",
+            "networkx": "3.3",
+            "numpy": "2.6.0",
+            "openqasm3": "1.0.2",
+            "pandas": "3.0.5",
+            "qiskit": "2.6.3",
+            "qiskit-qasm3-import": "0.6.0",
+            "rustworkx": "0.18.1",
+            "scipy": "1.18.1",
+            "stevedore": "5.10.0",
+            "typing-extensions": "4.16.0"
+          },
+          "python": "3.12.10",
+          "repository": "https://github.com/zhangmunannoe/Dynamic-Quantum-Circuit-Compilation.git"
+        },
+        "native": {
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "full_width": 3,
+          "gate_active_width": 3,
+          "input_sha256": "22a9ce1f11983fb420361d0fc4cf818adca0b3ba240034b9ce4866987310de86",
+          "logical_to_slot": [
+            0,
+            1,
+            2
+          ],
+          "occupied_width": 3,
+          "selected_reuse_edges": []
+        },
+        "schema": "aster/dqcc-reuse-plan",
+        "schema_version": 1,
+        "source": {
+          "active_qubits": [
+            0,
+            1,
+            2
+          ],
+          "classical_width": 3,
+          "declared_width": 3,
+          "inactive_qubits": [],
+          "measurement_only_qubits": [],
+          "measurements": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "native_index_to_logical": [
+            0,
+            1,
+            2
+          ],
+          "normalized_sha256": "0c71994c4f2e457fad16fb5582f171db97177460916bc0b225faf1acab13671d",
+          "omitted_barrier_indices": []
+        }
+      },
+      "reference_parity": {
+        "direct_history_equal": true,
+        "root_edges": [],
+        "terminal_edges": [],
+        "winning_strategy": "root"
+      },
+      "generation_sec": 11.524361100004171,
+      "selected_classical_bits": [
+        0,
+        1,
+        2
+      ],
+      "unmeasured_logical_qubits": [],
+      "reference_readout": {
+        "status": "computed",
+        "nonzero_outcomes": 3
+      },
+      "native_dqcc": {
+        "width": 3,
+        "operation_counts": {
+          "u": 21,
+          "cx": 9,
+          "reset": 3,
+          "measure": 3
+        },
+        "readout": {
+          "status": "passed",
+          "total_variation_distance": 2.2407695989555175e-16,
+          "method": "readout_distribution"
+        },
+        "quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        }
+      },
+      "common_hardware": {
+        "physical_qubits": 3,
+        "directed_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "common_initial": {
+        "width": 3,
+        "routed_physical_width": 3,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            1,
+            2,
+            0
+          ],
+          "final_virtual_to_physical": [
+            1,
+            2,
+            0
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 1.3877787807814457e-16,
+          "method": "readout_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 5.551115123125784e-17,
+          "method": "readout_distribution"
+        },
+        "seed": 200,
+        "swap_count": 2,
+        "routed_depth": 13,
+        "routing_time_sec": 0.0413879999978235,
+        "operation_counts": {
+          "cx": 4,
+          "measure": 3,
+          "swap": 2,
+          "u": 5,
+          "u2": 1,
+          "unitary": 2
+        },
+        "active_width": 3,
+        "materialized_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        },
+        "routed_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        }
+      },
+      "common_repair_proposal": {
+        "width": 3,
+        "routed_physical_width": 3,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            1,
+            2,
+            0
+          ],
+          "final_virtual_to_physical": [
+            1,
+            2,
+            0
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 1.3877787807814457e-16,
+          "method": "readout_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 5.551115123125784e-17,
+          "method": "readout_distribution"
+        },
+        "seed": 200,
+        "swap_count": 2,
+        "routed_depth": 13,
+        "routing_time_sec": 0.0413879999978235,
+        "operation_counts": {
+          "cx": 4,
+          "measure": 3,
+          "swap": 2,
+          "u": 5,
+          "u2": 1,
+          "unitary": 2
+        },
+        "active_width": 3,
+        "materialized_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        },
+        "routed_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        }
+      },
+      "proposed_gain": {
+        "swap_count": 0,
+        "routed_depth": 0
+      },
+      "repair": {
+        "scored": 0,
+        "changed": false,
+        "stop": "no_new_candidates",
+        "selected_source": "original_unchanged",
+        "selected_signature": "1f40aff81e6bc99080eeb68eb2c35024a6cc3dab63f6c911a63c9b743598cf0d",
+        "selected_metrics": {
+          "seed": 200,
+          "swap_count": 2,
+          "routed_depth": 13,
+          "routing_time_sec": 0.0413879999978235,
+          "operation_counts": {
+            "cx": 4,
+            "measure": 3,
+            "swap": 2,
+            "u": 5,
+            "u2": 1,
+            "unitary": 2
+          }
+        },
+        "proposal": {
+          "schema_version": 1,
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ]
+        },
+        "proposal_signature": "1f40aff81e6bc99080eeb68eb2c35024a6cc3dab63f6c911a63c9b743598cf0d",
+        "search_time_sec": 0.007538999998359941,
+        "materialization_time_sec": 0.006891999997606035,
+        "physical_selection_time_sec": 0.04211100000247825
+      }
+    },
+    {
+      "benchmark_id": "qasmbench__adder_n10__485a03faa769",
+      "status": "ok",
+      "raw_sha256": "89af975627593648e7aca6ac6cb936d2c872093c1eedcaa1b2ab4fa14b602624",
+      "dataset_relative_path": "raw/qasmbench/small/adder_n10/adder_n10.qasm",
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "raw/qasmbench/small/qelib1.inc",
+          "sha256": "d5daa23fa05f73acd0a140ea0e0db587d80ecc47038776f133aeb20a926ae0e0"
+        }
+      ],
+      "family": "adder",
+      "normalized_sha256": "75e7dd5b4d2521d15ce2674bafc5339d268339f0ce2f0d25967a20f470afffe0",
+      "normalization_semantic": {
+        "status": "passed_compositional",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 14,
+            "expected_comparisons": 14
+          },
+          {
+            "method": "whole_circuit",
+            "status": "skipped",
+            "reason": "Complete compositional verification available",
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "dqcc_plan": {
+        "aster": {
+          "active_width": 10,
+          "full_width": 10,
+          "plan": {
+            "chains": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ],
+              [
+                5
+              ],
+              [
+                6
+              ],
+              [
+                7
+              ],
+              [
+                8
+              ],
+              [
+                9
+              ]
+            ],
+            "schema_version": 1
+          },
+          "signature": "b4cee96465376f6d71a217789116600343cd9248dd821c85885a0fb0104fcb68",
+          "status": "ok"
+        },
+        "generator": {
+          "commit": "88e39cf39ec6169fdacebb38faf076c9166209a0",
+          "configuration": {
+            "additional_non_reusable_qubits": null,
+            "candidate_tie": "first_native_index",
+            "draw": false,
+            "method": "minimum_remaining_values",
+            "strategy": "reference_default",
+            "strategy_order": [
+              "root",
+              "terminal"
+            ],
+            "strategy_tie": "root"
+          },
+          "dependencies": {
+            "antlr4-python3-runtime": "4.13.2",
+            "dill": "0.4.1",
+            "matplotlib": "3.11.1",
+            "networkx": "3.3",
+            "numpy": "2.6.0",
+            "openqasm3": "1.0.2",
+            "pandas": "3.0.5",
+            "qiskit": "2.6.3",
+            "qiskit-qasm3-import": "0.6.0",
+            "rustworkx": "0.18.1",
+            "scipy": "1.18.1",
+            "stevedore": "5.10.0",
+            "typing-extensions": "4.16.0"
+          },
+          "python": "3.12.10",
+          "repository": "https://github.com/zhangmunannoe/Dynamic-Quantum-Circuit-Compilation.git"
+        },
+        "native": {
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ],
+            [
+              8
+            ],
+            [
+              9
+            ]
+          ],
+          "full_width": 10,
+          "gate_active_width": 10,
+          "input_sha256": "6049d689c485f9923784b96b747c8e438dd6c2f359814a220d9f55c9ba33db62",
+          "logical_to_slot": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "occupied_width": 10,
+          "selected_reuse_edges": []
+        },
+        "schema": "aster/dqcc-reuse-plan",
+        "schema_version": 1,
+        "source": {
+          "active_qubits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "classical_width": 5,
+          "declared_width": 10,
+          "inactive_qubits": [],
+          "measurement_only_qubits": [],
+          "measurements": [
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              8,
+              3
+            ],
+            [
+              9,
+              4
+            ]
+          ],
+          "native_index_to_logical": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "normalized_sha256": "75e7dd5b4d2521d15ce2674bafc5339d268339f0ce2f0d25967a20f470afffe0",
+          "omitted_barrier_indices": []
+        }
+      },
+      "reference_parity": {
+        "direct_history_equal": true,
+        "root_edges": [],
+        "terminal_edges": [],
+        "winning_strategy": "root"
+      },
+      "generation_sec": 10.613301199999114,
+      "selected_classical_bits": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "unmeasured_logical_qubits": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "reference_readout": {
+        "status": "computed",
+        "nonzero_outcomes": 1
+      },
+      "reference_quantum": {
+        "status": "computed"
+      },
+      "native_dqcc": {
+        "width": 10,
+        "operation_counts": {
+          "u": 77,
+          "cx": 65,
+          "reset": 10,
+          "measure": 5
+        },
+        "readout": {
+          "status": "passed",
+          "total_variation_distance": 2.6645352591003757e-15,
+          "method": "readout_distribution"
+        },
+        "quantum": {
+          "status": "passed",
+          "max_absolute_error": 1.2325951644079448e-31,
+          "method": "all_zero_unconditioned_reduced_density_matrix"
+        }
+      },
+      "common_hardware": {
+        "physical_qubits": 10,
+        "directed_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            6
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            8
+          ]
+        ]
+      },
+      "common_initial": {
+        "width": 10,
+        "routed_physical_width": 10,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            9,
+            8,
+            6,
+            4,
+            2,
+            7,
+            5,
+            3,
+            1,
+            0
+          ],
+          "final_virtual_to_physical": [
+            8,
+            9,
+            6,
+            4,
+            2,
+            7,
+            5,
+            3,
+            1,
+            0
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 9.477833418985686e-33,
+          "method": "readout_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 1.1807887033018184e-31,
+          "method": "readout_distribution"
+        },
+        "seed": 200,
+        "swap_count": 15,
+        "routed_depth": 116,
+        "routing_time_sec": 0.027249200000369456,
+        "operation_counts": {
+          "cx": 65,
+          "measure": 5,
+          "swap": 15,
+          "u": 61,
+          "u2": 8
+        },
+        "active_width": 10,
+        "materialized_quantum": {
+          "status": "passed",
+          "max_absolute_error": 1.2325951644079448e-31,
+          "method": "all_zero_unconditioned_reduced_density_matrix"
+        },
+        "routed_quantum": {
+          "status": "passed",
+          "max_absolute_error": 4.440892098500626e-15,
+          "method": "all_zero_unconditioned_reduced_density_matrix"
+        }
+      },
+      "common_repair_proposal": {
+        "width": 10,
+        "routed_physical_width": 10,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            9,
+            8,
+            6,
+            4,
+            2,
+            7,
+            5,
+            3,
+            1,
+            0
+          ],
+          "final_virtual_to_physical": [
+            8,
+            9,
+            6,
+            4,
+            2,
+            7,
+            5,
+            3,
+            1,
+            0
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 9.477833418985686e-33,
+          "method": "readout_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 1.1807887033018184e-31,
+          "method": "readout_distribution"
+        },
+        "seed": 200,
+        "swap_count": 15,
+        "routed_depth": 116,
+        "routing_time_sec": 0.027249200000369456,
+        "operation_counts": {
+          "cx": 65,
+          "measure": 5,
+          "swap": 15,
+          "u": 61,
+          "u2": 8
+        },
+        "active_width": 10,
+        "materialized_quantum": {
+          "status": "passed",
+          "max_absolute_error": 1.2325951644079448e-31,
+          "method": "all_zero_unconditioned_reduced_density_matrix"
+        },
+        "routed_quantum": {
+          "status": "passed",
+          "max_absolute_error": 4.440892098500626e-15,
+          "method": "all_zero_unconditioned_reduced_density_matrix"
+        }
+      },
+      "proposed_gain": {
+        "swap_count": 0,
+        "routed_depth": 0
+      },
+      "repair": {
+        "scored": 0,
+        "changed": false,
+        "stop": "no_new_candidates",
+        "selected_source": "original_unchanged",
+        "selected_signature": "b4cee96465376f6d71a217789116600343cd9248dd821c85885a0fb0104fcb68",
+        "selected_metrics": {
+          "seed": 200,
+          "swap_count": 15,
+          "routed_depth": 116,
+          "routing_time_sec": 0.027249200000369456,
+          "operation_counts": {
+            "cx": 65,
+            "measure": 5,
+            "swap": 15,
+            "u": 61,
+            "u2": 8
+          }
+        },
+        "proposal": {
+          "schema_version": 1,
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ],
+            [
+              8
+            ],
+            [
+              9
+            ]
+          ]
+        },
+        "proposal_signature": "b4cee96465376f6d71a217789116600343cd9248dd821c85885a0fb0104fcb68",
+        "search_time_sec": 0.030484399998385925,
+        "materialization_time_sec": 0.026855600000999402,
+        "physical_selection_time_sec": 0.029544600001827348
+      }
+    },
+    {
+      "benchmark_id": "qasmbench__bv_n14__fc9f8de911f6",
+      "status": "ok",
+      "raw_sha256": "c98cf8b70ed55423525f55bebe8293fd69a97a33472d83cbf5d39693b6ed5e14",
+      "dataset_relative_path": "raw/qasmbench/medium/bv_n14/bv_n14.qasm",
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "raw/qasmbench/qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "family": "bv",
+      "normalized_sha256": "b99e4db2edd18c0b5498d9049ddc1f772035a38ef3b758d64bda43ff0da0f82b",
+      "normalization_semantic": {
+        "status": "passed_compositional",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 41,
+            "expected_comparisons": 41
+          },
+          {
+            "method": "whole_circuit",
+            "status": "skipped",
+            "reason": "Complete compositional verification available",
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "dqcc_plan": {
+        "aster": {
+          "active_width": 2,
+          "full_width": 2,
+          "plan": {
+            "chains": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              [
+                13
+              ]
+            ],
+            "schema_version": 1
+          },
+          "signature": "06e67e94225f0dacb9416ec521d02958295a07bddd69092ff2d717e861c4a6ee",
+          "status": "ok"
+        },
+        "generator": {
+          "commit": "88e39cf39ec6169fdacebb38faf076c9166209a0",
+          "configuration": {
+            "additional_non_reusable_qubits": null,
+            "candidate_tie": "first_native_index",
+            "draw": false,
+            "method": "minimum_remaining_values",
+            "strategy": "reference_default",
+            "strategy_order": [
+              "root",
+              "terminal"
+            ],
+            "strategy_tie": "root"
+          },
+          "dependencies": {
+            "antlr4-python3-runtime": "4.13.2",
+            "dill": "0.4.1",
+            "matplotlib": "3.11.1",
+            "networkx": "3.3",
+            "numpy": "2.6.0",
+            "openqasm3": "1.0.2",
+            "pandas": "3.0.5",
+            "qiskit": "2.6.3",
+            "qiskit-qasm3-import": "0.6.0",
+            "rustworkx": "0.18.1",
+            "scipy": "1.18.1",
+            "stevedore": "5.10.0",
+            "typing-extensions": "4.16.0"
+          },
+          "python": "3.12.10",
+          "repository": "https://github.com/zhangmunannoe/Dynamic-Quantum-Circuit-Compilation.git"
+        },
+        "native": {
+          "chains": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            [
+              13
+            ]
+          ],
+          "full_width": 2,
+          "gate_active_width": 2,
+          "input_sha256": "b689c7e3e59699bb23a33ddcfd4643ff273e1ffaccfc83b9fcc42a5c4e326f13",
+          "logical_to_slot": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "occupied_width": 2,
+          "selected_reuse_edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              9,
+              10
+            ],
+            [
+              10,
+              11
+            ],
+            [
+              11,
+              12
+            ]
+          ]
+        },
+        "schema": "aster/dqcc-reuse-plan",
+        "schema_version": 1,
+        "source": {
+          "active_qubits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "classical_width": 13,
+          "declared_width": 14,
+          "inactive_qubits": [],
+          "measurement_only_qubits": [],
+          "measurements": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              7,
+              7
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              10,
+              10
+            ],
+            [
+              11,
+              11
+            ],
+            [
+              12,
+              12
+            ]
+          ],
+          "native_index_to_logical": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "normalized_sha256": "b99e4db2edd18c0b5498d9049ddc1f772035a38ef3b758d64bda43ff0da0f82b",
+          "omitted_barrier_indices": [
+            15,
+            29
+          ]
+        }
+      },
+      "reference_parity": {
+        "direct_history_equal": true,
+        "root_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "terminal_edges": [
+          [
+            11,
+            12
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "winning_strategy": "root"
+      },
+      "generation_sec": 11.27072020000196,
+      "selected_classical_bits": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "unmeasured_logical_qubits": [
+        13
+      ],
+      "reference_readout": {
+        "status": "computed",
+        "nonzero_outcomes": 1
+      },
+      "reference_quantum": {
+        "status": "computed"
+      },
+      "native_dqcc": {
+        "width": 2,
+        "operation_counts": {
+          "u": 28,
+          "reset": 14,
+          "cx": 13,
+          "measure": 13
+        },
+        "readout": {
+          "status": "passed",
+          "total_variation_distance": 3.3306690738754696e-16,
+          "method": "readout_distribution"
+        },
+        "quantum": {
+          "status": "passed",
+          "max_absolute_error": 3.3306690738754696e-16,
+          "method": "all_zero_unconditioned_reduced_density_matrix"
+        }
+      },
+      "common_hardware": {
+        "physical_qubits": 2,
+        "directed_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "common_initial": {
+        "width": 2,
+        "routed_physical_width": 2,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            0,
+            1
+          ],
+          "final_virtual_to_physical": [
+            0,
+            1
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 3.3306690738754696e-16,
+          "method": "readout_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 1.1102230246251568e-16,
+          "method": "readout_distribution"
+        },
+        "seed": 200,
+        "swap_count": 0,
+        "routed_depth": 64,
+        "routing_time_sec": 0.020990600001823623,
+        "operation_counts": {
+          "cx": 13,
+          "measure": 13,
+          "reset": 12,
+          "u": 26,
+          "u2": 1
+        },
+        "active_width": 2,
+        "materialized_quantum": {
+          "status": "passed",
+          "max_absolute_error": 3.3306690738754696e-16,
+          "method": "all_zero_unconditioned_reduced_density_matrix"
+        },
+        "routed_quantum": {
+          "status": "passed",
+          "max_absolute_error": 5.551115123125783e-16,
+          "method": "all_zero_unconditioned_reduced_density_matrix"
+        }
+      },
+      "common_repair_proposal": {
+        "width": 2,
+        "routed_physical_width": 2,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            0,
+            1
+          ],
+          "final_virtual_to_physical": [
+            0,
+            1
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 3.3306690738754696e-16,
+          "method": "readout_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 1.1102230246251568e-16,
+          "method": "readout_distribution"
+        },
+        "seed": 200,
+        "swap_count": 0,
+        "routed_depth": 64,
+        "routing_time_sec": 0.020990600001823623,
+        "operation_counts": {
+          "cx": 13,
+          "measure": 13,
+          "reset": 12,
+          "u": 26,
+          "u2": 1
+        },
+        "active_width": 2,
+        "materialized_quantum": {
+          "status": "passed",
+          "max_absolute_error": 3.3306690738754696e-16,
+          "method": "all_zero_unconditioned_reduced_density_matrix"
+        },
+        "routed_quantum": {
+          "status": "passed",
+          "max_absolute_error": 5.551115123125783e-16,
+          "method": "all_zero_unconditioned_reduced_density_matrix"
+        }
+      },
+      "proposed_gain": {
+        "swap_count": 0,
+        "routed_depth": 0
+      },
+      "repair": {
+        "scored": 0,
+        "changed": false,
+        "stop": "no_new_candidates",
+        "selected_source": "original_unchanged",
+        "selected_signature": "06e67e94225f0dacb9416ec521d02958295a07bddd69092ff2d717e861c4a6ee",
+        "selected_metrics": {
+          "seed": 200,
+          "swap_count": 0,
+          "routed_depth": 64,
+          "routing_time_sec": 0.020990600001823623,
+          "operation_counts": {
+            "cx": 13,
+            "measure": 13,
+            "reset": 12,
+            "u": 26,
+            "u2": 1
+          }
+        },
+        "proposal": {
+          "schema_version": 1,
+          "chains": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            [
+              13
+            ]
+          ]
+        },
+        "proposal_signature": "06e67e94225f0dacb9416ec521d02958295a07bddd69092ff2d717e861c4a6ee",
+        "search_time_sec": 0.01600670000334503,
+        "materialization_time_sec": 0.01340889999846695,
+        "physical_selection_time_sec": 0.022451600001659244
+      }
+    },
+    {
+      "benchmark_id": "mqtbench__graphstate_indep_opt0_8__55b1f3bd5dab",
+      "status": "ok",
+      "raw_sha256": "79c37a1e3c91e371bf821ebd7f30f7854fa7218d15b5c28b0f6fff7ca56891de",
+      "dataset_relative_path": "raw/mqtbench/graphstate_indep_opt0_8.qasm",
+      "includes": [
+        {
+          "name": "stdgates.inc",
+          "provider": "qiskit_qasm3_import",
+          "sha256": null
+        }
+      ],
+      "family": "graphstate",
+      "normalized_sha256": "0fa0058158952868bd79aec2f3b0b6112f1c95fec5bd53b03e1c932debbaa5e7",
+      "normalization_semantic": {
+        "status": "passed_exact",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "exact_structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "dqcc_plan": {
+        "aster": {
+          "active_width": 5,
+          "full_width": 5,
+          "plan": {
+            "chains": [
+              [
+                1,
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4,
+                0,
+                5
+              ],
+              [
+                6
+              ],
+              [
+                7
+              ]
+            ],
+            "schema_version": 1
+          },
+          "signature": "852aa6350f1bce2e41839c66edef38a56e448f800d768212cc57318f8359cf90",
+          "status": "ok"
+        },
+        "generator": {
+          "commit": "88e39cf39ec6169fdacebb38faf076c9166209a0",
+          "configuration": {
+            "additional_non_reusable_qubits": null,
+            "candidate_tie": "first_native_index",
+            "draw": false,
+            "method": "minimum_remaining_values",
+            "strategy": "reference_default",
+            "strategy_order": [
+              "root",
+              "terminal"
+            ],
+            "strategy_tie": "root"
+          },
+          "dependencies": {
+            "antlr4-python3-runtime": "4.13.2",
+            "dill": "0.4.1",
+            "matplotlib": "3.11.1",
+            "networkx": "3.3",
+            "numpy": "2.6.0",
+            "openqasm3": "1.0.2",
+            "pandas": "3.0.5",
+            "qiskit": "2.6.3",
+            "qiskit-qasm3-import": "0.6.0",
+            "rustworkx": "0.18.1",
+            "scipy": "1.18.1",
+            "stevedore": "5.10.0",
+            "typing-extensions": "4.16.0"
+          },
+          "python": "3.12.10",
+          "repository": "https://github.com/zhangmunannoe/Dynamic-Quantum-Circuit-Compilation.git"
+        },
+        "native": {
+          "chains": [
+            [
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4,
+              0,
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ]
+          ],
+          "full_width": 5,
+          "gate_active_width": 5,
+          "input_sha256": "ec5a4742cee0cdea7a6641da7d733e54052313f7105916d5cfd60f7bfe138530",
+          "logical_to_slot": [
+            2,
+            0,
+            0,
+            1,
+            2,
+            2,
+            3,
+            4
+          ],
+          "occupied_width": 5,
+          "selected_reuse_edges": [
+            [
+              4,
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              5
+            ]
+          ]
+        },
+        "schema": "aster/dqcc-reuse-plan",
+        "schema_version": 1,
+        "source": {
+          "active_qubits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "classical_width": 8,
+          "declared_width": 8,
+          "inactive_qubits": [],
+          "measurement_only_qubits": [],
+          "measurements": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              7,
+              7
+            ]
+          ],
+          "native_index_to_logical": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "normalized_sha256": "0fa0058158952868bd79aec2f3b0b6112f1c95fec5bd53b03e1c932debbaa5e7",
+          "omitted_barrier_indices": [
+            16
+          ]
+        }
+      },
+      "reference_parity": {
+        "direct_history_equal": true,
+        "root_edges": [
+          [
+            4,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            5
+          ]
+        ],
+        "terminal_edges": [
+          [
+            5,
+            6
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "winning_strategy": "root"
+      },
+      "generation_sec": 10.849992099996598,
+      "selected_classical_bits": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "unmeasured_logical_qubits": [],
+      "reference_readout": {
+        "status": "computed",
+        "nonzero_outcomes": 256
+      },
+      "native_dqcc": {
+        "width": 5,
+        "operation_counts": {
+          "reset": 8,
+          "h": 8,
+          "cz": 8,
+          "measure": 8
+        },
+        "readout": {
+          "status": "passed",
+          "total_variation_distance": 2.220446049250313e-16,
+          "method": "readout_distribution"
+        },
+        "quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        }
+      },
+      "common_hardware": {
+        "physical_qubits": 5,
+        "directed_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            3
+          ]
+        ]
+      },
+      "common_initial": {
+        "width": 5,
+        "routed_physical_width": 5,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            1,
+            3,
+            2,
+            0,
+            4
+          ],
+          "final_virtual_to_physical": [
+            1,
+            4,
+            2,
+            0,
+            3
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 5.551115123125783e-17,
+          "method": "readout_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 2.7755575615628914e-16,
+          "method": "readout_distribution"
+        },
+        "seed": 200,
+        "swap_count": 1,
+        "routed_depth": 18,
+        "routing_time_sec": 0.019751799998630304,
+        "operation_counts": {
+          "cz": 6,
+          "h": 8,
+          "measure": 8,
+          "reset": 3,
+          "swap": 1
+        },
+        "active_width": 5,
+        "materialized_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        },
+        "routed_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        }
+      },
+      "common_repair_proposal": {
+        "width": 5,
+        "routed_physical_width": 5,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "final_virtual_to_physical": [
+            0,
+            1,
+            3,
+            2,
+            4
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 1.1102230246251565e-16,
+          "method": "readout_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 1.6653345369377348e-16,
+          "method": "readout_distribution"
+        },
+        "seed": 200,
+        "swap_count": 1,
+        "routed_depth": 14,
+        "routing_time_sec": 0.019419500000367407,
+        "operation_counts": {
+          "cz": 6,
+          "h": 8,
+          "measure": 8,
+          "reset": 3,
+          "swap": 1
+        },
+        "active_width": 5,
+        "materialized_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        },
+        "routed_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        }
+      },
+      "proposed_gain": {
+        "swap_count": 0,
+        "routed_depth": 4
+      },
+      "repair": {
+        "scored": 77,
+        "changed": true,
+        "stop": "depth_limit",
+        "selected_source": "original_guarded",
+        "selected_signature": "852aa6350f1bce2e41839c66edef38a56e448f800d768212cc57318f8359cf90",
+        "selected_metrics": {
+          "seed": 200,
+          "swap_count": 1,
+          "routed_depth": 18,
+          "routing_time_sec": 0.019751799998630304,
+          "operation_counts": {
+            "cz": 6,
+            "h": 8,
+            "measure": 8,
+            "reset": 3,
+            "swap": 1
+          }
+        },
+        "proposal": {
+          "schema_version": 1,
+          "chains": [
+            [
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4,
+              6,
+              5
+            ],
+            [
+              7
+            ]
+          ]
+        },
+        "proposal_signature": "c06dd46a520c21719969a597a9f6eeb4b8db8906f22f72e5ff7c8136ac4e6cb4",
+        "search_time_sec": 0.18128530000103638,
+        "materialization_time_sec": 0.005955200002063066,
+        "physical_selection_time_sec": 0.04027399999904446
+      }
+    },
+    {
+      "benchmark_id": "sparse_qasm3",
+      "status": "ok",
+      "raw_sha256": "cd79f13e5c6c5d47ce2b8df9f9afaa5c4b2bb6675c195841413459f4fddde54e",
+      "fixture": "sparse_qasm3",
+      "normalized_sha256": "2efd0282737a60e923130f9186c339885a6949dcde0179454c163fb951e5d311",
+      "normalization_semantic": {
+        "status": "passed_exact",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "exact_structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "dqcc_plan": {
+        "aster": {
+          "active_width": 2,
+          "full_width": 6,
+          "plan": {
+            "chains": [
+              [
+                4
+              ],
+              [
+                6,
+                1
+              ]
+            ],
+            "schema_version": 1
+          },
+          "signature": "f93ff5c27f8f9f521fbe81f01a9bebbcbd0f23abbbed5631eb409469622d409d",
+          "status": "ok"
+        },
+        "generator": {
+          "commit": "88e39cf39ec6169fdacebb38faf076c9166209a0",
+          "configuration": {
+            "additional_non_reusable_qubits": null,
+            "candidate_tie": "first_native_index",
+            "draw": false,
+            "method": "minimum_remaining_values",
+            "strategy": "reference_default",
+            "strategy_order": [
+              "root",
+              "terminal"
+            ],
+            "strategy_tie": "root"
+          },
+          "dependencies": {
+            "antlr4-python3-runtime": "4.13.2",
+            "dill": "0.4.1",
+            "matplotlib": "3.11.1",
+            "networkx": "3.3",
+            "numpy": "2.6.0",
+            "openqasm3": "1.0.2",
+            "pandas": "3.0.5",
+            "qiskit": "2.6.3",
+            "qiskit-qasm3-import": "0.6.0",
+            "rustworkx": "0.18.1",
+            "scipy": "1.18.1",
+            "stevedore": "5.10.0",
+            "typing-extensions": "4.16.0"
+          },
+          "python": "3.12.10",
+          "repository": "https://github.com/zhangmunannoe/Dynamic-Quantum-Circuit-Compilation.git"
+        },
+        "native": {
+          "chains": [
+            [
+              0
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6,
+              1
+            ]
+          ],
+          "full_width": 6,
+          "gate_active_width": 2,
+          "input_sha256": "26999a5acf4734bdd0ddb757d051746c23909392ba7fff6fb4e4ffce4315299e",
+          "logical_to_slot": [
+            2,
+            1,
+            3,
+            4,
+            0,
+            5,
+            1
+          ],
+          "occupied_width": 2,
+          "selected_reuse_edges": [
+            [
+              6,
+              1
+            ]
+          ]
+        },
+        "schema": "aster/dqcc-reuse-plan",
+        "schema_version": 1,
+        "source": {
+          "active_qubits": [
+            1,
+            4,
+            6
+          ],
+          "classical_width": 3,
+          "declared_width": 7,
+          "inactive_qubits": [
+            0,
+            2,
+            3,
+            5
+          ],
+          "measurement_only_qubits": [],
+          "measurements": [
+            [
+              6,
+              2
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "native_index_to_logical": [
+            1,
+            4,
+            6
+          ],
+          "normalized_sha256": "2efd0282737a60e923130f9186c339885a6949dcde0179454c163fb951e5d311",
+          "omitted_barrier_indices": []
+        }
+      },
+      "reference_parity": {
+        "direct_history_equal": true,
+        "root_edges": [
+          [
+            6,
+            1
+          ]
+        ],
+        "terminal_edges": [
+          [
+            1,
+            6
+          ]
+        ],
+        "winning_strategy": "root"
+      },
+      "generation_sec": 11.512974800003576,
+      "selected_classical_bits": [
+        0,
+        1,
+        2
+      ],
+      "unmeasured_logical_qubits": [
+        0,
+        2,
+        3,
+        5
+      ],
+      "reference_readout": {
+        "status": "computed",
+        "nonzero_outcomes": 2
+      },
+      "reference_quantum": {
+        "status": "computed"
+      },
+      "native_dqcc": {
+        "width": 6,
+        "operation_counts": {
+          "reset": 3,
+          "measure": 3,
+          "x": 1,
+          "h": 1,
+          "cx": 1
+        },
+        "readout": {
+          "status": "passed",
+          "total_variation_distance": 0.0,
+          "method": "readout_distribution"
+        },
+        "quantum": {
+          "status": "passed",
+          "max_absolute_error": 0.0,
+          "method": "all_zero_unconditioned_reduced_density_matrix"
+        }
+      },
+      "common_hardware": {
+        "physical_qubits": 6,
+        "directed_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            4
+          ]
+        ]
+      },
+      "common_initial": {
+        "width": 6,
+        "routed_physical_width": 6,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            0,
+            1,
+            2,
+            4,
+            3,
+            5
+          ],
+          "final_virtual_to_physical": [
+            0,
+            1,
+            2,
+            4,
+            3,
+            5
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 0.0,
+          "method": "readout_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 0.0,
+          "method": "readout_distribution"
+        },
+        "seed": 200,
+        "swap_count": 0,
+        "routed_depth": 6,
+        "routing_time_sec": 0.014952899997297209,
+        "operation_counts": {
+          "cx": 1,
+          "h": 1,
+          "measure": 3,
+          "reset": 1,
+          "x": 1
+        },
+        "active_width": 2,
+        "materialized_quantum": {
+          "status": "passed",
+          "max_absolute_error": 0.0,
+          "method": "all_zero_unconditioned_reduced_density_matrix"
+        },
+        "routed_quantum": {
+          "status": "passed",
+          "max_absolute_error": 0.0,
+          "method": "all_zero_unconditioned_reduced_density_matrix"
+        }
+      },
+      "common_repair_proposal": {
+        "width": 6,
+        "routed_physical_width": 6,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            0,
+            1,
+            2,
+            4,
+            3,
+            5
+          ],
+          "final_virtual_to_physical": [
+            0,
+            1,
+            2,
+            4,
+            3,
+            5
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 0.0,
+          "method": "readout_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 0.0,
+          "method": "readout_distribution"
+        },
+        "seed": 200,
+        "swap_count": 0,
+        "routed_depth": 6,
+        "routing_time_sec": 0.014952899997297209,
+        "operation_counts": {
+          "cx": 1,
+          "h": 1,
+          "measure": 3,
+          "reset": 1,
+          "x": 1
+        },
+        "active_width": 2,
+        "materialized_quantum": {
+          "status": "passed",
+          "max_absolute_error": 0.0,
+          "method": "all_zero_unconditioned_reduced_density_matrix"
+        },
+        "routed_quantum": {
+          "status": "passed",
+          "max_absolute_error": 0.0,
+          "method": "all_zero_unconditioned_reduced_density_matrix"
+        }
+      },
+      "proposed_gain": {
+        "swap_count": 0,
+        "routed_depth": 0
+      },
+      "repair": {
+        "scored": 3,
+        "changed": false,
+        "stop": "no_new_candidates",
+        "selected_source": "original_unchanged",
+        "selected_signature": "f93ff5c27f8f9f521fbe81f01a9bebbcbd0f23abbbed5631eb409469622d409d",
+        "selected_metrics": {
+          "seed": 200,
+          "swap_count": 0,
+          "routed_depth": 6,
+          "routing_time_sec": 0.014952899997297209,
+          "operation_counts": {
+            "cx": 1,
+            "h": 1,
+            "measure": 3,
+            "reset": 1,
+            "x": 1
+          }
+        },
+        "proposal": {
+          "schema_version": 1,
+          "chains": [
+            [
+              4
+            ],
+            [
+              6,
+              1
+            ]
+          ]
+        },
+        "proposal_signature": "f93ff5c27f8f9f521fbe81f01a9bebbcbd0f23abbbed5631eb409469622d409d",
+        "search_time_sec": 0.006550799997057766,
+        "materialization_time_sec": 0.004002000001491979,
+        "physical_selection_time_sec": 0.015190400001301896
+      }
+    },
+    {
+      "benchmark_id": "measurement_only",
+      "status": "unsupported",
+      "raw_sha256": "19ce53398169e5379aed332bc66e3e18b682f3d2a025f2a05e030bc1b9f32c05",
+      "fixture": "measurement_only",
+      "normalized_sha256": "af17ccee21e3e4abc1b989b4dcc6390f63ec71fe9a6d658667831ffea82e91e7",
+      "normalization_semantic": {
+        "status": "passed_exact",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "exact_structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "dqcc_plan": {
+        "aster": {
+          "reason": "measurement_only_reuse_boundary",
+          "status": "unsupported"
+        },
+        "generator": {
+          "commit": "88e39cf39ec6169fdacebb38faf076c9166209a0",
+          "configuration": {
+            "additional_non_reusable_qubits": null,
+            "candidate_tie": "first_native_index",
+            "draw": false,
+            "method": "minimum_remaining_values",
+            "strategy": "reference_default",
+            "strategy_order": [
+              "root",
+              "terminal"
+            ],
+            "strategy_tie": "root"
+          },
+          "dependencies": {
+            "antlr4-python3-runtime": "4.13.2",
+            "dill": "0.4.1",
+            "matplotlib": "3.11.1",
+            "networkx": "3.3",
+            "numpy": "2.6.0",
+            "openqasm3": "1.0.2",
+            "pandas": "3.0.5",
+            "qiskit": "2.6.3",
+            "qiskit-qasm3-import": "0.6.0",
+            "rustworkx": "0.18.1",
+            "scipy": "1.18.1",
+            "stevedore": "5.10.0",
+            "typing-extensions": "4.16.0"
+          },
+          "python": "3.12.10",
+          "repository": "https://github.com/zhangmunannoe/Dynamic-Quantum-Circuit-Compilation.git"
+        },
+        "native": {
+          "chains": [
+            [
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "full_width": 2,
+          "gate_active_width": 1,
+          "input_sha256": "4f2bedb6b413067d43e6f15fed757286b89621e74d9e40a9c0ed7843c362682c",
+          "logical_to_slot": [
+            1,
+            0,
+            0
+          ],
+          "occupied_width": 1,
+          "selected_reuse_edges": [
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "schema": "aster/dqcc-reuse-plan",
+        "schema_version": 1,
+        "source": {
+          "active_qubits": [
+            1
+          ],
+          "classical_width": 2,
+          "declared_width": 3,
+          "inactive_qubits": [
+            0
+          ],
+          "measurement_only_qubits": [
+            2
+          ],
+          "measurements": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "native_index_to_logical": [
+            1,
+            2
+          ],
+          "normalized_sha256": "af17ccee21e3e4abc1b989b4dcc6390f63ec71fe9a6d658667831ffea82e91e7",
+          "omitted_barrier_indices": []
+        }
+      },
+      "reference_parity": {
+        "direct_history_equal": true,
+        "root_edges": [
+          [
+            2,
+            1
+          ]
+        ],
+        "terminal_edges": [
+          [
+            1,
+            2
+          ]
+        ],
+        "winning_strategy": "root"
+      },
+      "generation_sec": 14.944816100003663,
+      "selected_classical_bits": [
+        0,
+        1
+      ],
+      "unmeasured_logical_qubits": [
+        0
+      ],
+      "reference_readout": {
+        "status": "computed",
+        "nonzero_outcomes": 2
+      },
+      "reference_quantum": {
+        "status": "computed"
+      },
+      "native_dqcc": {
+        "width": 2,
+        "operation_counts": {
+          "reset": 2,
+          "measure": 2,
+          "h": 1
+        },
+        "readout": {
+          "status": "passed",
+          "total_variation_distance": 0.0,
+          "method": "readout_distribution"
+        },
+        "quantum": {
+          "status": "passed",
+          "max_absolute_error": 0.0,
+          "method": "all_zero_unconditioned_reduced_density_matrix"
+        }
+      },
+      "error": {
+        "stage": "import",
+        "reason": "measurement_only_reuse_boundary"
+      }
+    },
+    {
+      "benchmark_id": "unmeasured",
+      "status": "ok",
+      "raw_sha256": "8513ec648e00268b26915504536c8e5279ca92a39e4670e8b7b8d0d6be2377c8",
+      "fixture": "unmeasured",
+      "normalized_sha256": "3cf6ed0fbcf6dad7cea37e6d61a2dad2220f217c2424169ec27479f3b2272138",
+      "normalization_semantic": {
+        "status": "passed_exact",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "exact_structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "dqcc_plan": {
+        "aster": {
+          "active_width": 3,
+          "full_width": 3,
+          "plan": {
+            "chains": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ],
+            "schema_version": 1
+          },
+          "signature": "1f40aff81e6bc99080eeb68eb2c35024a6cc3dab63f6c911a63c9b743598cf0d",
+          "status": "ok"
+        },
+        "generator": {
+          "commit": "88e39cf39ec6169fdacebb38faf076c9166209a0",
+          "configuration": {
+            "additional_non_reusable_qubits": null,
+            "candidate_tie": "first_native_index",
+            "draw": false,
+            "method": "minimum_remaining_values",
+            "strategy": "reference_default",
+            "strategy_order": [
+              "root",
+              "terminal"
+            ],
+            "strategy_tie": "root"
+          },
+          "dependencies": {
+            "antlr4-python3-runtime": "4.13.2",
+            "dill": "0.4.1",
+            "matplotlib": "3.11.1",
+            "networkx": "3.3",
+            "numpy": "2.6.0",
+            "openqasm3": "1.0.2",
+            "pandas": "3.0.5",
+            "qiskit": "2.6.3",
+            "qiskit-qasm3-import": "0.6.0",
+            "rustworkx": "0.18.1",
+            "scipy": "1.18.1",
+            "stevedore": "5.10.0",
+            "typing-extensions": "4.16.0"
+          },
+          "python": "3.12.10",
+          "repository": "https://github.com/zhangmunannoe/Dynamic-Quantum-Circuit-Compilation.git"
+        },
+        "native": {
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "full_width": 3,
+          "gate_active_width": 3,
+          "input_sha256": "31233bf5e514c53874b0eb0ac12d23d4655c561c604fb60ea7de29b540b9e76a",
+          "logical_to_slot": [
+            0,
+            1,
+            2
+          ],
+          "occupied_width": 3,
+          "selected_reuse_edges": []
+        },
+        "schema": "aster/dqcc-reuse-plan",
+        "schema_version": 1,
+        "source": {
+          "active_qubits": [
+            0,
+            1,
+            2
+          ],
+          "classical_width": 0,
+          "declared_width": 3,
+          "inactive_qubits": [],
+          "measurement_only_qubits": [],
+          "measurements": [],
+          "native_index_to_logical": [
+            0,
+            1,
+            2
+          ],
+          "normalized_sha256": "3cf6ed0fbcf6dad7cea37e6d61a2dad2220f217c2424169ec27479f3b2272138",
+          "omitted_barrier_indices": []
+        }
+      },
+      "reference_parity": {
+        "direct_history_equal": true,
+        "root_edges": [],
+        "terminal_edges": [],
+        "winning_strategy": "root"
+      },
+      "generation_sec": 8.999204499996267,
+      "selected_classical_bits": [],
+      "unmeasured_logical_qubits": [
+        0,
+        1,
+        2
+      ],
+      "reference_quantum": {
+        "status": "computed"
+      },
+      "native_dqcc": {
+        "width": 3,
+        "operation_counts": {
+          "reset": 3,
+          "h": 1,
+          "x": 1,
+          "cx": 1
+        },
+        "readout": {
+          "status": "not_applicable"
+        },
+        "quantum": {
+          "status": "passed",
+          "max_absolute_error": 0.0,
+          "method": "all_zero_unconditioned_reduced_density_matrix"
+        }
+      },
+      "common_hardware": {
+        "physical_qubits": 3,
+        "directed_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "common_initial": {
+        "width": 3,
+        "routed_physical_width": 3,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            1,
+            2,
+            0
+          ],
+          "final_virtual_to_physical": [
+            1,
+            2,
+            0
+          ]
+        },
+        "materialized_semantic": {
+          "status": "not_applicable"
+        },
+        "routed_semantic": {
+          "status": "not_applicable"
+        },
+        "seed": 200,
+        "swap_count": 0,
+        "routed_depth": 2,
+        "routing_time_sec": 0.009260999999241903,
+        "operation_counts": {
+          "cx": 1,
+          "h": 1,
+          "x": 1
+        },
+        "active_width": 3,
+        "materialized_quantum": {
+          "status": "passed",
+          "max_absolute_error": 0.0,
+          "method": "all_zero_unconditioned_reduced_density_matrix"
+        },
+        "routed_quantum": {
+          "status": "passed",
+          "max_absolute_error": 0.0,
+          "method": "all_zero_unconditioned_reduced_density_matrix"
+        }
+      },
+      "common_repair_proposal": {
+        "width": 3,
+        "routed_physical_width": 3,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            1,
+            2,
+            0
+          ],
+          "final_virtual_to_physical": [
+            1,
+            2,
+            0
+          ]
+        },
+        "materialized_semantic": {
+          "status": "not_applicable"
+        },
+        "routed_semantic": {
+          "status": "not_applicable"
+        },
+        "seed": 200,
+        "swap_count": 0,
+        "routed_depth": 2,
+        "routing_time_sec": 0.009260999999241903,
+        "operation_counts": {
+          "cx": 1,
+          "h": 1,
+          "x": 1
+        },
+        "active_width": 3,
+        "materialized_quantum": {
+          "status": "passed",
+          "max_absolute_error": 0.0,
+          "method": "all_zero_unconditioned_reduced_density_matrix"
+        },
+        "routed_quantum": {
+          "status": "passed",
+          "max_absolute_error": 0.0,
+          "method": "all_zero_unconditioned_reduced_density_matrix"
+        }
+      },
+      "proposed_gain": {
+        "swap_count": 0,
+        "routed_depth": 0
+      },
+      "repair": {
+        "scored": 0,
+        "changed": false,
+        "stop": "no_new_candidates",
+        "selected_source": "original_unchanged",
+        "selected_signature": "1f40aff81e6bc99080eeb68eb2c35024a6cc3dab63f6c911a63c9b743598cf0d",
+        "selected_metrics": {
+          "seed": 200,
+          "swap_count": 0,
+          "routed_depth": 2,
+          "routing_time_sec": 0.009260999999241903,
+          "operation_counts": {
+            "cx": 1,
+            "h": 1,
+            "x": 1
+          }
+        },
+        "proposal": {
+          "schema_version": 1,
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ]
+        },
+        "proposal_signature": "1f40aff81e6bc99080eeb68eb2c35024a6cc3dab63f6c911a63c9b743598cf0d",
+        "search_time_sec": 0.0009645000027376227,
+        "materialization_time_sec": 0.0005631999956676736,
+        "physical_selection_time_sec": 0.00937770000018645
+      }
+    },
+    {
+      "benchmark_id": "sr_routing_with_reuse",
+      "status": "ok",
+      "raw_sha256": "c0f8fc98ceabcadc2c890e70423257de38c384c4f6e940318ecc7174b001adb5",
+      "fixture": "sr_routing_with_reuse",
+      "normalized_sha256": "b82c83a3c0a561a183b46f0ad64c2041e90029d9ec53ebbcba02ad37eea3363f",
+      "normalization_semantic": {
+        "status": "passed_exact",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "exact_structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "dqcc_plan": {
+        "aster": {
+          "active_width": 3,
+          "full_width": 3,
+          "plan": {
+            "chains": [
+              [
+                0,
+                2
+              ],
+              [
+                1
+              ],
+              [
+                3
+              ]
+            ],
+            "schema_version": 1
+          },
+          "signature": "db44e77c2720718f2b7eddba63296ad6631d4eb4d90dd589debc598e417b891d",
+          "status": "ok"
+        },
+        "generator": {
+          "commit": "88e39cf39ec6169fdacebb38faf076c9166209a0",
+          "configuration": {
+            "additional_non_reusable_qubits": null,
+            "candidate_tie": "first_native_index",
+            "draw": false,
+            "method": "minimum_remaining_values",
+            "strategy": "reference_default",
+            "strategy_order": [
+              "root",
+              "terminal"
+            ],
+            "strategy_tie": "root"
+          },
+          "dependencies": {
+            "antlr4-python3-runtime": "4.13.2",
+            "dill": "0.4.1",
+            "matplotlib": "3.11.1",
+            "networkx": "3.3",
+            "numpy": "2.6.0",
+            "openqasm3": "1.0.2",
+            "pandas": "3.0.5",
+            "qiskit": "2.6.3",
+            "qiskit-qasm3-import": "0.6.0",
+            "rustworkx": "0.18.1",
+            "scipy": "1.18.1",
+            "stevedore": "5.10.0",
+            "typing-extensions": "4.16.0"
+          },
+          "python": "3.12.10",
+          "repository": "https://github.com/zhangmunannoe/Dynamic-Quantum-Circuit-Compilation.git"
+        },
+        "native": {
+          "chains": [
+            [
+              0,
+              2
+            ],
+            [
+              1
+            ],
+            [
+              3
+            ]
+          ],
+          "full_width": 3,
+          "gate_active_width": 3,
+          "input_sha256": "073e2855a0174f1e83e387fc3cd74e9e1b499989f28c2f0120318d79f766583e",
+          "logical_to_slot": [
+            0,
+            1,
+            0,
+            2
+          ],
+          "occupied_width": 3,
+          "selected_reuse_edges": [
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        "schema": "aster/dqcc-reuse-plan",
+        "schema_version": 1,
+        "source": {
+          "active_qubits": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "classical_width": 4,
+          "declared_width": 4,
+          "inactive_qubits": [],
+          "measurement_only_qubits": [],
+          "measurements": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "native_index_to_logical": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "normalized_sha256": "b82c83a3c0a561a183b46f0ad64c2041e90029d9ec53ebbcba02ad37eea3363f",
+          "omitted_barrier_indices": []
+        }
+      },
+      "reference_parity": {
+        "direct_history_equal": true,
+        "root_edges": [
+          [
+            0,
+            2
+          ]
+        ],
+        "terminal_edges": [
+          [
+            0,
+            2
+          ]
+        ],
+        "winning_strategy": "root"
+      },
+      "generation_sec": 7.082916899998963,
+      "selected_classical_bits": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "unmeasured_logical_qubits": [],
+      "reference_readout": {
+        "status": "computed",
+        "nonzero_outcomes": 16
+      },
+      "native_dqcc": {
+        "width": 3,
+        "operation_counts": {
+          "reset": 4,
+          "cx": 4,
+          "measure": 4,
+          "h": 3,
+          "ry": 1
+        },
+        "readout": {
+          "status": "passed",
+          "total_variation_distance": 6.938893903907228e-17,
+          "method": "readout_distribution"
+        },
+        "quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        }
+      },
+      "common_hardware": {
+        "physical_qubits": 3,
+        "directed_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "common_initial": {
+        "width": 3,
+        "routed_physical_width": 3,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            1,
+            0,
+            2
+          ],
+          "final_virtual_to_physical": [
+            1,
+            0,
+            2
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 6.938893903907228e-17,
+          "method": "readout_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 0.0,
+          "method": "readout_distribution"
+        },
+        "seed": 200,
+        "swap_count": 0,
+        "routed_depth": 7,
+        "routing_time_sec": 0.008796399997663684,
+        "operation_counts": {
+          "cx": 2,
+          "h": 3,
+          "measure": 4,
+          "reset": 1,
+          "ry": 1
+        },
+        "active_width": 3,
+        "materialized_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        },
+        "routed_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        }
+      },
+      "common_repair_proposal": {
+        "width": 3,
+        "routed_physical_width": 3,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            1,
+            0,
+            2
+          ],
+          "final_virtual_to_physical": [
+            1,
+            0,
+            2
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 6.938893903907228e-17,
+          "method": "readout_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 0.0,
+          "method": "readout_distribution"
+        },
+        "seed": 200,
+        "swap_count": 0,
+        "routed_depth": 7,
+        "routing_time_sec": 0.008796399997663684,
+        "operation_counts": {
+          "cx": 2,
+          "h": 3,
+          "measure": 4,
+          "reset": 1,
+          "ry": 1
+        },
+        "active_width": 3,
+        "materialized_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        },
+        "routed_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        }
+      },
+      "proposed_gain": {
+        "swap_count": 0,
+        "routed_depth": 0
+      },
+      "repair": {
+        "scored": 3,
+        "changed": false,
+        "stop": "no_new_candidates",
+        "selected_source": "original_unchanged",
+        "selected_signature": "db44e77c2720718f2b7eddba63296ad6631d4eb4d90dd589debc598e417b891d",
+        "selected_metrics": {
+          "seed": 200,
+          "swap_count": 0,
+          "routed_depth": 7,
+          "routing_time_sec": 0.008796399997663684,
+          "operation_counts": {
+            "cx": 2,
+            "h": 3,
+            "measure": 4,
+            "reset": 1,
+            "ry": 1
+          }
+        },
+        "proposal": {
+          "schema_version": 1,
+          "chains": [
+            [
+              0,
+              2
+            ],
+            [
+              1
+            ],
+            [
+              3
+            ]
+          ]
+        },
+        "proposal_signature": "db44e77c2720718f2b7eddba63296ad6631d4eb4d90dd589debc598e417b891d",
+        "search_time_sec": 0.005628699997032527,
+        "materialization_time_sec": 0.0023516000001109205,
+        "physical_selection_time_sec": 0.00900750000437256
+      }
+    },
+    {
+      "benchmark_id": "unsupported_gate",
+      "status": "unsupported",
+      "raw_sha256": "a2446efaa7c00870cc9eaad5d4475485e2b88b4fe372db15763372f88c7c17cd",
+      "fixture": "unsupported_gate",
+      "normalized_sha256": "70b5e5c152438fd3cc158d23126e144fd8586f15f75248c3de88241ac4561f6a",
+      "normalization_semantic": {
+        "status": "passed_exact",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "exact_structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "error": {
+        "stage": "generate",
+        "code": "dqcc_unsupported_gate",
+        "reason": "No supported DQCC encoding for normalized gate 'cp'"
+      }
+    },
+    {
+      "benchmark_id": "unsupported_mid_wire_measurement",
+      "status": "unsupported",
+      "raw_sha256": "74d37f0c8877a5a83d947f066b1d8a6e61d6c7f018d4c2baf71e82f0e341a65b",
+      "fixture": "unsupported_mid_wire_measurement",
+      "error": {
+        "stage": "normalize",
+        "code": "mid_circuit_measurement",
+        "reason": "{'operation_index': 1, 'qubits': (0,)}"
+      }
+    }
+  ]
+}
