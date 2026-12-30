@@ -12,7 +12,7 @@ import os
 from pathlib import Path
 from time import perf_counter
 
-from qiskit import user_config
+from qiskit import QuantumCircuit, user_config
 
 from audit_t03b_qasm import include_policy, read_manifest
 from qr_map_pilot_readout import MAX_DYNAMIC_QUBITS, dynamic_distribution, terminal_distribution
@@ -27,10 +27,14 @@ from qubit_reuse_repair import (
 )
 from qubit_reuse_repair.adapters import CaQRActivityMismatch
 from qubit_reuse_repair.circuits import canonical_bytes, normalize_circuit, parse_qasm
-from qubit_reuse_repair.compiler.semantic_audit import SemanticLimits, validate_normalization
+from qubit_reuse_repair.compiler.semantic_audit import (
+    SemanticLimits, exact_classical_distribution, validate_normalization,
+)
 
 
 LEVELS = (2, 3)
+SR_EXTENDED_QUBITS = 10
+SR_EXTENDED_BRANCHES = 4096
 # These controls were chosen without inspecting native or repaired outcomes.
 CONTROLS = {
     "sparse_qasm3": (b'OPENQASM 3.0; include "stdgates.inc"; qubit[7] q; bit[3] c; '
@@ -77,10 +81,25 @@ def readout_reference(original, case):
         return None, bits, {"status": "unverified", "reason": str(exc)}
 
 
-def readout_method(case, coupling):
-    if case == BV and coupling.size() <= MAX_DYNAMIC_QUBITS:
-        return dynamic_distribution
-    return branch_distribution
+def terminal_physical_distribution(circuit, bits):
+    """Audit the routed program at its emitted physical indices."""
+    physical = QuantumCircuit(circuit.num_qubits, circuit.num_clbits).compose(circuit)
+    return terminal_distribution(physical, bits)
+
+
+def bv_distribution(circuit, bits):
+    if not circuit.count_ops().get("reset", 0):
+        return terminal_physical_distribution(circuit, bits)
+    if circuit.num_qubits <= MAX_DYNAMIC_QUBITS:
+        return dynamic_distribution(circuit, bits)
+    return branch_distribution(circuit, bits)
+
+
+def sr_branch_distribution(circuit, bits):
+    if circuit.num_qubits <= SR_EXTENDED_QUBITS:
+        return exact_classical_distribution(circuit, output_bits=bits, max_qubits=SR_EXTENDED_QUBITS,
+                                            max_branches=SR_EXTENDED_BRANCHES)
+    return branch_distribution(circuit, bits)
 
 
 def qs_evaluate(source, initial, coupling, settings, reference, bits, distribution, reference_info):
@@ -192,7 +211,7 @@ def native_sr(adapter, source, coupling, case, reference, bits, artifacts, refer
         result["local_routed_artifact"] = f"native-routes/{path.name}"
         verify_native_sr(source, native.circuit, native.report, coupling)
         result["native_structure"] = "passed"
-        semantic = readout(native.circuit, reference, bits, readout_method(case, coupling))
+        semantic = readout(native.circuit, reference, bits, bv_distribution if case == BV else sr_branch_distribution)
         if reference is None:
             semantic["reason"] = reference_info["reason"]
         result["semantic"] = semantic
@@ -233,7 +252,7 @@ def run_case(adapter, dataset, case, row, artifacts):
                 "canonical_plan": initial.plan.to_dict(), "signature": initial.plan.signature,
                 "elapsed_sec": perf_counter() - start,
             }
-            distribution = readout_method(case, coupling)
+            distribution = bv_distribution if case == BV else branch_distribution
             common = {level: qs_evaluate(source, initial, coupling, RoutingSettings(optimization_level=level),
                                          reference, bits, distribution, reference_info) for level in LEVELS}
         shared["hardware"] = {"physical_qubits": coupling.size(), "directed_edges": sorted(coupling.get_edges())}
@@ -277,7 +296,9 @@ def main():
                                **adapter.provenance["dependencies"]},
         "semantic_protocol": {"input": "ideal all-zero; compare original classical outputs",
                               "tvd_threshold": ATOL, "branch_limit": MAX_BRANCHES, "qubit_limit": MAX_QUBITS,
-                              "bv": "terminal statevector reference; density audit at dynamic width <= 4"},
+                              "bv": "terminal statevector for reset-free outputs; density audit at dynamic width <= 4",
+                              "extended_sr_branch_limit": SR_EXTENDED_BRANCHES,
+                              "extended_sr_qubit_limit": SR_EXTENDED_QUBITS},
     }
     common_rows = {level: [] for level in LEVELS}
     native_rows = []
