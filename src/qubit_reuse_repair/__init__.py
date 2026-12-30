@@ -5,7 +5,7 @@ from .validity import (ReuseValidityChecker, ValidationResult, CompatibilityInde
 from .features import (StructuralFeatureExtractor, STRUCTURAL_COLUMNS, LEGACY_RIDGE_COLUMNS,
                        FrozenFeatureNormalizer, LegacyFeatureBridge)
 from .adapters import (ExplicitChainsAdapter, GidNETChainsAdapter, CaQRChainsAdapter,
-                       DQCCChainsAdapter, QRMapAdapter, QRMapPlan)
+                       DQCCChainsAdapter, QRMapAdapter, QRMapPlan, CaQRAdapter, CaQRPlan)
 from .compiler import StaticPlanMaterializer, MaterializationResult, MaterializationPair
 from .search import (SearchEngine, SearchLimits, SearchResult, SearchStep, search_plan,
                      StructuralScorer, CallableScorer, RidgeDeltaScorer, RandomUniformScorer)
