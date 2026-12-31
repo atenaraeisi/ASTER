@@ -56,6 +56,7 @@ This is an evidence ledger, not the paper's results section. It preserves succes
 | [EXP-038](#exp-038) | Modern DQCC MRV fixed-width integration | Artifact-backed / pilot |
 | [EXP-039](#exp-039) | Consolidated modern generator verification | Artifact-backed / integration replay |
 | [EXP-040](#exp-040) | Adapted DeCross common registry admission | Artifact-backed / matched pilot |
+| [EXP-041](#exp-041) | Final modern reuse-generator readiness audit | Artifact verification / live coexistence |
 
 ## Historical, infrastructure and planned records
 <a id="exp-001"></a>
@@ -878,6 +879,26 @@ Do not sum routing observations across Exp 8 and 7B as independent experiments: 
 9. **Conclusion** GO for supported model-free registry use. Preserve the explicit coverage restrictions in capacity analysis. The decision does not depend on the observed graph-state improvement.
 10. **Evidence** [Level 2](decross-pilot-opt2.json), [level 3](decross-pilot-opt3.json), [replay and regression evidence](decross-validation.json), [integration and commands](../docs/DECROSS_INTEGRATION.md).
 11. **Follow-up** Keep separate qualification for wider and partially measured workloads. DEC-008 and DEC-012 continue to govern population-level repair comparisons.
+
+---
+
+<a id="exp-041"></a>
+
+### EXP-041 — Final modern reuse-generator readiness audit
+
+**Status** Verified. GO for the supported model-free scope and T-05 start. The merge awaits approval.
+
+1. **Objective** Verify four-generator coexistence, consolidate support and reproducibility evidence, and audit licensing and release scope.
+2. **Date** 2027-01-01.
+3. **Git provenance** ASTER `cb6bea07823d468747e9c1d259603bfe8d7911b5` on `feat/modern-decross-integration`, descended from `origin/main` at `4987cf19c32b3e7b76b0c78755c33e6fa8b15949`. The source pins and wheel digest are in the readiness matrix.
+4. **Environment** Shared Windows x64 CPython 3.12.10 and Qiskit 2.6.3. All 31 applicable base-lock entries and the installed DeCross wheel matched. `pip check` passed. GidNET and legacy Terra were absent.
+5. **Benchmarks and seeds** One four-wire, two-pair coexistence fixture with permuted readout, a two-site line at width 2, routing seed 200 and optimization level 2. The predetermined pilot cohorts and both optimization levels are recorded in EXP-036 through EXP-040.
+6. **Methodology** Generate, validate, materialize and route all four live plans in the shared environment, comparing ideal exact classical readout. Verify archived pilot and lock hashes, regression IDs, registry coverage and the CaQR source boundary.
+7. **Results** All four live plans preserved width 2 with maximum readout TVD `1.67e-16`. EXP-040 recorded 245 passes, 16 existing `c_if` failures and one optional peer skip. The audited branch contains no upstream CaQR implementation files.
+8. **Limits** One live fixture checks coexistence. The prior pilots bound coverage and semantic claims and were carried forward. Native SR has a conditional matched-budget role. GidNET remains historical. T-05B must freeze the routing metric contract before confirmatory comparisons.
+9. **Conclusion** GO for supported model-free integration and T-05 eligibility and fixed-width capacity work. NO-GO for modern Ridge and reset-lowered features while the 16 failures remain.
+10. **Evidence** [Readiness report and matrix](../docs/MODERN_REUSE_READINESS.md), [EXP-039 verification record](modern-reuse-generators-validation.json), [EXP-040 verification record](decross-validation.json), [DEC-024](../docs/RESEARCH_DECISIONS.md#dec-024--modern-generator-readiness-and-t-05-scope).
+11. **Follow-up** Retain the complete eligibility funnel and freeze the common comparison scope, family splits, routing metrics and equal-cost protocol under DEC-024 before confirmatory analysis.
 
 ## Recovery and review queue (open)
 

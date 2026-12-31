@@ -2,6 +2,8 @@
 
 **Decision.** GO for local model-free evaluation with QR-Map, QS-CaQR, DQCC/MRV, and DeCross on their supported inputs. EXP-040 qualifies DeCross after the historical EXP-039 deferral. NO-GO for reset-lowered Ridge on this stack or general repair-gain claims from these pilots. [DeCross admission](DECROSS_INTEGRATION.md)
 
+EXP-041 verifies the four-generator stack at `cb6bea0` and records the merge recommendation and T-05 scope. [Final compatibility matrix and readiness audit](MODERN_REUSE_READINESS.md)
+
 Use one CPython **3.12.10** and Qiskit **2.6.3** environment for ASTER and the four generators. EXP-039 consolidated QR-Map, QS-CaQR, and DQCC/MRV on ASTER main `4987cf19c32b3e7b76b0c78755c33e6fa8b15949`. Its tested code is `37690b237f89dd9d2f112480a9f9dee47979c503`. EXP-040 adds DeCross on the validated consolidation tip `1d19f7290840298ad9ece9e78ad08987bc0232d7`. The pilots keep their input-specific validity policies and original evaluation parameters.
 
 | Generator | Exact external revision | Scope |
