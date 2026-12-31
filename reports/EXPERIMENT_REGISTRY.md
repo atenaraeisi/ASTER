@@ -55,6 +55,7 @@ This is an evidence ledger, not the paper's results section. It preserves succes
 | [EXP-037](#exp-037) | Modern QS-CaQR integration and native SR pilot | Artifact-backed / local evaluation |
 | [EXP-038](#exp-038) | Modern DQCC MRV fixed-width integration | Artifact-backed / pilot |
 | [EXP-039](#exp-039) | Consolidated modern generator verification | Artifact-backed / integration replay |
+| [EXP-040](#exp-040) | Adapted DeCross common registry admission | Artifact-backed / matched pilot |
 
 ## Historical, infrastructure and planned records
 <a id="exp-001"></a>
@@ -857,6 +858,26 @@ Do not sum routing observations across Exp 8 and 7B as independent experiments: 
 9. **Conclusion** GO for local model-free use of the three supported adapters. NO-GO for modern reset-lowered Ridge features, DeCross common registration on this evidence, and broad gain claims.
 10. **Evidence** [Verification record](modern-reuse-generators-validation.json), [setup and replay](../docs/MODERN_REUSE_GENERATORS.md), [decision](../docs/RESEARCH_DECISIONS.md#dec-022--consolidated-modern-generator-scope).
 11. **Follow-up** Keep the reset-lowering migration and any DeCross qualification separate from the frozen replay. DEC-008 and DEC-012 govern a wider gain comparison.
+
+---
+
+<a id="exp-040"></a>
+
+### EXP-040 — Adapted DeCross common registry admission
+
+**Status** Verified model-free integration for the supported static domain.
+
+1. **Objective** Qualify the existing DeCross adaptation as a common ASTER plan generator without changing the generator or repair algorithm.
+2. **Date** 2026-12-31.
+3. **Git provenance** ASTER `0de67bd7812c4db0cb6c6f4d2eabdb53aecfbc6a` on consolidation `1d19f72`. T-04 `c36888a3398a68bdd0eceb342ad3e38bf005acc0`, upstream community pass `57231666d8870083ef41bc341e8d5fd708d2cded`, and byte-identical adaptation wheel `0.0.2+aster.1`.
+4. **Environment** Shared CPython 3.12.10 and Qiskit 2.6.3. `pip check` passed. No GidNET or legacy Terra dependency. [Shared lock](../requirements-modern-reuse-generators.txt)
+5. **Benchmarks and seeds** All twelve EXP-038 rows with no filtering on results. DeCross default mode. ASTER search seed 2026, matched routing seed 200, optimization levels 2 and 3 run independently.
+6. **Methodology** Capture native ordered slot chains, check logical coverage, measured predecessors and acyclicity, and evaluate both plans at the native full width. Compare exact all-zero-input classical readout before and after routing and on the native circuit. Replay both levels independently and compare the non-timing fields.
+7. **Results** Six eligible cases preserved width and passed all readout checks at both levels. Six unsupported cases remain in both reports. Five routing comparisons tied and graph state improved from 2 to 1 SWAP and from depth 18 to 14 at width 5. All 49 historical tests, 12 new adapter tests and 66 existing generator regressions passed. The full suite reproduced the same 16 legacy `c_if` failure IDs.
+8. **Limits** DeCross requires normalized static inputs with all declared wires gate-active and measured once. The audit covers ideal classical readout on a fixed single-seed cohort, with no unmeasured-output or general gain claim. Barriers are dropped from the adapted pass output.
+9. **Conclusion** GO for supported model-free registry use. Preserve the explicit coverage restrictions in capacity analysis. The decision does not depend on the observed graph-state improvement.
+10. **Evidence** [Level 2](decross-pilot-opt2.json), [level 3](decross-pilot-opt3.json), [replay and regression evidence](decross-validation.json), [integration and commands](../docs/DECROSS_INTEGRATION.md).
+11. **Follow-up** Keep separate qualification for wider and partially measured workloads. DEC-008 and DEC-012 continue to govern population-level repair comparisons.
 
 ## Recovery and review queue (open)
 

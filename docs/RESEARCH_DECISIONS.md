@@ -206,6 +206,13 @@ Companion: [Experiment Registry](../reports/EXPERIMENT_REGISTRY.md). This is an 
 - **Evidence** The original pilot outcomes reproduced at levels 2 and 3. All 66 generator tests passed. The full suite reproduced main's 16 legacy `c_if` failures. The adapted DeCross exporter and router passed 49 tests in a separate historical-branch replay. [EXP-039](../reports/EXPERIMENT_REGISTRY.md#exp-039)
 - **Scope and revisit** GO for local model-free integration. NO-GO for reset-lowered Ridge in the consolidated stack, DeCross registry admission on the historical compatibility tests alone, and population-level gain claims from these pilots. Keep the compatibility fixes and the DeCross evaluator in their historical branch pending individual review. [Shared setup](MODERN_REUSE_GENERATORS.md)
 
+## DEC-023 — DeCross common registry admission
+
+- **Date and status** 2026-12-31. GO verified in EXP-040 for the supported static domain.
+- **Decision** Admit the exact T-04 `0.0.2+aster.1` adaptation on the shared Python 3.12.10 and Qiskit 2.6.3 stack. Use the direct pass's original default and native trace with the common measured-predecessor model-free evaluator. Preserve Apache-2.0 attribution and DEC-022's restrictions on legacy Ridge and broad gain claims.
+- **Evidence** The historical suite and all DeCross and existing-generator tests passed. Independent reruns at both levels preserved plans, widths and exact readout on six eligible inputs. All six unsupported rows and all ties remain in the results. [EXP-040](../reports/EXPERIMENT_REGISTRY.md#exp-040)
+- **Scope and revisit** This decision resolves DEC-022's DeCross registry deferral for fully active, fully terminally measured static inputs. Keep partially measured, unmeasured, and inactive-wire workloads outside the adapter's admitted domain. Include coverage and failures in future capacity analysis. [Input contract and reproduction](DECROSS_INTEGRATION.md)
+
 ## Gate review form (copy for each gate; do not fill retrospectively)
 
 - Gate / date / decision ID / protocol commit:

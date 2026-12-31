@@ -1,0 +1,2114 @@
+{
+  "schema": "aster/decross-pilot-v1",
+  "experiment": "EXP-040",
+  "cohort": [
+    "qasmbench__deutsch_n2__6e8b9b278d17",
+    "qasmbench__bell_n4__9cd82db3c7f1",
+    "qasmbench__wstate_n3__301fb3f3ce83",
+    "qasmbench__adder_n10__485a03faa769",
+    "qasmbench__bv_n14__fc9f8de911f6",
+    "mqtbench__graphstate_indep_opt0_8__55b1f3bd5dab",
+    "sparse_qasm3",
+    "measurement_only",
+    "unmeasured",
+    "sr_routing_with_reuse",
+    "unsupported_gate",
+    "unsupported_mid_wire_measurement"
+  ],
+  "manifest_sha256": "10e7570ad835c9d05a866b67d96d668e0ec53cea34e8dad2cc4d838b5064a565",
+  "generator": {
+    "upstream_repository": "https://github.com/qiskit-community/qiskit-qubit-reuse",
+    "upstream_commit": "57231666d8870083ef41bc341e8d5fd708d2cded",
+    "adaptation_commit": "c36888a3398a68bdd0eceb342ad3e38bf005acc0",
+    "adaptation_version": "0.0.2+aster.1",
+    "pinned_wheel_sha256": "5a020669246992acb013a4ee822bed59278b1de15437fa2537b0a92b2989f3c6",
+    "license": "Apache-2.0",
+    "python": "3.12.10",
+    "qiskit": "2.6.3",
+    "rustworkx": "0.18.1",
+    "default_strategy": "narrower_of_normal_and_dual",
+    "default_tie_break": "normal"
+  },
+  "mode": "default",
+  "common_protocol": {
+    "router": {
+      "layout_method": "sabre",
+      "routing_method": "sabre",
+      "optimization_level": 3,
+      "metric_definitions": {
+        "swap_count": "int(transpiled_circuit.count_ops().get('swap', 0))",
+        "routed_depth": "int(transpiled_circuit.depth())"
+      }
+    },
+    "topology": "bidirectional line",
+    "physical_budget": "max(2, initial full reuse width)",
+    "routing_seed": 200,
+    "supplied_initial_layout": null,
+    "supplied_basis_gates": null,
+    "sabre_trials": "Qiskit defaults",
+    "search": {
+      "objective": "swap_count",
+      "search_policy": "structural_beam",
+      "model": "none",
+      "max_depth": 3,
+      "budget": 120,
+      "beam_width": 5,
+      "final_selection": "route_guarded",
+      "search_seed": 2026
+    },
+    "limits": {
+      "per_parent_keep": 40,
+      "max_attempts_per_operator": 180,
+      "raw_attempt_budget": 2400,
+      "operators": [
+        "suffix_swap",
+        "chain_transfer"
+      ]
+    },
+    "require_terminal_measurement": true
+  },
+  "semantic_protocol": {
+    "input": "all_zero",
+    "atol": 1e-09,
+    "max_qubits": 14,
+    "max_branches": 256,
+    "max_dynamic_classical_qubits": 4
+  },
+  "cases": [
+    {
+      "benchmark_id": "qasmbench__deutsch_n2__6e8b9b278d17",
+      "status": "ok",
+      "raw_sha256": "56a7b3389495fb497df1a331abb7d4f64ac57d397aaa1c1169d0ac33a10889cd",
+      "dataset_relative_path": "raw/qasmbench/small/deutsch_n2/deutsch_n2.qasm",
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "raw/qasmbench/small/qelib1.inc",
+          "sha256": "d5daa23fa05f73acd0a140ea0e0db587d80ecc47038776f133aeb20a926ae0e0"
+        }
+      ],
+      "family": "deutsch",
+      "original_width": 2,
+      "qasm_version": "2.0",
+      "normalized_sha256": "50cd0fabdfa40f628aba7d3420a1159439b91ec57a95554e795659337fe13c48",
+      "normalization_semantic": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 5,
+            "expected_comparisons": 5
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "decross_plan": {
+        "active_width": 2,
+        "full_width": 2,
+        "generator": {
+          "adaptation_commit": "c36888a3398a68bdd0eceb342ad3e38bf005acc0",
+          "adaptation_version": "0.0.2+aster.1",
+          "default_strategy": "narrower_of_normal_and_dual",
+          "default_tie_break": "normal",
+          "license": "Apache-2.0",
+          "pinned_wheel_sha256": "5a020669246992acb013a4ee822bed59278b1de15437fa2537b0a92b2989f3c6",
+          "python": "3.12.10",
+          "qiskit": "2.6.3",
+          "rustworkx": "0.18.1",
+          "upstream_commit": "57231666d8870083ef41bc341e8d5fd708d2cded",
+          "upstream_repository": "https://github.com/qiskit-community/qiskit-qubit-reuse"
+        },
+        "layout": {
+          "logical_to_slot": {
+            "0": 0,
+            "1": 1
+          },
+          "reuse_edges": [],
+          "slots": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ]
+        },
+        "mode": "default",
+        "plan_signature": "57361b63331982d3b2000f0840884dc9f5c3e41fcc6ec2e32c9daf4721696adf",
+        "schema": "aster/decross-reuse-plan",
+        "schema_version": 1,
+        "source": {
+          "barrier_indices": [],
+          "classical_width": 2,
+          "declared_width": 2,
+          "measurements": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "normalized_sha256": "50cd0fabdfa40f628aba7d3420a1159439b91ec57a95554e795659337fe13c48"
+        }
+      },
+      "generation_sec": 0.0066184000024804845,
+      "selected_classical_bits": [
+        0,
+        1
+      ],
+      "reference_readout": {
+        "status": "computed",
+        "nonzero_outcomes": 2
+      },
+      "native_decross": {
+        "width": 2,
+        "operation_counts": {
+          "u": 4,
+          "measure": 2,
+          "cx": 1
+        },
+        "readout": {
+          "status": "passed",
+          "total_variation_distance": 0.0,
+          "method": "readout_distribution"
+        }
+      },
+      "common_hardware": {
+        "physical_qubits": 2,
+        "directed_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "common_initial": {
+        "width": 2,
+        "routed_physical_width": 2,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            0,
+            1
+          ],
+          "final_virtual_to_physical": [
+            0,
+            1
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 0.0,
+          "method": "readout_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 1.1102230246251565e-16,
+          "method": "readout_distribution"
+        },
+        "seed": 200,
+        "swap_count": 0,
+        "routed_depth": 4,
+        "routing_time_sec": 0.048492899994016625,
+        "operation_counts": {
+          "cx": 1,
+          "measure": 2,
+          "u": 2,
+          "u2": 1
+        },
+        "active_width": 2,
+        "materialized_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        },
+        "routed_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        }
+      },
+      "common_repair_proposal": {
+        "width": 2,
+        "routed_physical_width": 2,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            0,
+            1
+          ],
+          "final_virtual_to_physical": [
+            0,
+            1
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 0.0,
+          "method": "readout_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 1.1102230246251565e-16,
+          "method": "readout_distribution"
+        },
+        "seed": 200,
+        "swap_count": 0,
+        "routed_depth": 4,
+        "routing_time_sec": 0.048492899994016625,
+        "operation_counts": {
+          "cx": 1,
+          "measure": 2,
+          "u": 2,
+          "u2": 1
+        },
+        "active_width": 2,
+        "materialized_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        },
+        "routed_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        }
+      },
+      "proposed_gain": {
+        "swap_count": 0,
+        "routed_depth": 0
+      },
+      "repair": {
+        "scored": 0,
+        "changed": false,
+        "stop": "no_new_candidates",
+        "selected_source": "original_unchanged",
+        "selected_signature": "57361b63331982d3b2000f0840884dc9f5c3e41fcc6ec2e32c9daf4721696adf",
+        "selected_metrics": {
+          "seed": 200,
+          "swap_count": 0,
+          "routed_depth": 4,
+          "routing_time_sec": 0.048492899994016625,
+          "operation_counts": {
+            "cx": 1,
+            "measure": 2,
+            "u": 2,
+            "u2": 1
+          }
+        },
+        "proposal": {
+          "schema_version": 1,
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ]
+        },
+        "proposal_signature": "57361b63331982d3b2000f0840884dc9f5c3e41fcc6ec2e32c9daf4721696adf",
+        "search_time_sec": 0.00349659999483265,
+        "materialization_time_sec": 0.0017739000031724572,
+        "physical_selection_time_sec": 0.04875059999903897
+      }
+    },
+    {
+      "benchmark_id": "qasmbench__bell_n4__9cd82db3c7f1",
+      "status": "ok",
+      "raw_sha256": "1f3a1115385d87f6a444189776e521d6bba1d300f96454e85cb58bb3e297bf81",
+      "dataset_relative_path": "raw/qasmbench/small/bell_n4/bell_n4.qasm",
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "raw/qasmbench/small/qelib1.inc",
+          "sha256": "d5daa23fa05f73acd0a140ea0e0db587d80ecc47038776f133aeb20a926ae0e0"
+        }
+      ],
+      "family": "bell",
+      "original_width": 4,
+      "qasm_version": "2.0",
+      "normalized_sha256": "7a279887bdbe24e3f79adf526323fe759a043a62e8ecd094055b280177757ba2",
+      "normalization_semantic": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 33,
+            "expected_comparisons": 33
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "decross_plan": {
+        "active_width": 3,
+        "full_width": 3,
+        "generator": {
+          "adaptation_commit": "c36888a3398a68bdd0eceb342ad3e38bf005acc0",
+          "adaptation_version": "0.0.2+aster.1",
+          "default_strategy": "narrower_of_normal_and_dual",
+          "default_tie_break": "normal",
+          "license": "Apache-2.0",
+          "pinned_wheel_sha256": "5a020669246992acb013a4ee822bed59278b1de15437fa2537b0a92b2989f3c6",
+          "python": "3.12.10",
+          "qiskit": "2.6.3",
+          "rustworkx": "0.18.1",
+          "upstream_commit": "57231666d8870083ef41bc341e8d5fd708d2cded",
+          "upstream_repository": "https://github.com/qiskit-community/qiskit-qubit-reuse"
+        },
+        "layout": {
+          "logical_to_slot": {
+            "0": 0,
+            "1": 2,
+            "2": 1,
+            "3": 0
+          },
+          "reuse_edges": [
+            [
+              0,
+              3
+            ]
+          ],
+          "slots": [
+            [
+              0,
+              3
+            ],
+            [
+              2
+            ],
+            [
+              1
+            ]
+          ]
+        },
+        "mode": "default",
+        "plan_signature": "177c54c7940fefc80021aaa3b9638a812406b60ff36347c6020c472f255a228a",
+        "schema": "aster/decross-reuse-plan",
+        "schema_version": 1,
+        "source": {
+          "barrier_indices": [],
+          "classical_width": 4,
+          "declared_width": 4,
+          "measurements": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "normalized_sha256": "7a279887bdbe24e3f79adf526323fe759a043a62e8ecd094055b280177757ba2"
+        }
+      },
+      "generation_sec": 0.004488999999011867,
+      "selected_classical_bits": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "reference_readout": {
+        "status": "computed",
+        "nonzero_outcomes": 16
+      },
+      "native_decross": {
+        "width": 3,
+        "operation_counts": {
+          "u": 26,
+          "cx": 7,
+          "measure": 4,
+          "reset": 1
+        },
+        "readout": {
+          "status": "passed",
+          "total_variation_distance": 3.157196726277789e-16,
+          "method": "readout_distribution"
+        }
+      },
+      "common_hardware": {
+        "physical_qubits": 3,
+        "directed_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "common_initial": {
+        "width": 3,
+        "routed_physical_width": 3,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            1,
+            2,
+            0
+          ],
+          "final_virtual_to_physical": [
+            1,
+            2,
+            0
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 1.942890293094024e-16,
+          "method": "readout_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 1.2351231148954867e-15,
+          "method": "readout_distribution"
+        },
+        "seed": 200,
+        "swap_count": 0,
+        "routed_depth": 7,
+        "routing_time_sec": 0.009857400000328198,
+        "operation_counts": {
+          "cx": 1,
+          "measure": 4,
+          "reset": 1,
+          "u": 1,
+          "u3": 1,
+          "unitary": 2
+        },
+        "active_width": 3,
+        "materialized_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        },
+        "routed_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        }
+      },
+      "common_repair_proposal": {
+        "width": 3,
+        "routed_physical_width": 3,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            1,
+            2,
+            0
+          ],
+          "final_virtual_to_physical": [
+            1,
+            2,
+            0
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 1.942890293094024e-16,
+          "method": "readout_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 1.2351231148954867e-15,
+          "method": "readout_distribution"
+        },
+        "seed": 200,
+        "swap_count": 0,
+        "routed_depth": 7,
+        "routing_time_sec": 0.009857400000328198,
+        "operation_counts": {
+          "cx": 1,
+          "measure": 4,
+          "reset": 1,
+          "u": 1,
+          "u3": 1,
+          "unitary": 2
+        },
+        "active_width": 3,
+        "materialized_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        },
+        "routed_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        }
+      },
+      "proposed_gain": {
+        "swap_count": 0,
+        "routed_depth": 0
+      },
+      "repair": {
+        "scored": 3,
+        "changed": false,
+        "stop": "no_new_candidates",
+        "selected_source": "original_unchanged",
+        "selected_signature": "177c54c7940fefc80021aaa3b9638a812406b60ff36347c6020c472f255a228a",
+        "selected_metrics": {
+          "seed": 200,
+          "swap_count": 0,
+          "routed_depth": 7,
+          "routing_time_sec": 0.009857400000328198,
+          "operation_counts": {
+            "cx": 1,
+            "measure": 4,
+            "reset": 1,
+            "u": 1,
+            "u3": 1,
+            "unitary": 2
+          }
+        },
+        "proposal": {
+          "schema_version": 1,
+          "chains": [
+            [
+              0,
+              3
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ]
+        },
+        "proposal_signature": "177c54c7940fefc80021aaa3b9638a812406b60ff36347c6020c472f255a228a",
+        "search_time_sec": 0.006432700000004843,
+        "materialization_time_sec": 0.0020222000021021813,
+        "physical_selection_time_sec": 0.010039399996458087
+      }
+    },
+    {
+      "benchmark_id": "qasmbench__wstate_n3__301fb3f3ce83",
+      "status": "ok",
+      "raw_sha256": "9077432a88fea0f3da2c3b24558333c1a329261b20836ba82b253418d8c7b0dd",
+      "dataset_relative_path": "raw/qasmbench/small/wstate_n3/wstate_n3.qasm",
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "raw/qasmbench/small/qelib1.inc",
+          "sha256": "d5daa23fa05f73acd0a140ea0e0db587d80ecc47038776f133aeb20a926ae0e0"
+        }
+      ],
+      "family": "wstate",
+      "original_width": 3,
+      "qasm_version": "2.0",
+      "normalized_sha256": "0c71994c4f2e457fad16fb5582f171db97177460916bc0b225faf1acab13671d",
+      "normalization_semantic": {
+        "status": "passed_operator",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 6,
+            "expected_comparisons": 6
+          },
+          {
+            "method": "full_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 2.9893669801409083e-16,
+            "comparisons": 1,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "decross_plan": {
+        "active_width": 3,
+        "full_width": 3,
+        "generator": {
+          "adaptation_commit": "c36888a3398a68bdd0eceb342ad3e38bf005acc0",
+          "adaptation_version": "0.0.2+aster.1",
+          "default_strategy": "narrower_of_normal_and_dual",
+          "default_tie_break": "normal",
+          "license": "Apache-2.0",
+          "pinned_wheel_sha256": "5a020669246992acb013a4ee822bed59278b1de15437fa2537b0a92b2989f3c6",
+          "python": "3.12.10",
+          "qiskit": "2.6.3",
+          "rustworkx": "0.18.1",
+          "upstream_commit": "57231666d8870083ef41bc341e8d5fd708d2cded",
+          "upstream_repository": "https://github.com/qiskit-community/qiskit-qubit-reuse"
+        },
+        "layout": {
+          "logical_to_slot": {
+            "0": 0,
+            "1": 1,
+            "2": 2
+          },
+          "reuse_edges": [],
+          "slots": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ]
+        },
+        "mode": "default",
+        "plan_signature": "1f40aff81e6bc99080eeb68eb2c35024a6cc3dab63f6c911a63c9b743598cf0d",
+        "schema": "aster/decross-reuse-plan",
+        "schema_version": 1,
+        "source": {
+          "barrier_indices": [],
+          "classical_width": 3,
+          "declared_width": 3,
+          "measurements": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "normalized_sha256": "0c71994c4f2e457fad16fb5582f171db97177460916bc0b225faf1acab13671d"
+        }
+      },
+      "generation_sec": 0.004404200000863057,
+      "selected_classical_bits": [
+        0,
+        1,
+        2
+      ],
+      "reference_readout": {
+        "status": "computed",
+        "nonzero_outcomes": 3
+      },
+      "native_decross": {
+        "width": 3,
+        "operation_counts": {
+          "u": 21,
+          "cx": 9,
+          "measure": 3
+        },
+        "readout": {
+          "status": "passed",
+          "total_variation_distance": 1.387778780781446e-16,
+          "method": "readout_distribution"
+        }
+      },
+      "common_hardware": {
+        "physical_qubits": 3,
+        "directed_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "common_initial": {
+        "width": 3,
+        "routed_physical_width": 3,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            1,
+            2,
+            0
+          ],
+          "final_virtual_to_physical": [
+            1,
+            2,
+            0
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 1.3877787807814457e-16,
+          "method": "readout_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 5.551115123125784e-17,
+          "method": "readout_distribution"
+        },
+        "seed": 200,
+        "swap_count": 2,
+        "routed_depth": 13,
+        "routing_time_sec": 0.006666300003416836,
+        "operation_counts": {
+          "cx": 4,
+          "measure": 3,
+          "swap": 2,
+          "u": 5,
+          "u2": 1,
+          "unitary": 2
+        },
+        "active_width": 3,
+        "materialized_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        },
+        "routed_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        }
+      },
+      "common_repair_proposal": {
+        "width": 3,
+        "routed_physical_width": 3,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            1,
+            2,
+            0
+          ],
+          "final_virtual_to_physical": [
+            1,
+            2,
+            0
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 1.3877787807814457e-16,
+          "method": "readout_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 5.551115123125784e-17,
+          "method": "readout_distribution"
+        },
+        "seed": 200,
+        "swap_count": 2,
+        "routed_depth": 13,
+        "routing_time_sec": 0.006666300003416836,
+        "operation_counts": {
+          "cx": 4,
+          "measure": 3,
+          "swap": 2,
+          "u": 5,
+          "u2": 1,
+          "unitary": 2
+        },
+        "active_width": 3,
+        "materialized_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        },
+        "routed_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        }
+      },
+      "proposed_gain": {
+        "swap_count": 0,
+        "routed_depth": 0
+      },
+      "repair": {
+        "scored": 0,
+        "changed": false,
+        "stop": "no_new_candidates",
+        "selected_source": "original_unchanged",
+        "selected_signature": "1f40aff81e6bc99080eeb68eb2c35024a6cc3dab63f6c911a63c9b743598cf0d",
+        "selected_metrics": {
+          "seed": 200,
+          "swap_count": 2,
+          "routed_depth": 13,
+          "routing_time_sec": 0.006666300003416836,
+          "operation_counts": {
+            "cx": 4,
+            "measure": 3,
+            "swap": 2,
+            "u": 5,
+            "u2": 1,
+            "unitary": 2
+          }
+        },
+        "proposal": {
+          "schema_version": 1,
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ]
+        },
+        "proposal_signature": "1f40aff81e6bc99080eeb68eb2c35024a6cc3dab63f6c911a63c9b743598cf0d",
+        "search_time_sec": 0.002125200000591576,
+        "materialization_time_sec": 0.0017377999974996783,
+        "physical_selection_time_sec": 0.0068325000029290095
+      }
+    },
+    {
+      "benchmark_id": "qasmbench__adder_n10__485a03faa769",
+      "status": "unsupported",
+      "raw_sha256": "89af975627593648e7aca6ac6cb936d2c872093c1eedcaa1b2ab4fa14b602624",
+      "dataset_relative_path": "raw/qasmbench/small/adder_n10/adder_n10.qasm",
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "raw/qasmbench/small/qelib1.inc",
+          "sha256": "d5daa23fa05f73acd0a140ea0e0db587d80ecc47038776f133aeb20a926ae0e0"
+        }
+      ],
+      "family": "adder",
+      "original_width": 10,
+      "qasm_version": "2.0",
+      "normalized_sha256": "75e7dd5b4d2521d15ce2674bafc5339d268339f0ce2f0d25967a20f470afffe0",
+      "normalization_semantic": {
+        "status": "passed_compositional",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 14,
+            "expected_comparisons": 14
+          },
+          {
+            "method": "whole_circuit",
+            "status": "skipped",
+            "reason": "Complete compositional verification available",
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "error": {
+        "stage": "generate",
+        "code": "decross_incomplete_readout",
+        "reason": "DeCross requires one terminal measurement per wire. Unmeasured IDs: [0, 1, 2, 3, 4]"
+      }
+    },
+    {
+      "benchmark_id": "qasmbench__bv_n14__fc9f8de911f6",
+      "status": "unsupported",
+      "raw_sha256": "c98cf8b70ed55423525f55bebe8293fd69a97a33472d83cbf5d39693b6ed5e14",
+      "dataset_relative_path": "raw/qasmbench/medium/bv_n14/bv_n14.qasm",
+      "includes": [
+        {
+          "name": "qelib1.inc",
+          "provider": "raw/qasmbench/qelib1.inc",
+          "sha256": "1d61fe5f4b06b165b26d6dbacbabeffe67e88ecd6a0f4cc6dbeebd23f1daad11"
+        }
+      ],
+      "family": "bv",
+      "original_width": 14,
+      "qasm_version": "2.0",
+      "normalized_sha256": "b99e4db2edd18c0b5498d9049ddc1f772035a38ef3b758d64bda43ff0da0f82b",
+      "normalization_semantic": {
+        "status": "passed_compositional",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "local_operator",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 41,
+            "expected_comparisons": 41
+          },
+          {
+            "method": "whole_circuit",
+            "status": "skipped",
+            "reason": "Complete compositional verification available",
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "error": {
+        "stage": "generate",
+        "code": "decross_incomplete_readout",
+        "reason": "DeCross requires one terminal measurement per wire. Unmeasured IDs: [13]"
+      }
+    },
+    {
+      "benchmark_id": "mqtbench__graphstate_indep_opt0_8__55b1f3bd5dab",
+      "status": "ok",
+      "raw_sha256": "79c37a1e3c91e371bf821ebd7f30f7854fa7218d15b5c28b0f6fff7ca56891de",
+      "dataset_relative_path": "raw/mqtbench/graphstate_indep_opt0_8.qasm",
+      "includes": [
+        {
+          "name": "stdgates.inc",
+          "provider": "qiskit_qasm3_import",
+          "sha256": null
+        }
+      ],
+      "family": "graphstate",
+      "original_width": 8,
+      "qasm_version": "3.0",
+      "normalized_sha256": "0fa0058158952868bd79aec2f3b0b6112f1c95fec5bd53b03e1c932debbaa5e7",
+      "normalization_semantic": {
+        "status": "passed_exact",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "exact_structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "decross_plan": {
+        "active_width": 5,
+        "full_width": 5,
+        "generator": {
+          "adaptation_commit": "c36888a3398a68bdd0eceb342ad3e38bf005acc0",
+          "adaptation_version": "0.0.2+aster.1",
+          "default_strategy": "narrower_of_normal_and_dual",
+          "default_tie_break": "normal",
+          "license": "Apache-2.0",
+          "pinned_wheel_sha256": "5a020669246992acb013a4ee822bed59278b1de15437fa2537b0a92b2989f3c6",
+          "python": "3.12.10",
+          "qiskit": "2.6.3",
+          "rustworkx": "0.18.1",
+          "upstream_commit": "57231666d8870083ef41bc341e8d5fd708d2cded",
+          "upstream_repository": "https://github.com/qiskit-community/qiskit-qubit-reuse"
+        },
+        "layout": {
+          "logical_to_slot": {
+            "0": 0,
+            "1": 1,
+            "2": 2,
+            "3": 3,
+            "4": 1,
+            "5": 1,
+            "6": 0,
+            "7": 4
+          },
+          "reuse_edges": [
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "slots": [
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              4,
+              5
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ],
+            [
+              7
+            ]
+          ]
+        },
+        "mode": "default",
+        "plan_signature": "499f713d497f9c14d9d99a788234a0d511e0c0c8d69da1d892457cfa0118143f",
+        "schema": "aster/decross-reuse-plan",
+        "schema_version": 1,
+        "source": {
+          "barrier_indices": [
+            16
+          ],
+          "classical_width": 8,
+          "declared_width": 8,
+          "measurements": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              7,
+              7
+            ]
+          ],
+          "normalized_sha256": "0fa0058158952868bd79aec2f3b0b6112f1c95fec5bd53b03e1c932debbaa5e7"
+        }
+      },
+      "generation_sec": 0.011358700001437683,
+      "selected_classical_bits": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "reference_readout": {
+        "status": "computed",
+        "nonzero_outcomes": 256
+      },
+      "native_decross": {
+        "width": 5,
+        "operation_counts": {
+          "h": 8,
+          "cz": 8,
+          "measure": 8,
+          "reset": 3
+        },
+        "readout": {
+          "status": "passed",
+          "total_variation_distance": 2.220446049250313e-16,
+          "method": "readout_distribution"
+        }
+      },
+      "common_hardware": {
+        "physical_qubits": 5,
+        "directed_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            3
+          ]
+        ]
+      },
+      "common_initial": {
+        "width": 5,
+        "routed_physical_width": 5,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            1,
+            2,
+            0,
+            3,
+            4
+          ],
+          "final_virtual_to_physical": [
+            0,
+            2,
+            1,
+            4,
+            3
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 2.220446049250313e-16,
+          "method": "readout_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 2.220446049250313e-16,
+          "method": "readout_distribution"
+        },
+        "seed": 200,
+        "swap_count": 2,
+        "routed_depth": 18,
+        "routing_time_sec": 0.015273799996066373,
+        "operation_counts": {
+          "cz": 6,
+          "h": 8,
+          "measure": 8,
+          "reset": 3,
+          "swap": 2
+        },
+        "active_width": 5,
+        "materialized_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        },
+        "routed_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        }
+      },
+      "common_repair_proposal": {
+        "width": 5,
+        "routed_physical_width": 5,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            2,
+            3,
+            1,
+            4,
+            0
+          ],
+          "final_virtual_to_physical": [
+            1,
+            3,
+            2,
+            4,
+            0
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 5.551115123125783e-17,
+          "method": "readout_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 2.7755575615628914e-16,
+          "method": "readout_distribution"
+        },
+        "seed": 200,
+        "swap_count": 1,
+        "routed_depth": 14,
+        "routing_time_sec": 0.015916700001980644,
+        "operation_counts": {
+          "cz": 6,
+          "h": 8,
+          "measure": 8,
+          "reset": 3,
+          "swap": 1
+        },
+        "active_width": 5,
+        "materialized_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        },
+        "routed_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        }
+      },
+      "proposed_gain": {
+        "swap_count": 1,
+        "routed_depth": 4
+      },
+      "repair": {
+        "scored": 75,
+        "changed": true,
+        "stop": "depth_limit",
+        "selected_source": "repaired",
+        "selected_signature": "68aa548ebcc0f3ee11a88a48ab40ddb20ad87c5d691e3a63480ca3f4884b43e8",
+        "selected_metrics": {
+          "seed": 200,
+          "swap_count": 1,
+          "routed_depth": 14,
+          "routing_time_sec": 0.015916700001980644,
+          "operation_counts": {
+            "cz": 6,
+            "h": 8,
+            "measure": 8,
+            "reset": 3,
+            "swap": 1
+          }
+        },
+        "proposal": {
+          "schema_version": 1,
+          "chains": [
+            [
+              0,
+              4,
+              5
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ]
+          ]
+        },
+        "proposal_signature": "68aa548ebcc0f3ee11a88a48ab40ddb20ad87c5d691e3a63480ca3f4884b43e8",
+        "search_time_sec": 0.1238009000007878,
+        "materialization_time_sec": 0.004331299998739269,
+        "physical_selection_time_sec": 0.03213849999883678
+      }
+    },
+    {
+      "benchmark_id": "sparse_qasm3",
+      "status": "unsupported",
+      "raw_sha256": "cd79f13e5c6c5d47ce2b8df9f9afaa5c4b2bb6675c195841413459f4fddde54e",
+      "fixture": "sparse_qasm3",
+      "original_width": 7,
+      "qasm_version": "3.0",
+      "normalized_sha256": "2efd0282737a60e923130f9186c339885a6949dcde0179454c163fb951e5d311",
+      "normalization_semantic": {
+        "status": "passed_exact",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "exact_structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "error": {
+        "stage": "generate",
+        "code": "decross_inactive_wires",
+        "reason": "DeCross requires every declared wire to be gate active. Inactive IDs: [0, 2, 3, 5]"
+      }
+    },
+    {
+      "benchmark_id": "measurement_only",
+      "status": "unsupported",
+      "raw_sha256": "19ce53398169e5379aed332bc66e3e18b682f3d2a025f2a05e030bc1b9f32c05",
+      "fixture": "measurement_only",
+      "original_width": 3,
+      "qasm_version": "3.0",
+      "normalized_sha256": "af17ccee21e3e4abc1b989b4dcc6390f63ec71fe9a6d658667831ffea82e91e7",
+      "normalization_semantic": {
+        "status": "passed_exact",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "exact_structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "error": {
+        "stage": "generate",
+        "code": "decross_inactive_wires",
+        "reason": "DeCross requires every declared wire to be gate active. Inactive IDs: [0, 2]"
+      }
+    },
+    {
+      "benchmark_id": "unmeasured",
+      "status": "unsupported",
+      "raw_sha256": "8513ec648e00268b26915504536c8e5279ca92a39e4670e8b7b8d0d6be2377c8",
+      "fixture": "unmeasured",
+      "original_width": 3,
+      "qasm_version": "2.0",
+      "normalized_sha256": "3cf6ed0fbcf6dad7cea37e6d61a2dad2220f217c2424169ec27479f3b2272138",
+      "normalization_semantic": {
+        "status": "passed_exact",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "exact_structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "error": {
+        "stage": "generate",
+        "code": "decross_incomplete_readout",
+        "reason": "DeCross requires one terminal measurement per wire. Unmeasured IDs: [0, 1, 2]"
+      }
+    },
+    {
+      "benchmark_id": "sr_routing_with_reuse",
+      "status": "ok",
+      "raw_sha256": "c0f8fc98ceabcadc2c890e70423257de38c384c4f6e940318ecc7174b001adb5",
+      "fixture": "sr_routing_with_reuse",
+      "original_width": 4,
+      "qasm_version": "2.0",
+      "normalized_sha256": "b82c83a3c0a561a183b46f0ad64c2041e90029d9ec53ebbcba02ad37eea3363f",
+      "normalization_semantic": {
+        "status": "passed_exact",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "exact_structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "decross_plan": {
+        "active_width": 3,
+        "full_width": 3,
+        "generator": {
+          "adaptation_commit": "c36888a3398a68bdd0eceb342ad3e38bf005acc0",
+          "adaptation_version": "0.0.2+aster.1",
+          "default_strategy": "narrower_of_normal_and_dual",
+          "default_tie_break": "normal",
+          "license": "Apache-2.0",
+          "pinned_wheel_sha256": "5a020669246992acb013a4ee822bed59278b1de15437fa2537b0a92b2989f3c6",
+          "python": "3.12.10",
+          "qiskit": "2.6.3",
+          "rustworkx": "0.18.1",
+          "upstream_commit": "57231666d8870083ef41bc341e8d5fd708d2cded",
+          "upstream_repository": "https://github.com/qiskit-community/qiskit-qubit-reuse"
+        },
+        "layout": {
+          "logical_to_slot": {
+            "0": 0,
+            "1": 1,
+            "2": 0,
+            "3": 2
+          },
+          "reuse_edges": [
+            [
+              0,
+              2
+            ]
+          ],
+          "slots": [
+            [
+              0,
+              2
+            ],
+            [
+              1
+            ],
+            [
+              3
+            ]
+          ]
+        },
+        "mode": "default",
+        "plan_signature": "db44e77c2720718f2b7eddba63296ad6631d4eb4d90dd589debc598e417b891d",
+        "schema": "aster/decross-reuse-plan",
+        "schema_version": 1,
+        "source": {
+          "barrier_indices": [],
+          "classical_width": 4,
+          "declared_width": 4,
+          "measurements": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "normalized_sha256": "b82c83a3c0a561a183b46f0ad64c2041e90029d9ec53ebbcba02ad37eea3363f"
+        }
+      },
+      "generation_sec": 0.005740900000091642,
+      "selected_classical_bits": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "reference_readout": {
+        "status": "computed",
+        "nonzero_outcomes": 16
+      },
+      "native_decross": {
+        "width": 3,
+        "operation_counts": {
+          "cx": 4,
+          "measure": 4,
+          "h": 3,
+          "ry": 1,
+          "reset": 1
+        },
+        "readout": {
+          "status": "passed",
+          "total_variation_distance": 6.938893903907228e-17,
+          "method": "readout_distribution"
+        }
+      },
+      "common_hardware": {
+        "physical_qubits": 3,
+        "directed_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "common_initial": {
+        "width": 3,
+        "routed_physical_width": 3,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            1,
+            0,
+            2
+          ],
+          "final_virtual_to_physical": [
+            1,
+            0,
+            2
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 6.938893903907228e-17,
+          "method": "readout_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 0.0,
+          "method": "readout_distribution"
+        },
+        "seed": 200,
+        "swap_count": 0,
+        "routed_depth": 7,
+        "routing_time_sec": 0.015173300002061296,
+        "operation_counts": {
+          "cx": 2,
+          "h": 3,
+          "measure": 4,
+          "reset": 1,
+          "ry": 1
+        },
+        "active_width": 3,
+        "materialized_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        },
+        "routed_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        }
+      },
+      "common_repair_proposal": {
+        "width": 3,
+        "routed_physical_width": 3,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            1,
+            0,
+            2
+          ],
+          "final_virtual_to_physical": [
+            1,
+            0,
+            2
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 6.938893903907228e-17,
+          "method": "readout_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 0.0,
+          "method": "readout_distribution"
+        },
+        "seed": 200,
+        "swap_count": 0,
+        "routed_depth": 7,
+        "routing_time_sec": 0.015173300002061296,
+        "operation_counts": {
+          "cx": 2,
+          "h": 3,
+          "measure": 4,
+          "reset": 1,
+          "ry": 1
+        },
+        "active_width": 3,
+        "materialized_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        },
+        "routed_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        }
+      },
+      "proposed_gain": {
+        "swap_count": 0,
+        "routed_depth": 0
+      },
+      "repair": {
+        "scored": 3,
+        "changed": false,
+        "stop": "no_new_candidates",
+        "selected_source": "original_unchanged",
+        "selected_signature": "db44e77c2720718f2b7eddba63296ad6631d4eb4d90dd589debc598e417b891d",
+        "selected_metrics": {
+          "seed": 200,
+          "swap_count": 0,
+          "routed_depth": 7,
+          "routing_time_sec": 0.015173300002061296,
+          "operation_counts": {
+            "cx": 2,
+            "h": 3,
+            "measure": 4,
+            "reset": 1,
+            "ry": 1
+          }
+        },
+        "proposal": {
+          "schema_version": 1,
+          "chains": [
+            [
+              0,
+              2
+            ],
+            [
+              1
+            ],
+            [
+              3
+            ]
+          ]
+        },
+        "proposal_signature": "db44e77c2720718f2b7eddba63296ad6631d4eb4d90dd589debc598e417b891d",
+        "search_time_sec": 0.00883369999792194,
+        "materialization_time_sec": 0.0021839000037289225,
+        "physical_selection_time_sec": 0.015485600000829436
+      }
+    },
+    {
+      "benchmark_id": "unsupported_gate",
+      "status": "ok",
+      "raw_sha256": "a2446efaa7c00870cc9eaad5d4475485e2b88b4fe372db15763372f88c7c17cd",
+      "fixture": "unsupported_gate",
+      "original_width": 2,
+      "qasm_version": "3.0",
+      "normalized_sha256": "70b5e5c152438fd3cc158d23126e144fd8586f15f75248c3de88241ac4561f6a",
+      "normalization_semantic": {
+        "status": "passed_exact",
+        "checks": [
+          {
+            "method": "structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          },
+          {
+            "method": "phase_accounting",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": 0.0,
+            "comparisons": 1,
+            "expected_comparisons": null
+          },
+          {
+            "method": "exact_structure",
+            "status": "passed",
+            "reason": null,
+            "max_absolute_error": null,
+            "comparisons": 0,
+            "expected_comparisons": null
+          }
+        ]
+      },
+      "decross_plan": {
+        "active_width": 2,
+        "full_width": 2,
+        "generator": {
+          "adaptation_commit": "c36888a3398a68bdd0eceb342ad3e38bf005acc0",
+          "adaptation_version": "0.0.2+aster.1",
+          "default_strategy": "narrower_of_normal_and_dual",
+          "default_tie_break": "normal",
+          "license": "Apache-2.0",
+          "pinned_wheel_sha256": "5a020669246992acb013a4ee822bed59278b1de15437fa2537b0a92b2989f3c6",
+          "python": "3.12.10",
+          "qiskit": "2.6.3",
+          "rustworkx": "0.18.1",
+          "upstream_commit": "57231666d8870083ef41bc341e8d5fd708d2cded",
+          "upstream_repository": "https://github.com/qiskit-community/qiskit-qubit-reuse"
+        },
+        "layout": {
+          "logical_to_slot": {
+            "0": 0,
+            "1": 1
+          },
+          "reuse_edges": [],
+          "slots": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ]
+        },
+        "mode": "default",
+        "plan_signature": "57361b63331982d3b2000f0840884dc9f5c3e41fcc6ec2e32c9daf4721696adf",
+        "schema": "aster/decross-reuse-plan",
+        "schema_version": 1,
+        "source": {
+          "barrier_indices": [],
+          "classical_width": 2,
+          "declared_width": 2,
+          "measurements": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "normalized_sha256": "70b5e5c152438fd3cc158d23126e144fd8586f15f75248c3de88241ac4561f6a"
+        }
+      },
+      "generation_sec": 0.08036429999629036,
+      "selected_classical_bits": [
+        0,
+        1
+      ],
+      "reference_readout": {
+        "status": "computed",
+        "nonzero_outcomes": 2
+      },
+      "native_decross": {
+        "width": 2,
+        "operation_counts": {
+          "measure": 2,
+          "h": 1,
+          "cp": 1
+        },
+        "readout": {
+          "status": "passed",
+          "total_variation_distance": 0.0,
+          "method": "readout_distribution"
+        }
+      },
+      "common_hardware": {
+        "physical_qubits": 2,
+        "directed_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "common_initial": {
+        "width": 2,
+        "routed_physical_width": 2,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            0,
+            1
+          ],
+          "final_virtual_to_physical": [
+            0,
+            1
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 0.0,
+          "method": "readout_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 0.0,
+          "method": "readout_distribution"
+        },
+        "seed": 200,
+        "swap_count": 0,
+        "routed_depth": 2,
+        "routing_time_sec": 0.015775300002133008,
+        "operation_counts": {
+          "h": 1,
+          "measure": 2
+        },
+        "active_width": 2,
+        "materialized_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        },
+        "routed_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        }
+      },
+      "common_repair_proposal": {
+        "width": 2,
+        "routed_physical_width": 2,
+        "routed_layout": {
+          "initial_virtual_to_physical": [
+            0,
+            1
+          ],
+          "final_virtual_to_physical": [
+            0,
+            1
+          ]
+        },
+        "materialized_semantic": {
+          "status": "passed",
+          "total_variation_distance": 0.0,
+          "method": "readout_distribution"
+        },
+        "routed_semantic": {
+          "status": "passed",
+          "total_variation_distance": 0.0,
+          "method": "readout_distribution"
+        },
+        "seed": 200,
+        "swap_count": 0,
+        "routed_depth": 2,
+        "routing_time_sec": 0.015775300002133008,
+        "operation_counts": {
+          "h": 1,
+          "measure": 2
+        },
+        "active_width": 2,
+        "materialized_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        },
+        "routed_quantum": {
+          "status": "not_applicable",
+          "reason": "All declared wires are measured"
+        }
+      },
+      "proposed_gain": {
+        "swap_count": 0,
+        "routed_depth": 0
+      },
+      "repair": {
+        "scored": 0,
+        "changed": false,
+        "stop": "no_new_candidates",
+        "selected_source": "original_unchanged",
+        "selected_signature": "57361b63331982d3b2000f0840884dc9f5c3e41fcc6ec2e32c9daf4721696adf",
+        "selected_metrics": {
+          "seed": 200,
+          "swap_count": 0,
+          "routed_depth": 2,
+          "routing_time_sec": 0.015775300002133008,
+          "operation_counts": {
+            "h": 1,
+            "measure": 2
+          }
+        },
+        "proposal": {
+          "schema_version": 1,
+          "chains": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ]
+        },
+        "proposal_signature": "57361b63331982d3b2000f0840884dc9f5c3e41fcc6ec2e32c9daf4721696adf",
+        "search_time_sec": 0.0020226999986334704,
+        "materialization_time_sec": 0.0012793999994755723,
+        "physical_selection_time_sec": 0.015972000001056585
+      }
+    },
+    {
+      "benchmark_id": "unsupported_mid_wire_measurement",
+      "status": "unsupported",
+      "raw_sha256": "74d37f0c8877a5a83d947f066b1d8a6e61d6c7f018d4c2baf71e82f0e341a65b",
+      "fixture": "unsupported_mid_wire_measurement",
+      "original_width": 1,
+      "qasm_version": "2.0",
+      "error": {
+        "stage": "normalize",
+        "code": "mid_circuit_measurement",
+        "reason": "{'operation_index': 1, 'qubits': (0,)}"
+      }
+    }
+  ]
+}
