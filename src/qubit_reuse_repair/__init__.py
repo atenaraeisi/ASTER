@@ -5,7 +5,8 @@ from .validity import (ReuseValidityChecker, ValidationResult, CompatibilityInde
 from .features import (StructuralFeatureExtractor, STRUCTURAL_COLUMNS, LEGACY_RIDGE_COLUMNS,
                        FrozenFeatureNormalizer, LegacyFeatureBridge)
 from .adapters import (ExplicitChainsAdapter, GidNETChainsAdapter, CaQRChainsAdapter,
-                       DQCCChainsAdapter, QRMapAdapter, QRMapPlan)
+                       DQCCChainsAdapter, DQCCAdapter, DQCCPlan, QRMapAdapter, QRMapPlan,
+                       CaQRAdapter, CaQRPlan, DeCrossAdapter, DeCrossPlan)
 from .compiler import StaticPlanMaterializer, MaterializationResult, MaterializationPair
 from .search import (SearchEngine, SearchLimits, SearchResult, SearchStep, search_plan,
                      StructuralScorer, CallableScorer, RidgeDeltaScorer, RandomUniformScorer)
@@ -25,7 +26,8 @@ __all__ = [
     "FrozenFeatureNormalizer", "LegacyFeatureBridge",
     "StaticPlanMaterializer", "MaterializationResult", "MaterializationPair",
     "ExplicitChainsAdapter", "GidNETChainsAdapter", "CaQRChainsAdapter", "DQCCChainsAdapter",
-    "QRMapAdapter", "QRMapPlan",
+    "DQCCAdapter", "DQCCPlan", "QRMapAdapter", "QRMapPlan", "CaQRAdapter", "CaQRPlan",
+    "DeCrossAdapter", "DeCrossPlan",
     "RoutingSettings", "RouteObservation", "RoutingBackend", "RoutingFailure",
     "QiskitSabreRouter", "make_coupling_map", "OriginalBestOfTwoControl",
     "PhysicalSelectionResult", "select_routed_plan", "RepairPipelineResult", "repair_and_route",

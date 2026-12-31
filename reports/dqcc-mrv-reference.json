@@ -1,0 +1,343 @@
+{
+  "schema": "aster/dqcc-reference-v1",
+  "experiment": "EXP-038",
+  "generator": {
+    "repository": "https://github.com/zhangmunannoe/Dynamic-Quantum-Circuit-Compilation.git",
+    "commit": "88e39cf39ec6169fdacebb38faf076c9166209a0",
+    "configuration": {
+      "method": "minimum_remaining_values",
+      "strategy": "reference_default",
+      "strategy_order": [
+        "root",
+        "terminal"
+      ],
+      "strategy_tie": "root",
+      "candidate_tie": "first_native_index",
+      "additional_non_reusable_qubits": null,
+      "draw": false
+    },
+    "python": "3.12.10",
+    "dependencies": {
+      "qiskit": "2.6.3",
+      "qiskit-qasm3-import": "0.6.0",
+      "openqasm3": "1.0.2",
+      "antlr4-python3-runtime": "4.13.2",
+      "numpy": "2.6.0",
+      "scipy": "1.18.1",
+      "pandas": "3.0.5",
+      "networkx": "3.3",
+      "matplotlib": "3.11.1",
+      "dill": "0.4.1",
+      "rustworkx": "0.18.1",
+      "stevedore": "5.10.0",
+      "typing-extensions": "4.16.0"
+    }
+  },
+  "cases": [
+    {
+      "fixture": "examples/analytic results/Bernstein_Vazirani_algorithm.py",
+      "git_blob": "b7fd6592fa320e877dce7cfceeffaff21b2d82c2",
+      "source_width": 6,
+      "paper_width": 2,
+      "reference_mrv_width": 2,
+      "reference_edges": [
+        [
+          1,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "adapter_width": 2,
+      "adapter_edges": [
+        [
+          1,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "normalized_sha256": "795bf467d3beaebdfc072ac227d1e5b8124d1f5e1abc6647c166090833f44636",
+      "native_readout": {
+        "status": "passed",
+        "total_variation_distance": 1.0070510783081582e-33,
+        "method": "readout_distribution"
+      },
+      "paper_width_equal": true,
+      "normalized_adapter_equal": true,
+      "audit_status": "passed"
+    },
+    {
+      "fixture": "examples/analytic results/linearly_entangled_circuit.py",
+      "git_blob": "bbcfe9c8f6eb349d858f3db43a457a0a9fa90090",
+      "source_width": 6,
+      "paper_width": 2,
+      "reference_mrv_width": 2,
+      "reference_edges": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "adapter_width": 2,
+      "adapter_edges": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "normalized_sha256": "da8db9a2e1cb2c639eb4d75af5fd3a550871316447660d44d7458063791a6bdd",
+      "native_readout": {
+        "status": "passed",
+        "total_variation_distance": 5.551115123125783e-17,
+        "method": "readout_distribution"
+      },
+      "paper_width_equal": true,
+      "normalized_adapter_equal": true,
+      "audit_status": "passed"
+    },
+    {
+      "fixture": "examples/analytic results/circularly_entangled_circuit.py",
+      "git_blob": "6d850aa9a97cb73281034a504d8e336b6e8da370",
+      "source_width": 6,
+      "paper_width": 3,
+      "reference_mrv_width": 3,
+      "reference_edges": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "adapter_width": 3,
+      "adapter_edges": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "normalized_sha256": "ed5a00e1b33a167c259b753efe5265571831b7183046e4f17355c1c95bd77c3b",
+      "native_readout": {
+        "status": "passed",
+        "total_variation_distance": 5.551115123125783e-17,
+        "method": "readout_distribution"
+      },
+      "paper_width_equal": true,
+      "normalized_adapter_equal": true,
+      "audit_status": "passed"
+    },
+    {
+      "fixture": "examples/analytic results/pairwise_entangled_circuit.py",
+      "git_blob": "0853dcb069aba03ce99af121a34498549a8703e1",
+      "source_width": 6,
+      "paper_width": 3,
+      "reference_mrv_width": 3,
+      "reference_edges": [
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "adapter_width": 3,
+      "adapter_edges": [
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "normalized_sha256": "a3af7eeb4e9331590f9ae32f3d0934739ff0fdc6fd02546504b08101a6c7d630",
+      "native_readout": {
+        "status": "passed",
+        "total_variation_distance": 5.551115123125783e-17,
+        "method": "readout_distribution"
+      },
+      "paper_width_equal": true,
+      "normalized_adapter_equal": true,
+      "audit_status": "passed"
+    },
+    {
+      "fixture": "examples/analytic results/fully_entangled_circuit.py",
+      "git_blob": "b7ecfcd51ab894b6ae8d43934f917554bba54cfe",
+      "source_width": 6,
+      "paper_width": 6,
+      "reference_mrv_width": 6,
+      "reference_edges": [],
+      "adapter_width": 6,
+      "adapter_edges": [],
+      "normalized_sha256": "2b9726a57c3b56d807fe188f35baaf6fc4d3ef38657a86ad516378d12302390f",
+      "native_readout": {
+        "status": "passed",
+        "total_variation_distance": 2.220446049250313e-16,
+        "method": "readout_distribution"
+      },
+      "paper_width_equal": true,
+      "normalized_adapter_equal": true,
+      "audit_status": "passed"
+    },
+    {
+      "fixture": "examples/analytic results/diamond_structured_circuit.py",
+      "git_blob": "821311111a277cba5841d8ab9b93c970fad4149f",
+      "source_width": 8,
+      "paper_width": 4,
+      "reference_mrv_width": 5,
+      "reference_edges": [
+        [
+          7,
+          2
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          5,
+          0
+        ]
+      ],
+      "adapter_width": 5,
+      "adapter_edges": [
+        [
+          7,
+          2
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          5,
+          0
+        ]
+      ],
+      "normalized_sha256": "02f45a77a601c8f1439129a1bc45445981a076c8a25ed3c85060d17774f9fe98",
+      "native_readout": {
+        "status": "passed",
+        "total_variation_distance": 0.0,
+        "method": "readout_distribution"
+      },
+      "paper_width_equal": false,
+      "normalized_adapter_equal": true,
+      "audit_status": "passed"
+    },
+    {
+      "fixture": "examples/analytic results/quantum_ripple_carry_adder.py",
+      "git_blob": "e5c4d7bb14c1ea9954976b5e451196bcd4f1281a",
+      "source_width": 7,
+      "paper_width": 4,
+      "reference_mrv_width": 4,
+      "reference_edges": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "adapter_width": 4,
+      "adapter_edges": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "normalized_sha256": "97f7bab05799c83d7dfe6808806e2ef9d078a3aa6de9630911ca190fcb7a4960",
+      "native_readout": {
+        "status": "passed",
+        "total_variation_distance": 1.1657341758564144e-15,
+        "method": "readout_distribution"
+      },
+      "paper_width_equal": true,
+      "normalized_adapter_equal": true,
+      "audit_status": "passed"
+    }
+  ]
+}

@@ -27,6 +27,11 @@ Companion: [Experiment Registry](../reports/EXPERIMENT_REGISTRY.md). This is an 
 | DEC-017 | Data stewardship and registry sign-off | Accepted direction; review open |
 | DEC-018 | QR-Map initial plans and native placement | Implemented for the exploratory pilot |
 | DEC-019 | QR-Map modern integration audit | Verified for model-free evaluation |
+| DEC-020 | Modern CaQR ingress and native SR comparison | Verified for QS ingress, conditional native SR |
+| DEC-021 | DQCC MRV integration | Verified for supported model-free evaluation |
+| DEC-022 | Consolidated modern generator scope | Verified three-generator consolidation |
+| DEC-023 | DeCross common registry admission | Verified for supported static inputs |
+| DEC-024 | Modern generator readiness and T-05 scope | Model-free GO, merge approval pending |
 
 ## DEC-001 — Fixed-width post-generation repair, not width optimization
 - **Date / status:** Historical project scope; reaffirmed December 2026. Accepted direction.
@@ -184,6 +189,41 @@ Companion: [Experiment Registry](../reports/EXPERIMENT_REGISTRY.md). This is an 
 - **Decision:** Keep the fixed cohort, structural search policy and matched common routing. Preserve the native placement only as native provenance. Keep the two optimization levels as separate evidence for the integration audit.
 - **Evidence:** Every case preserved full reuse width and passed an exact classical readout comparison. The wide Bernstein–Vazirani source was audited by a terminal statevector marginal and its narrow variants by a density-matrix calculation. [EXP-036](../reports/EXPERIMENT_REGISTRY.md#exp-036)
 - **Scope / revisit:** GO for model-free integration. Reset-lowered depth and Ridge features still need modern compatibility before use on Qiskit 2.6.3. Primary optimization level selection and population-level repair claims remain subject to DEC-008 and DEC-012.
+
+## DEC-020 — Modern CaQR ingress and native SR comparison
+
+- **Date and status** 2026-12-31. Implemented and exercised locally in EXP-037.
+- **Decision** Use pinned QS-CaQR as an independent optional initial-plan generator through the common model-free evaluation path. Apply ASTER dependency and fixed-width checks to original logical IDs. Reject measurement-only and barrier-only active-set mismatches explicitly. Retain native SR as a hardware-aware comparison with its own physical trace.
+- **Evidence** The eight eligible QS cases preserved width and tied at optimization levels 2 and 3. The seven measured cases passed exact classical readout at both levels. Native SR completed three of six cohort cases with exact readout and preserved its failed placement and unsupported-barrier rows. [EXP-037](../reports/EXPERIMENT_REGISTRY.md#exp-037)
+- **Go/No-Go and revisit** GO for model-free QS ingress on matching active IDs. NO-GO for SR as a complete matched-budget comparator on this cohort. Native SR remains a diagnostic for supported cases. Upstream licensing and authorized access to the pinned checkout are required for wider reproducibility. ASTER's legacy reset-lowered feature failures remain tracked separately.
+
+## DEC-021 — DQCC MRV integration
+
+- **Date / status:** 2026-12-31. Implemented and exercised in EXP-038.
+- **Decision:** Use the original default MRV from DQCC `88e39cf39ec6169fdacebb38faf076c9166209a0` in the same Python 3.12.10 and Qiskit 2.6.3 environment as ASTER. Record actual ordered edges before the native schedule and preserve wire identities and widths. Use the existing strict terminal-measurement policy for the common initial and repair arms. Retain native-only results when the selected plan touches a measurement-only wire and falls outside ASTER's gate-active plan domain.
+- **Evidence:** Nine eligible rows passed the applicable exact semantic audits and preserved their fixed widths at both levels. The seven historical fixtures matched pinned native MRV. Every paired SWAP count tied. One proposal reduced depth while the SWAP guard retained the initial plan. [EXP-038](../reports/EXPERIMENT_REGISTRY.md#exp-038)
+- **Scope / revisit:** GO for the supported model-free generator. NO-GO for a routing-gain claim from the pilot. Wider claims require the controlled study governed by DEC-008 and DEC-012. [Integration report](DQCC_INTEGRATION.md)
+
+## DEC-022 — Consolidated modern generator scope
+
+- **Date and status** 2026-12-31. Verified in EXP-039 on the merged local branch.
+- **Decision** Use QR-Map, QS-CaQR, and DQCC/MRV in one pinned Python 3.12.10 and Qiskit 2.6.3 model-free stack. Retain the original experiment IDs, each adapter's semantic and licensing boundaries, and the existing physical evaluation settings. Keep native SR as a subset diagnostic under DEC-020.
+- **Evidence** The original pilot outcomes reproduced at levels 2 and 3. All 66 generator tests passed. The full suite reproduced main's 16 legacy `c_if` failures. The adapted DeCross exporter and router passed 49 tests in a separate historical-branch replay. [EXP-039](../reports/EXPERIMENT_REGISTRY.md#exp-039)
+- **Scope and revisit** GO for local model-free integration. NO-GO for reset-lowered Ridge in the consolidated stack, DeCross registry admission on the historical compatibility tests alone, and population-level gain claims from these pilots. Keep the compatibility fixes and the DeCross evaluator in their historical branch pending individual review. [Shared setup](MODERN_REUSE_GENERATORS.md)
+
+## DEC-023 — DeCross common registry admission
+
+- **Date and status** 2026-12-31. GO verified in EXP-040 for the supported static domain.
+- **Decision** Admit the exact T-04 `0.0.2+aster.1` adaptation on the shared Python 3.12.10 and Qiskit 2.6.3 stack. Use the direct pass's original default and native trace with the common measured-predecessor model-free evaluator. Preserve Apache-2.0 attribution and DEC-022's restrictions on legacy Ridge and broad gain claims.
+- **Evidence** The historical suite and all DeCross and existing-generator tests passed. Independent reruns at both levels preserved plans, widths and exact readout on six eligible inputs. All six unsupported rows and all ties remain in the results. [EXP-040](../reports/EXPERIMENT_REGISTRY.md#exp-040)
+- **Scope and revisit** This decision resolves DEC-022's DeCross registry deferral for fully active, fully terminally measured static inputs. Keep partially measured, unmeasured, and inactive-wire workloads outside the adapter's admitted domain. Include coverage and failures in future capacity analysis. [Input contract and reproduction](DECROSS_INTEGRATION.md)
+
+## DEC-024 — Modern generator readiness and T-05 scope
+
+- **Date and status** 2027-01-01. GO for merging the supported model-free scope subject to approval. GO to start T-05 eligibility screening and fixed-width capacity analysis.
+- **Decision** Use QR-Map, QS-CaQR, DQCC/MRV and DeCross on the shared Python 3.12.10 and Qiskit 2.6.3 stack with their recorded input and semantic contracts. Keep GidNET as historical evidence. Use SR-CaQR as a conditional native comparator where it completes at the matched budget. Preserve generator pins, the CaQR external-source boundary and DeCross attribution.
+- **Evidence** At `cb6bea0` all four generators produced width-2 plans with matching exact readout through common model-free evaluation on one shared fixture. The audit verified existing pilot artifacts and the 16 legacy failure IDs. [EXP-041](../reports/EXPERIMENT_REGISTRY.md#exp-041)
+- **Scope and revisit** Modern Ridge and reset-lowered features remain NO-GO until the 16 `c_if` failures are resolved. Start T-05 with explicit generator eligibility, fixed widths and semantic coverage, including unsupported inputs and failed searches. Freeze the common feasibility and observable scope, family split, routing metrics, seeds and equal-cost protocol before confirmatory comparisons. T-06 remains a separate gate. [Readiness matrix and handoff](MODERN_REUSE_READINESS.md)
 
 ## Gate review form (copy for each gate; do not fill retrospectively)
 

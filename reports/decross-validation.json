@@ -1,0 +1,102 @@
+{
+  "schema": "aster/decross-integration-validation-v1",
+  "experiment": "EXP-040",
+  "consolidation_base": "1d19f7290840298ad9ece9e78ad08987bc0232d7",
+  "tested_implementation": "0de67bd7812c4db0cb6c6f4d2eabdb53aecfbc6a",
+  "generator": {
+    "upstream_repository": "https://github.com/qiskit-community/qiskit-qubit-reuse",
+    "upstream_commit": "57231666d8870083ef41bc341e8d5fd708d2cded",
+    "adaptation_commit": "c36888a3398a68bdd0eceb342ad3e38bf005acc0",
+    "adaptation_version": "0.0.2+aster.1",
+    "pinned_wheel_sha256": "5a020669246992acb013a4ee822bed59278b1de15437fa2537b0a92b2989f3c6",
+    "license": "Apache-2.0",
+    "python": "3.12.10",
+    "qiskit": "2.6.3",
+    "rustworkx": "0.18.1",
+    "default_strategy": "narrower_of_normal_and_dual",
+    "default_tie_break": "normal"
+  },
+  "environment": {
+    "shared_lock": "requirements-modern-reuse-generators.txt",
+    "lock_sha256": "915a1235b50ac66416f888223264e1bc16b45099834a364f529948b309e5ab84",
+    "installed_wheel_sha256_verified": true,
+    "pip_check_ok": true,
+    "gidnet_available": false,
+    "legacy_qiskit_terra_installed": false,
+    "platform": "Windows",
+    "machine": "AMD64",
+    "qasm3_import": "0.6.0",
+    "networkx": "3.3",
+    "numpy": "2.6.0",
+    "scipy": "1.18.1"
+  },
+  "historical_compatibility_tests": {
+    "passed": 49,
+    "failed": 0,
+    "skipped": 0
+  },
+  "full_suite": {
+    "passed": 245,
+    "failed": 16,
+    "skipped": 1
+  },
+  "generator_test_passes_in_full_suite": {
+    "QR-Map": 34,
+    "QS-CaQR and SR adapter": 14,
+    "DQCC/MRV": 18,
+    "DeCross": 12
+  },
+  "legacy_failure_ids_match_exp039": true,
+  "legacy_failure_ids": [
+    "tests.test_fast_pilot_qiskit_optional::test_train_only_model_end_to_end_smoke",
+    "tests.test_materializer_delta_ridge_qiskit_optional::test_end_to_end_feature_extract_and_score_without_routing",
+    "tests.test_materializer_qiskit_optional::test_reset_lowering_preserves_small_circuit_output_distribution",
+    "tests.test_materializer_qiskit_optional::test_shared_depth_metrics_use_the_canonical_reset_lowering",
+    "tests.test_reset_semantic_regressions::test_exhaustive_small_plans_and_repaired_neighbors[False]",
+    "tests.test_reset_semantic_regressions::test_exhaustive_small_plans_and_repaired_neighbors[True]",
+    "tests.test_reset_semantic_regressions::test_reset_edge_cases[aux_collision-1]",
+    "tests.test_reset_semantic_regressions::test_reset_edge_cases[barrier-0]",
+    "tests.test_reset_semantic_regressions::test_reset_edge_cases[conditional_gate-1]",
+    "tests.test_reset_semantic_regressions::test_reset_edge_cases[consecutive-2]",
+    "tests.test_reset_semantic_regressions::test_reset_edge_cases[gate_between-1]",
+    "tests.test_reset_semantic_regressions::test_reset_edge_cases[loose_bits-1]",
+    "tests.test_reset_semantic_regressions::test_reset_edge_cases[no_prior_measure-1]",
+    "tests.test_reset_semantic_regressions::test_reset_edge_cases[overwritten-1]",
+    "tests.test_reset_semantic_regressions::test_reset_edge_cases[remeasure_stale_owner-0]",
+    "tests.test_reset_semantic_regressions::test_reuse_of_unmeasured_entangled_ancilla_preserves_classical_readout"
+  ],
+  "pilots": {
+    "2": {
+      "report": "reports/decross-pilot-opt2.json",
+      "sha256": "6b25a7eca0f0d26065fe3cdb8fb2180e47a10c0306af2dfec781d0125a32cab7",
+      "matched_replay_excluding_wall_clock_fields": true,
+      "replay_pythonhashseed": 19,
+      "case_counts": {
+        "ok": 6,
+        "unsupported": 6,
+        "failed": 0,
+        "unverified": 0
+      },
+      "tied_pairs": 5,
+      "guard_selected_changed_proposals": 1,
+      "max_classical_tvd": 1.2351231148954867e-15
+    },
+    "3": {
+      "report": "reports/decross-pilot-opt3.json",
+      "sha256": "f5d37f5250cdabfa28dcfc7f9ed01b1135a00da3b12dc65e28389da7af5a46ac",
+      "matched_replay_excluding_wall_clock_fields": true,
+      "replay_pythonhashseed": 20,
+      "case_counts": {
+        "ok": 6,
+        "unsupported": 6,
+        "failed": 0,
+        "unverified": 0
+      },
+      "tied_pairs": 5,
+      "guard_selected_changed_proposals": 1,
+      "max_classical_tvd": 1.2351231148954867e-15
+    }
+  },
+  "case_records_match_across_levels_excluding_wall_clock_fields": true,
+  "recommendation": "GO for common model-free registry on the supported static domain"
+}

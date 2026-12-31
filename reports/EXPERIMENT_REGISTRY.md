@@ -52,6 +52,11 @@ This is an evidence ledger, not the paper's results section. It preserves succes
 | [EXP-034](#exp-034) | Core and final evaluation (T-07–T-22) | Planned |
 | [EXP-035](#exp-035) | QR-Map integration and matched fixed-width pilot | Artifact-backed / exploratory |
 | [EXP-036](#exp-036) | QR-Map final audit at optimization levels 2 and 3 | Artifact-backed / verified integration |
+| [EXP-037](#exp-037) | Modern QS-CaQR integration and native SR pilot | Artifact-backed / local evaluation |
+| [EXP-038](#exp-038) | Modern DQCC MRV fixed-width integration | Artifact-backed / pilot |
+| [EXP-039](#exp-039) | Consolidated modern generator verification | Artifact-backed / integration replay |
+| [EXP-040](#exp-040) | Adapted DeCross common registry admission | Artifact-backed / matched pilot |
+| [EXP-041](#exp-041) | Final modern reuse-generator readiness audit | Artifact verification / live coexistence |
 
 ## Historical, infrastructure and planned records
 <a id="exp-001"></a>
@@ -796,6 +801,104 @@ Do not sum routing observations across Exp 8 and 7B as independent experiments: 
 9. **Conclusion:** GO for the model-free QR-Map integration. Modern Ridge and reset-lowered-feature parity require the separate compatibility work.
 10. **Evidence:** [Level 2 JSON](qr-map-pilot-qiskit263-opt2.json), [level 3 JSON](qr-map-pilot-qiskit263-opt3.json), [historical level 1 JSON](qr-map-pilot.json), [integration report](../docs/QR_MAP_INTEGRATION.md).
 11. **Follow-up:** Keep larger-cohort topology, seed and optimizer-level choices under DEC-008, DEC-012 and DEC-019.
+
+<a id="exp-037"></a>
+
+### EXP-037 — Modern QS-CaQR integration and native SR pilot
+
+**Status** Artifact-backed local integration audit
+
+1. **Objective.** Validate modern independent QS-CaQR plan ingress and compare fixed-width ASTER evaluation before and after repair. Assess native SR-CaQR separately.
+2. **Date.** 2026-12-31.
+3. **Git provenance.** ASTER base `4987cf19c32b3e7b76b0c78755c33e6fa8b15949`, protocol `b22432d85356eeae7c47e49e820d7868a29d5e76`, readout audit `0a9b7a0b23be405060f5e1319cd9b65ee1db7446`, external CaQR `3f9c19db1995ea139627ffc8328a5e1168b15c62`.
+4. **Environment.** Shared CPython 3.12.10 and Qiskit 2.6.3. The verified worker environment had no GidNET. [Dependency pins](../requirements-caqr-pilot.txt)
+5. **Benchmarks and seeds.** Fixed six-case EXP-036 cohort plus sparse-ID, measurement-only, unmeasured and native routing controls. Common route seed 200 and structural search seed 2026.
+6. **Methodology.** Compare initial and repaired QS plans with matched common ASTER materialization and SABRE on a bidirectional line at levels 2 and 3 separately. Run SR once per eligible case at the matched budget, preserving its native route and placement.
+7. **Numerical results.** All eight eligible QS cases preserved full width and tied on SWAPs and depth at each level. All seven measured cases passed exact readout at both levels. Native SR completed three of six cohort runs and three additional controls. Bell exceeded native placement resources, and BV14 and graph state hit the wide-barrier limit.
+8. **Validity limits.** Single seed and fixed engineering cohort. The measurement-only input was explicitly rejected and the unmeasured control has unverified quantum output. The full suite reproduced the same 16 legacy ASTER `c_if` failures as main. No public reproducibility claim while access to the pinned CaQR revision is restricted.
+9. **Conclusion.** GO for model-free QS integration on the supported domain. NO-GO for SR as a complete matched comparator. Use supported SR outputs as separate native diagnostics.
+10. **Evidence.** [Level 2](caqr-pilot/qs-opt2.json), [level 3](caqr-pilot/qs-opt3.json), [native SR](caqr-pilot/native-sr.json), [regressions](caqr-pilot/regressions.json), [integration report](../docs/CAQR_INTEGRATION.md).
+11. **Follow-up.** Resolve upstream licensing before sharing the external reference. Establish a wider controlled evaluation under DEC-008 and DEC-012 before drawing performance conclusions.
+
+---
+
+<a id="exp-038"></a>
+
+### EXP-038 — Modern DQCC MRV fixed-width integration
+
+**Status:** Artifact-backed integration pilot.
+
+1. **Objective:** Verify standalone DQCC's deterministic default MRV selection and its use as the initial plan in ASTER's fixed-width evaluator.
+2. **Date:** 2026-12-31.
+3. **Git provenance:** ASTER runner and adapter `cea776ad0c4b79b64c1a10912b58efdcc65ad225` on base `4987cf1`. DQCC `88e39cf39ec6169fdacebb38faf076c9166209a0`, reproduced from a clean GitHub checkout. The reports retain hashes for each circuit and the DQCC configuration.
+4. **Environment:** One CPython 3.12.10 environment with Qiskit 2.6.3 and pinned DQCC, QASM3 and ASTER dependencies. [Dependency lock](../requirements-dqcc-pilot.txt)
+5. **Benchmarks and seeds:** Six EXP-035/036 cases, four EXP-037 controls and two ingress rejection probes. Search seed 2026 and routing seed 200. The DQCC selection uses deterministic root and terminal MRV.
+6. **Methodology:** Capture the reference's selected edges before native construction. Independently validate coverage and dependencies, then evaluate the exact same initial plan and its ASTER repair at levels 2 and 3 on identical per-case line budgets. Report native readout, common readout and quantum output marginals separately.
+7. **Results:** Nine paired cases per level preserved both reuse widths and passed all applicable semantic checks. Three cases were unsupported, including a native-only measurement reuse plan with passing readout. Every SWAP count tied. Graph-state proposal depth improved 18 → 14 at width 5 in both runs. The SWAP guard kept all initial plans. All seven historical native fixtures matched the adapter, including the diamond width of 5 against the paper's optimum of 4.
+8. **Limits:** One topology and matched seed on a fixed pilot. Quantum evidence covers the unmeasured output marginal from the zero state. EXP-019/024/025 aggregate claims remain pending raw data recovery. The 16 pre-existing Qiskit 2.6.3 `c_if` regression failures are outside the model-free path.
+9. **Conclusion:** GO for the supported model-free integration. NO-GO for a routing-gain claim from this pilot.
+10. **Evidence:** [Level 2](dqcc-pilot-opt2.json), [level 3](dqcc-pilot-opt3.json), [reference fixtures](dqcc-mrv-reference.json), [integration report and commands](../docs/DQCC_INTEGRATION.md).
+11. **Follow-up:** Use the frozen cohort and equal-budget rules in DEC-008 and DEC-012 for any population-level comparison. [DEC-021](../docs/RESEARCH_DECISIONS.md#dec-021--dqcc-mrv-integration)
+
+---
+
+<a id="exp-039"></a>
+
+### EXP-039 — Consolidated modern generator verification
+
+**Status** Artifact-backed replay of EXP-036, EXP-037, and EXP-038 under one environment. The earlier reports and decisions keep their original IDs and inputs.
+
+1. **Objective** Verify that merging the local QS-CaQR and DQCC/MRV integrations preserves QR-Map and the matched model-free evaluator. Determine the status of the adapted DeCross generator.
+2. **Date** 2026-12-31.
+3. **Git provenance** Consolidation code `37690b237f89dd9d2f112480a9f9dee47979c503`, based on `4987cf19c32b3e7b76b0c78755c33e6fa8b15949`. The audit stores the external pins and both merged feature tips. DeCross was replayed separately from `c36888a3398a68bdd0eceb342ad3e38bf005acc0`.
+4. **Environment** One Windows x64 CPython 3.12.10 and Qiskit 2.6.3 environment, with no GidNET, community plugin installation, or legacy Terra package. Both native worker paths and the QR-Map CLI used the shared interpreter. [Lock](../requirements-dqcc-pilot.txt)
+5. **Benchmarks and seeds** The original fixed cohorts and controls, search seed 2026 and route seed 200. Native runs use the settings of their original reports. Levels 2 and 3 were replayed independently.
+6. **Methodology** Replay all three pilots, native SR and the DQCC fixtures. Compare complete case records and protocol fields with historical evidence after excluding timings and the two listed QR-Map provenance differences. Compare full pytest failure IDs with clean main under the shared dependency set. Independently replay the historical DeCross tests and default export.
+7. **Results** Historical outcomes reproduced. The three generator-specific groups passed all 66 tests. Consolidation reported 233 passes, 16 failures and one skip. Main reported 201 passes, the same 16 failures and one skip. DeCross passed 49 focused tests and routed its default probe using its branch's own evaluator.
+8. **Limits** The 16 failures affect legacy conditional lowering and its reset-lowered feature callers. The pilot evidence remains single-seed with the original unsupported, unverified, failed and zero-gain rows. DeCross's historical route metrics and support contract differ from the common pilot.
+9. **Conclusion** GO for local model-free use of the three supported adapters. NO-GO for modern reset-lowered Ridge features, DeCross common registration on this evidence, and broad gain claims.
+10. **Evidence** [Verification record](modern-reuse-generators-validation.json), [setup and replay](../docs/MODERN_REUSE_GENERATORS.md), [decision](../docs/RESEARCH_DECISIONS.md#dec-022--consolidated-modern-generator-scope).
+11. **Follow-up** Keep the reset-lowering migration and any DeCross qualification separate from the frozen replay. DEC-008 and DEC-012 govern a wider gain comparison.
+
+---
+
+<a id="exp-040"></a>
+
+### EXP-040 — Adapted DeCross common registry admission
+
+**Status** Verified model-free integration for the supported static domain.
+
+1. **Objective** Qualify the existing DeCross adaptation as a common ASTER plan generator without changing the generator or repair algorithm.
+2. **Date** 2026-12-31.
+3. **Git provenance** ASTER `0de67bd7812c4db0cb6c6f4d2eabdb53aecfbc6a` on consolidation `1d19f72`. T-04 `c36888a3398a68bdd0eceb342ad3e38bf005acc0`, upstream community pass `57231666d8870083ef41bc341e8d5fd708d2cded`, and byte-identical adaptation wheel `0.0.2+aster.1`.
+4. **Environment** Shared CPython 3.12.10 and Qiskit 2.6.3. `pip check` passed. No GidNET or legacy Terra dependency. [Shared lock](../requirements-modern-reuse-generators.txt)
+5. **Benchmarks and seeds** All twelve EXP-038 rows with no filtering on results. DeCross default mode. ASTER search seed 2026, matched routing seed 200, optimization levels 2 and 3 run independently.
+6. **Methodology** Capture native ordered slot chains, check logical coverage, measured predecessors and acyclicity, and evaluate both plans at the native full width. Compare exact all-zero-input classical readout before and after routing and on the native circuit. Replay both levels independently and compare the non-timing fields.
+7. **Results** Six eligible cases preserved width and passed all readout checks at both levels. Six unsupported cases remain in both reports. Five routing comparisons tied and graph state improved from 2 to 1 SWAP and from depth 18 to 14 at width 5. All 49 historical tests, 12 new adapter tests and 66 existing generator regressions passed. The full suite reproduced the same 16 legacy `c_if` failure IDs.
+8. **Limits** DeCross requires normalized static inputs with all declared wires gate-active and measured once. The audit covers ideal classical readout on a fixed single-seed cohort, with no unmeasured-output or general gain claim. Barriers are dropped from the adapted pass output.
+9. **Conclusion** GO for supported model-free registry use. Preserve the explicit coverage restrictions in capacity analysis. The decision does not depend on the observed graph-state improvement.
+10. **Evidence** [Level 2](decross-pilot-opt2.json), [level 3](decross-pilot-opt3.json), [replay and regression evidence](decross-validation.json), [integration and commands](../docs/DECROSS_INTEGRATION.md).
+11. **Follow-up** Keep separate qualification for wider and partially measured workloads. DEC-008 and DEC-012 continue to govern population-level repair comparisons.
+
+---
+
+<a id="exp-041"></a>
+
+### EXP-041 — Final modern reuse-generator readiness audit
+
+**Status** Verified. GO for the supported model-free scope and T-05 start. The merge awaits approval.
+
+1. **Objective** Verify four-generator coexistence, consolidate support and reproducibility evidence, and audit licensing and release scope.
+2. **Date** 2027-01-01.
+3. **Git provenance** ASTER `cb6bea07823d468747e9c1d259603bfe8d7911b5` on `feat/modern-decross-integration`, descended from `origin/main` at `4987cf19c32b3e7b76b0c78755c33e6fa8b15949`. The source pins and wheel digest are in the readiness matrix.
+4. **Environment** Shared Windows x64 CPython 3.12.10 and Qiskit 2.6.3. All 31 applicable base-lock entries and the installed DeCross wheel matched. `pip check` passed. GidNET and legacy Terra were absent.
+5. **Benchmarks and seeds** One four-wire, two-pair coexistence fixture with permuted readout, a two-site line at width 2, routing seed 200 and optimization level 2. The predetermined pilot cohorts and both optimization levels are recorded in EXP-036 through EXP-040.
+6. **Methodology** Generate, validate, materialize and route all four live plans in the shared environment, comparing ideal exact classical readout. Verify archived pilot and lock hashes, regression IDs, registry coverage and the CaQR source boundary.
+7. **Results** All four live plans preserved width 2 with maximum readout TVD `1.67e-16`. EXP-040 recorded 245 passes, 16 existing `c_if` failures and one optional peer skip. The audited branch contains no upstream CaQR implementation files.
+8. **Limits** One live fixture checks coexistence. The prior pilots bound coverage and semantic claims and were carried forward. Native SR has a conditional matched-budget role. GidNET remains historical. T-05B must freeze the routing metric contract before confirmatory comparisons.
+9. **Conclusion** GO for supported model-free integration and T-05 eligibility and fixed-width capacity work. NO-GO for modern Ridge and reset-lowered features while the 16 failures remain.
+10. **Evidence** [Readiness report and matrix](../docs/MODERN_REUSE_READINESS.md), [EXP-039 verification record](modern-reuse-generators-validation.json), [EXP-040 verification record](decross-validation.json), [DEC-024](../docs/RESEARCH_DECISIONS.md#dec-024--modern-generator-readiness-and-t-05-scope).
+11. **Follow-up** Retain the complete eligibility funnel and freeze the common comparison scope, family splits, routing metrics and equal-cost protocol under DEC-024 before confirmatory analysis.
 
 ## Recovery and review queue (open)
 

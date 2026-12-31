@@ -1,0 +1,765 @@
+{
+  "schema": "aster/modern-generator-consolidation-audit-v1",
+  "experiment": "EXP-039",
+  "aster_code_commit": "37690b237f89dd9d2f112480a9f9dee47979c503",
+  "aster_main_baseline": "4987cf19c32b3e7b76b0c78755c33e6fa8b15949",
+  "merged_branches": {
+    "feat/modern-caqr-integration": "a3a187c41ea18eb602252db3ec239b4a4f2f3bd0",
+    "feat/modern-dqcc-integration": "6719a6f38ea3114cd0ff8eef90734b00d1220468"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "qiskit": "2.6.3",
+    "platform": "Windows",
+    "machine": "AMD64",
+    "absent_modules": {
+      "gidnet": true,
+      "GidNET": true,
+      "qiskit_qubit_reuse": true
+    },
+    "legacy_qiskit_terra_installed": false,
+    "instruction_set_c_if_available": false,
+    "pip_check_ok": true,
+    "dependency_lock": "requirements-dqcc-pilot.txt",
+    "dependency_lock_sha256": "6640da63020419c3361a6d492df50273e11da88001354f05e4f10249581897ce",
+    "dependencies": {
+      "antlr4-python3-runtime": "4.13.2",
+      "attrs": "26.1.0",
+      "colorama": "0.4.6",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "dill": "0.4.1",
+      "fonttools": "4.69.1",
+      "iniconfig": "2.3.1",
+      "jsonschema": "4.25.1",
+      "jsonschema-specifications": "2025.9.1",
+      "kiwisolver": "1.5.1",
+      "matplotlib": "3.11.1",
+      "networkx": "3.3",
+      "numpy": "2.6.0",
+      "openqasm3": "1.0.2",
+      "packaging": "26.4",
+      "pandas": "3.0.5",
+      "pillow": "13.0.0",
+      "pip": "25.0.1",
+      "pluggy": "1.7.0",
+      "pyparsing": "3.3.4",
+      "pytest": "7.4.4",
+      "python-dateutil": "4.0.0",
+      "qiskit": "2.6.3",
+      "qiskit-qasm3-import": "0.6.0",
+      "qubit-reuse-repair": "0.7.0",
+      "referencing": "0.37.0",
+      "rpds-py": "2026.12.2",
+      "rustworkx": "0.18.1",
+      "scipy": "1.18.1",
+      "stevedore": "5.10.0",
+      "typing-extensions": "4.16.0",
+      "tzdata": "2026.6"
+    },
+    "external_commits": {
+      "QR-Map": "0f3df5be9b26e4704079538ffff089027fcc29f3",
+      "QS-CaQR": "3f9c19db1995ea139627ffc8328a5e1168b15c62",
+      "DQCC/MRV": "88e39cf39ec6169fdacebb38faf076c9166209a0"
+    },
+    "caqr_worker_shared_qiskit": true,
+    "qr_worker_same_python_executable": true
+  },
+  "replayed_reports": [
+    {
+      "report": "qr-opt2.json",
+      "historical_report": "reports/qr-map-pilot-qiskit263-opt2.json",
+      "report_sha256": "a73a506816fd695d4bf9d2f1b709f3219d88dd1524878c01fe2127cec99e2d5a",
+      "historical_report_sha256": "4045064287bc60f10e39ee2b0af61f04ae0771630329fa7793b9e6a4e1ad5f18",
+      "matches_excluding_timing_and_listed_provenance_differences": true,
+      "provenance_differences": {
+        "generator.schema_sha256": {
+          "checkout_line_endings": "LF",
+          "historical_line_endings": "CRLF",
+          "shared_git_blob": "54a64c24d93483c242d4f71af3bd5536c6620c87",
+          "lf_sha256": "e280b90921f8e2ff451010a02f23f92484915ef05183e1a7c198f2df9428907c",
+          "crlf_sha256": "e9e0091406a8153fd927ed3a13fb9a43ad6961932aa43b021dc2593939ea127e"
+        },
+        "aster_dependencies.networkx": {
+          "shared_environment": "3.3",
+          "historical": "3.6.1"
+        }
+      },
+      "case_status_counts": {
+        "ok": 6
+      },
+      "cases": [
+        {
+          "id": "qasmbench__deutsch_n2__6e8b9b278d17",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "qasmbench__bell_n4__9cd82db3c7f1",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "qasmbench__wstate_n3__301fb3f3ce83",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "qasmbench__adder_n10__485a03faa769",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "qasmbench__bv_n14__fc9f8de911f6",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "mqtbench__graphstate_indep_opt0_8__55b1f3bd5dab",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 1,
+            "routed_depth": 4
+          }
+        }
+      ]
+    },
+    {
+      "report": "qr-opt3.json",
+      "historical_report": "reports/qr-map-pilot-qiskit263-opt3.json",
+      "report_sha256": "d010aaf69c8a35c0f519a43f0239545c05467ba3e7e2c669e102ece4f016e030",
+      "historical_report_sha256": "79b091d022338f1d40608d4ce4edcbd23f7ee99e24adb71a3a3608134e32a868",
+      "matches_excluding_timing_and_listed_provenance_differences": true,
+      "provenance_differences": {
+        "generator.schema_sha256": {
+          "checkout_line_endings": "LF",
+          "historical_line_endings": "CRLF",
+          "shared_git_blob": "54a64c24d93483c242d4f71af3bd5536c6620c87",
+          "lf_sha256": "e280b90921f8e2ff451010a02f23f92484915ef05183e1a7c198f2df9428907c",
+          "crlf_sha256": "e9e0091406a8153fd927ed3a13fb9a43ad6961932aa43b021dc2593939ea127e"
+        },
+        "aster_dependencies.networkx": {
+          "shared_environment": "3.3",
+          "historical": "3.6.1"
+        }
+      },
+      "case_status_counts": {
+        "ok": 6
+      },
+      "cases": [
+        {
+          "id": "qasmbench__deutsch_n2__6e8b9b278d17",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "qasmbench__bell_n4__9cd82db3c7f1",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "qasmbench__wstate_n3__301fb3f3ce83",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "qasmbench__adder_n10__485a03faa769",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "qasmbench__bv_n14__fc9f8de911f6",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "mqtbench__graphstate_indep_opt0_8__55b1f3bd5dab",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 1,
+            "routed_depth": 4
+          }
+        }
+      ]
+    },
+    {
+      "report": "caqr/qs-opt2.json",
+      "historical_report": "reports/caqr-pilot/qs-opt2.json",
+      "report_sha256": "04f5c4aceacbae21667807ea4f4ffff64649812483f7a75ff29d961f54de9b5b",
+      "historical_report_sha256": "fdb1558109175fdfd25e3170eedf23af42076f8cdabddd44e2a5f5fb3a3d3c69",
+      "matches_excluding_timing_and_listed_provenance_differences": true,
+      "provenance_differences": {},
+      "case_status_counts": {
+        "not_applicable": 1,
+        "ok": 7,
+        "rejected": 1,
+        "unverified": 1
+      },
+      "cases": [
+        {
+          "id": "qasmbench__deutsch_n2__6e8b9b278d17",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "qasmbench__bell_n4__9cd82db3c7f1",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "qasmbench__wstate_n3__301fb3f3ce83",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "qasmbench__adder_n10__485a03faa769",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "qasmbench__bv_n14__fc9f8de911f6",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "mqtbench__graphstate_indep_opt0_8__55b1f3bd5dab",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "sparse_qasm3",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "measurement_only",
+          "status": "rejected"
+        },
+        {
+          "id": "unmeasured",
+          "status": "unverified",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "sr_routing_with_reuse",
+          "status": "not_applicable"
+        }
+      ]
+    },
+    {
+      "report": "caqr/qs-opt3.json",
+      "historical_report": "reports/caqr-pilot/qs-opt3.json",
+      "report_sha256": "6fa743f98f5a6125d6ad9d2bfcc22c2248d045606c9b42d904b3231bd6d65c2e",
+      "historical_report_sha256": "d66428a2d73628dca086d3380b48fe0ed146c630059b637c74082e779143be65",
+      "matches_excluding_timing_and_listed_provenance_differences": true,
+      "provenance_differences": {},
+      "case_status_counts": {
+        "not_applicable": 1,
+        "ok": 7,
+        "rejected": 1,
+        "unverified": 1
+      },
+      "cases": [
+        {
+          "id": "qasmbench__deutsch_n2__6e8b9b278d17",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "qasmbench__bell_n4__9cd82db3c7f1",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "qasmbench__wstate_n3__301fb3f3ce83",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "qasmbench__adder_n10__485a03faa769",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "qasmbench__bv_n14__fc9f8de911f6",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "mqtbench__graphstate_indep_opt0_8__55b1f3bd5dab",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "sparse_qasm3",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "measurement_only",
+          "status": "rejected"
+        },
+        {
+          "id": "unmeasured",
+          "status": "unverified",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "sr_routing_with_reuse",
+          "status": "not_applicable"
+        }
+      ]
+    },
+    {
+      "report": "caqr/native-sr.json",
+      "historical_report": "reports/caqr-pilot/native-sr.json",
+      "report_sha256": "420b3b62ef3f8c678dcc37ad1ea4c0b66bd1dc6620e72ea64964636af40cd928",
+      "historical_report_sha256": "f2bebf0e5fc6bdb7c65a37417ab842c2da954d57c102cf9a5ec2092949eccc84",
+      "matches_excluding_timing_and_listed_provenance_differences": true,
+      "provenance_differences": {},
+      "case_status_counts": {
+        "failed": 3,
+        "not_applicable": 1,
+        "ok": 5,
+        "unverified": 1
+      },
+      "cases": [
+        {
+          "id": "qasmbench__deutsch_n2__6e8b9b278d17",
+          "status": "ok"
+        },
+        {
+          "id": "qasmbench__bell_n4__9cd82db3c7f1",
+          "status": "failed"
+        },
+        {
+          "id": "qasmbench__wstate_n3__301fb3f3ce83",
+          "status": "ok"
+        },
+        {
+          "id": "qasmbench__adder_n10__485a03faa769",
+          "status": "ok"
+        },
+        {
+          "id": "qasmbench__bv_n14__fc9f8de911f6",
+          "status": "failed"
+        },
+        {
+          "id": "mqtbench__graphstate_indep_opt0_8__55b1f3bd5dab",
+          "status": "failed"
+        },
+        {
+          "id": "sparse_qasm3",
+          "status": "ok"
+        },
+        {
+          "id": "measurement_only",
+          "status": "not_applicable"
+        },
+        {
+          "id": "unmeasured",
+          "status": "unverified"
+        },
+        {
+          "id": "sr_routing_with_reuse",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "report": "dqcc-opt2.json",
+      "historical_report": "reports/dqcc-pilot-opt2.json",
+      "report_sha256": "169ca9262437fc36f964bdea36478b27bfa4b233a0afeb187889a3ddd0f02a0e",
+      "historical_report_sha256": "82c7b52f556979f2633a433e65c30b2e1c7ab5652fd8ff8198b827445f9bf78d",
+      "matches_excluding_timing_and_listed_provenance_differences": true,
+      "provenance_differences": {},
+      "case_status_counts": {
+        "ok": 9,
+        "unsupported": 3
+      },
+      "cases": [
+        {
+          "id": "qasmbench__deutsch_n2__6e8b9b278d17",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "qasmbench__bell_n4__9cd82db3c7f1",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "qasmbench__wstate_n3__301fb3f3ce83",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "qasmbench__adder_n10__485a03faa769",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "qasmbench__bv_n14__fc9f8de911f6",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "mqtbench__graphstate_indep_opt0_8__55b1f3bd5dab",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 4
+          }
+        },
+        {
+          "id": "sparse_qasm3",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "measurement_only",
+          "status": "unsupported"
+        },
+        {
+          "id": "unmeasured",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "sr_routing_with_reuse",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "unsupported_gate",
+          "status": "unsupported"
+        },
+        {
+          "id": "unsupported_mid_wire_measurement",
+          "status": "unsupported"
+        }
+      ]
+    },
+    {
+      "report": "dqcc-opt3.json",
+      "historical_report": "reports/dqcc-pilot-opt3.json",
+      "report_sha256": "0fe302a6e1e00e76ede239c28fea6d03f09292b5fa8322861ee369c0698a94ff",
+      "historical_report_sha256": "5427616d2bd647652318d0771c9aa00a276178ab90a268095030313d6f4bb519",
+      "matches_excluding_timing_and_listed_provenance_differences": true,
+      "provenance_differences": {},
+      "case_status_counts": {
+        "ok": 9,
+        "unsupported": 3
+      },
+      "cases": [
+        {
+          "id": "qasmbench__deutsch_n2__6e8b9b278d17",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "qasmbench__bell_n4__9cd82db3c7f1",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "qasmbench__wstate_n3__301fb3f3ce83",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "qasmbench__adder_n10__485a03faa769",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "qasmbench__bv_n14__fc9f8de911f6",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "mqtbench__graphstate_indep_opt0_8__55b1f3bd5dab",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 4
+          }
+        },
+        {
+          "id": "sparse_qasm3",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "measurement_only",
+          "status": "unsupported"
+        },
+        {
+          "id": "unmeasured",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "sr_routing_with_reuse",
+          "status": "ok",
+          "proposal_gain": {
+            "swap_count": 0,
+            "routed_depth": 0
+          }
+        },
+        {
+          "id": "unsupported_gate",
+          "status": "unsupported"
+        },
+        {
+          "id": "unsupported_mid_wire_measurement",
+          "status": "unsupported"
+        }
+      ]
+    },
+    {
+      "report": "dqcc-reference.json",
+      "historical_report": "reports/dqcc-mrv-reference.json",
+      "report_sha256": "41fd6e0eeaaec0b643cb6eda168e96b6ed3350f8ea4a717af16edb6f2b9a18d8",
+      "historical_report_sha256": "41fd6e0eeaaec0b643cb6eda168e96b6ed3350f8ea4a717af16edb6f2b9a18d8",
+      "matches_excluding_timing_and_listed_provenance_differences": true,
+      "provenance_differences": {},
+      "case_status_counts": {
+        "passed": 7
+      },
+      "cases": [
+        {
+          "id": "examples/analytic results/Bernstein_Vazirani_algorithm.py",
+          "status": "passed"
+        },
+        {
+          "id": "examples/analytic results/linearly_entangled_circuit.py",
+          "status": "passed"
+        },
+        {
+          "id": "examples/analytic results/circularly_entangled_circuit.py",
+          "status": "passed"
+        },
+        {
+          "id": "examples/analytic results/pairwise_entangled_circuit.py",
+          "status": "passed"
+        },
+        {
+          "id": "examples/analytic results/fully_entangled_circuit.py",
+          "status": "passed"
+        },
+        {
+          "id": "examples/analytic results/diamond_structured_circuit.py",
+          "status": "passed"
+        },
+        {
+          "id": "examples/analytic results/quantum_ripple_carry_adder.py",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "regressions": {
+    "baseline": {
+      "failed": 16,
+      "passed": 201,
+      "skipped": 1
+    },
+    "consolidated": {
+      "failed": 16,
+      "passed": 233,
+      "skipped": 1
+    },
+    "focused_test_modules": {
+      "test_qr_map_adapter": {
+        "passed": 30
+      },
+      "test_qr_map_pilot_readout": {
+        "passed": 4
+      },
+      "test_modern_caqr_adapter": {
+        "passed": 14
+      },
+      "test_dqcc_adapter": {
+        "passed": 18
+      }
+    },
+    "same_failure_ids": true,
+    "legacy_c_if_failures": {
+      "tests.test_fast_pilot_qiskit_optional::test_train_only_model_end_to_end_smoke": "reset_lowering",
+      "tests.test_materializer_delta_ridge_qiskit_optional::test_end_to_end_feature_extract_and_score_without_routing": "reset_lowering",
+      "tests.test_materializer_qiskit_optional::test_reset_lowering_preserves_small_circuit_output_distribution": "reset_lowering",
+      "tests.test_materializer_qiskit_optional::test_shared_depth_metrics_use_the_canonical_reset_lowering": "reset_lowering",
+      "tests.test_reset_semantic_regressions::test_reset_edge_cases[no_prior_measure-1]": "reset_lowering",
+      "tests.test_reset_semantic_regressions::test_reset_edge_cases[overwritten-1]": "reset_lowering",
+      "tests.test_reset_semantic_regressions::test_reset_edge_cases[remeasure_stale_owner-0]": "reset_lowering",
+      "tests.test_reset_semantic_regressions::test_reset_edge_cases[gate_between-1]": "reset_lowering",
+      "tests.test_reset_semantic_regressions::test_reset_edge_cases[consecutive-2]": "reset_lowering",
+      "tests.test_reset_semantic_regressions::test_reset_edge_cases[barrier-0]": "reset_lowering",
+      "tests.test_reset_semantic_regressions::test_reset_edge_cases[aux_collision-1]": "reset_lowering",
+      "tests.test_reset_semantic_regressions::test_reset_edge_cases[loose_bits-1]": "reset_lowering",
+      "tests.test_reset_semantic_regressions::test_reset_edge_cases[conditional_gate-1]": "legacy_test_fixture",
+      "tests.test_reset_semantic_regressions::test_exhaustive_small_plans_and_repaired_neighbors[False]": "reset_lowering",
+      "tests.test_reset_semantic_regressions::test_exhaustive_small_plans_and_repaired_neighbors[True]": "reset_lowering",
+      "tests.test_reset_semantic_regressions::test_reuse_of_unmeasured_entangled_ancilla_preserves_classical_readout": "reset_lowering"
+    },
+    "skipped": {
+      "tests.test_t03b_qasm::test_canonical_gate_registry_cross_environment": "Set ASTER_T03B_PEER_PYTHON to another installed Qiskit environment"
+    }
+  },
+  "qs_caqr_cli_routed": true,
+  "decross_compatibility": {
+    "historical_branch": "fix/t04b-modern-reuse",
+    "historical_aster_commit": "c36888a3398a68bdd0eceb342ad3e38bf005acc0",
+    "upstream_commit": "57231666d8870083ef41bc341e8d5fd708d2cded",
+    "adaptation_version": "0.0.2+aster.1",
+    "wheel_sha256": "5a020669246992acb013a4ee822bed59278b1de15437fa2537b0a92b2989f3c6",
+    "tests": {
+      "passed": 49
+    },
+    "in_consolidated_scope": false,
+    "default_probe": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "historical_routing": {
+      "2": {
+        "swap_count": 0,
+        "routed_depth": 11
+      },
+      "3": {
+        "swap_count": 0,
+        "routed_depth": 11
+      }
+    }
+  }
+}

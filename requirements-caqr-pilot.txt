@@ -1,0 +1,26 @@
+# Shared CPython 3.12.10 environment for EXP-037 and the ASTER regression suite.
+-e .[test,qasm3,qr_map]
+antlr4-python3-runtime==4.13.2
+attrs==26.1.0
+colorama==0.4.6; sys_platform == "win32"
+dill==0.4.1
+iniconfig==2.3.1
+jsonschema==4.25.1
+jsonschema-specifications==2025.9.1
+networkx==3.3
+numpy==2.6.0
+openqasm3==1.0.2
+packaging==26.4
+pandas==3.0.5
+pluggy==1.7.0
+pytest==7.4.4
+python-dateutil==4.0.0
+qiskit==2.6.3
+qiskit-qasm3-import==0.6.0
+referencing==0.37.0
+rpds-py==2026.12.2
+rustworkx==0.18.1
+scipy==1.18.1
+stevedore==5.10.0
+typing_extensions==4.16.0
+tzdata==2026.6; sys_platform == "win32"
