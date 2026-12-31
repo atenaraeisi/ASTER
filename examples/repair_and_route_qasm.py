@@ -17,7 +17,8 @@ import json
 from pathlib import Path
 
 from route_qasm_pair import add_router_args,create_router,prepare_out_dir,save_routes,print_result
-from qubit_reuse_repair.adapters import CaQRAdapter, DQCCAdapter, GENERATOR_ADAPTERS, QRMapAdapter
+from qubit_reuse_repair.adapters import CaQRAdapter, DeCrossAdapter, DQCCAdapter, GENERATOR_ADAPTERS, QRMapAdapter
+from qubit_reuse_repair.adapters.decross import MODES as DECROSS_MODES
 
 
 def main():
@@ -25,13 +26,14 @@ def main():
     p.add_argument('qasm',type=Path)
     p.add_argument('original_plan',type=Path,nargs='?',help='Explicit ASTER chains JSON')
     p.add_argument('--generator',choices=tuple(GENERATOR_ADAPTERS),
-                   help='Generate with QR-Map, QS-CaQR or DQCC, or select an explicit-chain adapter')
+                   help='Generate with QR-Map, QS-CaQR, DQCC or DeCross, or select an explicit-chain adapter')
     p.add_argument('--qr-map-root',type=Path,help='Pinned QR-Map checkout')
     p.add_argument('--qr-map-python',type=Path,help='QR-Map worker Python')
     p.add_argument('--caqr-root',type=Path,help='Pinned local modern CaQR checkout')
     p.add_argument('--caqr-target-width',type=int,help='Optional QS-CaQR target width')
     p.add_argument('--caqr-width-basis',choices=('declared','active'),help='QS-CaQR target-width convention')
     p.add_argument('--dqcc-root',type=Path,help='Pinned DQCC checkout for native MRV generation')
+    p.add_argument('--decross-mode',choices=DECROSS_MODES,help='DeCross pass mode (default: compare normal and dual)')
     p.add_argument('--policy',choices=('structural_beam','random_uniform'),default='structural_beam')
     p.add_argument('--search-seed',type=int,default=2026)
     p.add_argument('--budget',type=int,default=120)
@@ -48,12 +50,27 @@ def main():
     if args.dqcc_root and (args.generator != DQCCAdapter.name or args.original_plan
                            or args.qr_map_root or args.qr_map_python):
         p.error('--dqcc-root requires --generator DQCC and replaces original_plan')
+    if args.decross_mode is not None and args.generator != DeCrossAdapter.name:
+        p.error('--decross-mode requires --generator DeCross')
     generator = None
     if args.generator != CaQRAdapter.name and any(
         value is not None for value in (args.caqr_root, args.caqr_target_width, args.caqr_width_basis)
     ):
         p.error('CaQR arguments require --generator QS-CaQR')
-    if args.generator == CaQRAdapter.name:
+    if args.generator == DeCrossAdapter.name:
+        from qubit_reuse_repair.circuits import CircuitError, load_qasm, normalize_circuit
+
+        if args.original_plan or args.qr_map_root or args.qr_map_python:
+            p.error('DeCross generates its own initial plan from the source')
+        adapter = GENERATOR_ADAPTERS[args.generator]()
+        try:
+            circuit = normalize_circuit(load_qasm(args.qasm, include_dirs=(args.qasm.resolve().parent,)).circuit).circuit
+            initial = adapter.generate(circuit, mode=args.decross_mode or 'default')
+        except CircuitError as exc:
+            p.error(f'{exc.code}: {exc}')
+        plan = initial.plan
+        generator = {'provenance': adapter.provenance, 'native_plan': initial.native_record()}
+    elif args.generator == CaQRAdapter.name:
         from qubit_reuse_repair.circuits import load_qasm, normalize_circuit
 
         if args.original_plan or args.caqr_root is None or args.qr_map_root or args.qr_map_python:
@@ -103,7 +120,7 @@ def main():
     prepare_out_dir(args.out_dir,args.overwrite)
     outcome=repair_and_route(circuit,plan,config=config,backend=backend,limits=limits,
                              evaluation_seed=args.seed,control_second_seed=args.control_second_seed,
-                             require_terminal_measurement=bool(args.dqcc_root))
+                             require_terminal_measurement=bool(args.dqcc_root) or args.generator == DeCrossAdapter.name)
     print('Search:',args.policy,'scored:',outcome.search.n_scored,'stop:',outcome.search.stop_reason)
     print('Original plan:',outcome.search.original.chains)
     print('Proposed plan:',outcome.search.selected.chains)
